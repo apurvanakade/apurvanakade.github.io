@@ -27,8 +27,8 @@ Two rules about *how* to write it:
 1. **Record the reason, not just the rule.** "Do not set a height on
    `.card-img-top`" is forgettable; "do not set one, because each listing's own
    `image-height` becomes an inline style on the `<img>` and a competing height
-   makes titles overlap the image" survives. Every trap listed in §4 and §6 cost
-   real debugging time — that is why they are written down.
+   makes titles overlap the image" survives. Each trap in §4 and §6 is easy to fall
+   into, so keep its reason.
 2. **Delete what is no longer true.** Do not append a correction below a stale
    paragraph; replace the paragraph. A file that contradicts itself is worse than
    one that is merely out of date.
@@ -114,9 +114,8 @@ and network access, and falls back to the installed copy when offline.
 JS, which runs in the reader's browser. There is no Jupyter kernel, no
 `freeze`, and no `_freeze/` directory.
 
-There is **no R dependency** — the two R plots that used to live in `notes.qmd`
-were rendered once and committed as `images/projects/*.png` — and **no Python
-cell**. Keep it that way: Python would need a kernel in CI and a committed
+There is **no R dependency** (figures are committed images,
+`images/projects/*.png`) and **no Python cell**. Keep it that way: Python would need a kernel in CI and a committed
 `_freeze/` cache to avoid one. A computation a post needs runs in the browser; a
 fixed figure is rendered once and committed as an image.
 
@@ -135,9 +134,9 @@ work lands; `main` is a pointer to the last published state**, and pushing
   see an OJS cell that throws in the browser, so touched pages are checked in a
   preview.
 - Pushing `develop` publishes nothing. Neither does any other branch.
-- The `2020-bookdown`, `2021-mdbook`, `2022-bookdown`, `blog` and
-  `teaching-portfolio` branches are frozen snapshots of earlier versions of
-  the site, read by nothing.
+- The `2020-bookdown`, `2021-mdbook`, `2022-bookdown`, `2023-quarto`,
+  `2026-quarto`, `blog` and `teaching-portfolio` branches are frozen
+  snapshots of other versions of the site, read by nothing; ignore them.
 
 ### Deployment
 
@@ -157,8 +156,8 @@ Quarto `version:` pin when bumping Quarto locally.
 
 This is GitHub's **native Pages deployment**, matching Settings → Pages →
 Source: "GitHub Actions". The site is served from the uploaded artifact.
-**Nothing is pushed to a `gh-pages` branch** — that branch is a leftover from a
-2023 deployment method, is not read by anything, and can be deleted. Changing
+**Nothing is pushed to a `gh-pages` branch**: no workflow writes it, and
+the existing `gh-pages` branch is unused. Changing
 the Pages source back to "Deploy from a branch" would silently stop deploys,
 because this workflow never writes a branch. (Monte-Carlo-Methods and
 VisualMathLab do publish to `gh-pages`; this site deliberately does not.)
@@ -197,9 +196,8 @@ and recommendation-letter instructions.
 
 **There is no sidebar for the blog subtree, deliberately.** The blog index
 already lists every post, and every post has a
-back-link, so a sidebar would be a column of duplicate navigation. The standalone blog used an explicit sidebar file list in its
-`_quarto.yml` and it had gone stale — it still pointed at a post deleted months
-earlier. Listings cannot rot that way. If a sidebar is ever wanted again, note
+back-link, so a sidebar would be a column of duplicate navigation. Listings
+cannot rot, unlike a hand-kept sidebar list. If a sidebar is wanted, note
 that Quarto rejects `auto:` globs combined with a `href:` on the same section.
 
 ### Course pages
@@ -209,9 +207,9 @@ Monte Carlo Methods, Introduction to Computational Mathematics, Foundational
 Mathematics of AI, Graph Theory), linked from each course's "Sample
 materials" heading in `teaching-portfolio.qmd`. Those links are absolute
 `https://apurvanakade.github.io/courses/...` URLs so they also work in the
-PDF. They are copies, not
-mirrors: content was pulled once from the JHU Canvas API and rewritten as
-plain `.qmd`, and nothing syncs them. The Canvas page style is not reproduced.
+PDF. They are hand-maintained
+`.qmd` copies; nothing syncs them with Canvas, and the Canvas page style is
+not reproduced.
 
 **Each course is one flat page**, `courses/<course>.qmd`, with no folder and
 no subpages. They are demos that accompany the portfolio, not working course
@@ -247,8 +245,7 @@ opens with the course code ("EN.553.171 at Johns Hopkins: ..."), so keep
 descriptions in that shape.
 
 **Every line of the Canvas copy is kept; readability comes from
-organisation, not cuts.** Apurva found the pages walls of text but wants them
-complete. So a page puts its at-a-glance sections first (dates, schedule,
+structure, not cuts.** A page puts its at-a-glance sections first (dates, schedule,
 outline), and everything secondary (exam-by-exam topics, policies, project
 rubrics, student projects by term, a summer course's days) sits under `###`
 headings, which the filter turns into closed toggles. To make new material
@@ -258,7 +255,7 @@ easy to read, give it a `###`, not fewer words.
 shapes into page furniture: each `###` and what follows it, up to the next
 `##` or `###`, becomes a closed `<details class="course-fold">` keeping the
 heading's id, so `courses/_metadata.yml` sets `toc-depth: 2` (the toggles'
-headings are no longer headings); the bullet list before the first `##`, and
+headings are not headings); the bullet list before the first `##`, and
 any later list whose items are each a single link, becomes pill buttons, in
 a row when no item has a note, else one per line with the note beside it; a
 table whose first column is "Project" with a "Description" column (project
@@ -289,7 +286,7 @@ Never commit it or copy it into another file.
 
 ## 4. The CV system
 
-The PDF must look like the LaTeX CV it replaced: a narrow bold label column on
+The PDF layout is a narrow bold label column on
 the left, entries on the right, years right-aligned in their own gutter. The HTML
 version mirrors it.
 
@@ -306,8 +303,8 @@ version mirrors it.
 - The PDF gets an automatic `Updated on: <date>` line, the date `make cv` ran.
 
 **The PDF is local only: never committed, never published, never linked.**
-CI renders HTML only, so it needs no LaTeX install (TinyTeX's install step
-queried GitHub's API and failed deploys on its anonymous rate limit), and the
+CI renders HTML only and installs no LaTeX (its installers hit GitHub API
+rate limits), and the
 site offers no PDF download, so there is no committed PDF to keep in step with
 every edit. `make cv` (or `make pdfs`, for both PDFs) renders `CV.qmd` to
 PDF with the local LaTeX and copies it into the gitignored `_pdf/` folder,
@@ -347,7 +344,7 @@ service, and Syllabi and sample materials. Courses, awards, professional
 development and service repeat what the CV says, so a change to one of
 those in `cv/*.qmd` is made in the portfolio too. There is no
 separate teaching statement page: its prose lives in Teaching philosophy and
-Professional development; its old URLs are not redirected (§8). Under Courses each
+Professional development; there are no redirects (§8). Under Courses each
 `###` is an institution and period ("Northwestern University, 2021-2023"),
 and each course is a `####` under it, holding a pipe table
 (Semester · Student level · Students · TAs · Course rating · Instructor rating)
@@ -433,8 +430,8 @@ version, by Apurva's choice: the page is the only copy.
 ### Constraints — do not regress
 
 - **Pandoc's `section-divs` copies a header's classes onto the wrapping
-  `<section>`.** A visually-hidden rule written as `.cv-anchor { … }` collapsed
-  the entire CV body to 1px. The rule must be scoped to the element:
+  `<section>`.** An unscoped class rule such as `.cv-anchor { … }` also hits
+  the `<section>` and collapses the CV body. Scope it to the element:
   `h2.cv-anchor { … }`.
 - **The TOC only sees top-level headers.** A header nested inside a Div produces
   no TOC entry, so the filter emits a real top-level `<h2>` (visually hidden,
@@ -443,10 +440,9 @@ version, by Apurva's choice: the page is the only copy.
 - **`\subsection` is illegal inside the `cvsection` list environment.** The filter
   converts `###`/`####` to `\cvsubsection`/`\cvsubsubsection` for LaTeX.
 - **No tables inside a CV section.** A `longtable` inside the list environment
-  breaks LaTeX; this is why Experience is plain lines, not the markdown table it
-  used to be.
+  breaks LaTeX; Experience is plain lines for this reason.
 - **Section labels are placed via `\item[…]` and a redefined `\makelabel`,** not
-  `\llap` — `\llap` pushed them off the left edge of the page.
+  `\llap`, which pushes them off the left edge of the page.
   The label is `\smash`ed: a label that wraps (Grants & Awards, Course
   Design & Materials) otherwise gives the first line its depth and pushes the
   section's first entry down below the label.
@@ -478,8 +474,7 @@ Prose.
   whole directory, and includes `_includes/projects.html`, a small script
   that adds `inst-chip` classes to the JHU, Northwestern, UWO and Mathcamp category
   chips (a chip carries only its text, so CSS cannot select it).
-- **The category filter is a word cloud above the grid**, not a margin rail
-  (the rail cluttered the page). `projects/index.qmd` sets
+- **The category filter is a word cloud above the grid**, not a margin rail. `projects/index.qmd` sets
   `categories: cloud`, which Quarto puts in the right margin. mathviz's
   opt-in `category-cloud` script (`filters: [mathviz]` and
   `mathviz-page: {category-cloud: true, plotly: false, mathjs: false, css: false}` in that
@@ -514,12 +509,9 @@ Prose.
   (`COVERS`) for projects with no natural figure. The script is seeded, so
   re-running it is a no-op; output is committed and is not part of the Quarto
   build.
-- **No project hot-links a remote image, and none should.** Nine used to pull
-  from Wikimedia Commons; they broke on the published site and were replaced by
-  the generated figures above. Remote art is also third-party and can change or
-  vanish, and one 13.5 MB animated GIF slipped in that way and simply failed to
-  render. If you ever do add one, check the size first
-  (`curl -so /dev/null -w '%{size_download}'`) and its licence.
+- **No project hot-links a remote image, and none should.** Remote images
+  break, change or vanish, and can be huge. If you add one, check its size
+  first (`curl -so /dev/null -w '%{size_download}'`) and its licence.
 
 ### 5.1 The home page's lists
 
@@ -527,8 +519,7 @@ Prose.
 page pulls in via `include-after-body`: two plain text lists under the intro,
 in this order,
 with no images, cards or JavaScript, because the home page is meant to be
-quiet (an earlier version, with a "Featured" pair of image cards and a
-weighted random pick, was too busy).
+quiet.
 
 1. **Selected projects**: the projects named by slug in `PINNED` (currently
    `visual-math-lab`, `monte-carlo-methods` and `lean-mc2020`), title and `description:`. A
@@ -555,38 +546,31 @@ up on the next render; the home page lists only `PINNED` projects.
 
 ## 6. The blog
 
-The blog ("Scribbles") lives under `blog/` in this repo. It was
-originally a separate repository, `git@github.com:apurvanakade/math-blog.git`,
-which still exists as a read-only archive (see below), whose navbar brand
-was the blog's earlier name, "Sh*tty First Drafts". Here the brand is
-"Apurva Nakade", so the blog's name lives in `blog/index.qmd`'s `title:`,
-and the navbar item stays "Blog".
+The blog ("Scribbles") lives under `blog/` in this repo; the private
+`math-blog` repo is its read-only archive (see below). The navbar brand is
+"Apurva Nakade", so the blog's name is `blog/index.qmd`'s `title:`, and the
+navbar item is "Blog".
 
 ### URLs and the GitHub Pages precedence trap
 
 Posts are served directly under `/blog/`: `blog/ln-series.qmd` renders to
-`apurvanakade.github.io/blog/ln-series.html`. Earlier layouts
-(`/math-blog/...`, `/blog/posts/maths/...`, `/blog/posts/math/...`,
-`/blog/math/...`, `/blog/scribbles/...`) were
-renamed without redirects (§8), so those URLs 404. Renaming a directory or post
-again would break every link shared since, so leave the names alone.
+`apurvanakade.github.io/blog/ln-series.html`. Do not rename `blog/` or
+any post: those URLs are shared and there are no redirects (§8).
 
 GitHub serves a project site (a repo named `blog` with Pages on) at
 `apurvanakade.github.io/blog/`, and a project site takes precedence over a
 folder of the same name in this user site. **No repo named `blog` may have
-Pages enabled**, or it silently shadows every post. Pages is also off on the
-old `math-blog` archive repo; nothing here lives at `/math-blog/` any more, so
-that one is harmless either way.
+Pages enabled**, or it silently shadows every post. Pages is off on the
+`math-blog` archive repo.
 
 ### The archive repo
 
 The private `math-blog` repo is a read-only archive; do not edit it.
-Post history lives only there — the content came across as a file copy, so
-`git log` on a post in this repo starts at the merge.
+Post history before the import is only there; `git log` on a post in
+this repo starts at the import.
 
 It also holds one post with no counterpart here: `posts/scribbles/begin-again` (its path there),
-whose source was deleted but whose rendered HTML is still in that repo's `docs/`.
-Recover it from there if it is ever wanted.
+whose source is deleted but whose rendered HTML is in that repo's `docs/`.
 
 ### Structure
 
@@ -655,8 +639,8 @@ under `window.VM`. This site consumes it the same way Monte-Carlo-Methods does.
   always checks, `quarto preview` at most hourly. A new mathviz release reaches
   this site on the next render. Never edit the installed copy; fix mathviz
   upstream. `_extensions/` is gitignored, as on Monte-Carlo-Methods and
-  Visual Math Lab: a committed copy went stale at every mathviz release, and
-  the next render then left every checkout with modified tracked files.
+  Visual Math Lab: a committed copy would be modified by every render after a
+  mathviz release, leaving every checkout with modified tracked files.
 - **Opt in per post, not site-wide.** A post that uses `VM` puts
   `filters: [mathviz]` in its frontmatter. The filter loads Plotly (~3.5 MB)
   and math.js from a CDN into the page's `<head>`, so enabling it in
@@ -690,8 +674,8 @@ A post with no natural figure uses its formula as its cover:
 `_scripts/make_equation_covers.py` typesets each formula in `COVERS` with the
 local LaTeX (`latex` + `dvisvgm --no-fonts`, so glyphs become paths) onto a
 soft gradient panel, writing `blog/images/<slug>-equation.svg`.
-Output is committed. Never write a formula cover as SVG `<text>`: that is
-how `f(s1, ..., sn) != 0` ended up on the cards.
+Output is committed. Never write a formula cover as SVG `<text>`: it shows raw ASCII
+instead of typeset math.
 
 The blog index reads `title`, `date` and `description`; the home page's
 "Writing" list reads `title` and `date` (§5.1); `image` is the post's social
@@ -726,8 +710,7 @@ Photos are committed to git, in `blog/images/`, but only compressed copies.
 Git keeps every version of a file forever, so one 10 MB camera original
 costs the repo 10 MB permanently even after it is deleted, while a
 compressed copy is a few hundred KB, and GitHub's limits (about 1 GB per
-repo and per published site) then allow thousands. An external image host
-was considered and rejected for the reason §5 gives for remote art: it
+repo and per published site) then allow thousands. No external image host, for the reason §5 gives for remote art: it
 breaks, and the site stops being self-contained.
 
 The workflow: drop originals into `_photos/` (gitignored; Quarto skips it
@@ -740,9 +723,7 @@ local render.
 rotation, converts to sRGB (phones shoot Display P3), scales the long edge
 down to 1400px (twice the 40rem column, for 2x screens), saves WebP at
 quality 75, and **strips all metadata, including GPS location**, which is
-why photos never go into `blog/images/` by hand. Measured on the blog's
-photos, 1400px at quality 75 keeps a detailed photo under 400 KB, where
-1600px at 80 did not; the script flags any output above 400 KB.
+why photos never go into `blog/images/` by hand. 1400px at quality 75 keeps a detailed photo under 400 KB; the script flags any output above 400 KB.
 `--format jpg` writes JPEG instead, for a photo used as a social card on a
 platform that rejects WebP.
 
@@ -764,8 +745,7 @@ built-in `sips`. A photo in a post follows §9's rule for images: it gets a
 
 ### Drafts
 
-`blog/drafts/*.qmd` render and publish but appear in no listing. That was
-true of the standalone blog too and was preserved deliberately. Quarto's
+`blog/drafts/*.qmd` render and publish but appear in no listing. Quarto's
 listing glob `*.qmd` also matches files in subfolders, so `blog/index.qmd`
 excludes `drafts/**` explicitly. A draft with `draft: true` in its frontmatter
 is published as an empty page instead (Quarto's default draft mode). They are
@@ -784,12 +764,12 @@ Layered over mathviz's Quarto theme in `_quarto.yml`:
 There are no per-scheme site files: every rule is written once over
 `--vm-*` tokens.
 **The palette is mathviz's, not this site's**, because Apurva publishes posts
-on several mathviz sites (Monte-Carlo-Methods, Visual Math Lab) and keeping a
-second colour scheme in step was a maintenance burden. It is this site's
-original palette (warm neutrals, deep teal accent, charcoal dark theme),
-moved into mathviz's `src/css/tokens.css` so every mathviz site shares it. A
-new mathviz release re-colours this site on the next render. There is no Bootswatch base
-(cosmo/cyborg used to sit under the theme), so a Bootstrap component whose
+on several mathviz sites (Monte-Carlo-Methods, Visual Math Lab) and a
+second colour scheme would have to be kept in step. The palette (warm
+neutrals, deep teal accent, charcoal dark theme) lives in mathviz's
+`src/css/tokens.css`, shared by every mathviz site. A
+new mathviz release re-colours this site on the next render. There is no Bootswatch base,
+so a Bootstrap component whose
 default fill is light in both schemes needs a `--vm-*` rule, and that rule
 belongs in mathviz (as `.input-group-text`'s does). mathviz's
 theme also sets a few Bootstrap variables without `!default`
@@ -822,13 +802,10 @@ cloud's look and the institution colours. The grid cards are mathviz's
   [visualmathlab.com](https://www.visualmathlab.com/) so the two sites feel like
   siblings: 17px body at line-height 1.65, page titles at weight 300 with
   −0.02em tracking, section headings at weight 600 (h2 1.6rem, h3
-  1.3rem) with no rule beneath, navbar brand at weight 400. An earlier
-  serif-body / sans-heading pairing with bold, tightly-tracked headings and
-  tracked-out uppercase labels read as a corporate site; do not reintroduce
-  any of those. A serif for prose alone (Inter kept for UI) was considered
-  and deferred, not rejected.
-- **The look is minimal on purpose**: Apurva found the site busy and
-  corporate. Prose pages use a narrow ~40rem column; the CV, the teaching
+  1.3rem) with no rule beneath, navbar brand at weight 400. Do not use
+  serif body text, bold tightly-tracked headings or tracked-out uppercase
+  labels: they read as a corporate site.
+- **The look is minimal on purpose.** Prose pages use a narrow ~40rem column; the CV, the teaching
   portfolio and course pages keep 50rem (matched with `:has(.cv-section)`,
   `:has(.portfolio-stats)` and `body.course-page`), because their label, year
   and table columns overflow at 40rem. The navbar has no rule under it and
@@ -853,7 +830,7 @@ cloud's look and the institution colours. The grid cards are mathviz's
   shadows; `--vm-shadow` is a whole `box-shadow`). **Component rules in `base.scss` and
   `portfolio.css` must use those variables, never literal colours** (that is
   what keeps one rule working in both schemes), and never redefine a `--vm-*`
-  token, or the site drifts from mathviz again. To change a colour, change it
+  token, or the site drifts from mathviz. To change a colour, change it
   in mathviz upstream. There is no font variable: with a single family, Bootstrap's
   `$font-family-base` covers every element and components need no
   `font-family` of their own.
@@ -868,8 +845,8 @@ cloud's look and the institution colours. The grid cards are mathviz's
   Purple, `--inst-*` (marks) JHU Spirit Blue and Northwestern Purple (Purple
   30 in dark mode). Western is **gold**, not its own purple: Western Purple
   `#4F2683` is indistinguishable from Northwestern Purple `#4E2A84`, teal is
-  ruled out because it is the accent, and orange (its earlier colour) sat too
-  close to Mathcamp's red. Gold is too pale for white text, so its chips take
+  ruled out because it is the accent, and orange is too close to
+  Mathcamp's red. Gold is too pale for white text, so its chips take
   dark text, and the light-mode mark is a darker gold (`#B8860B`) to stay
   visible on the page. Canada/USA Mathcamp is a fourth
   "institution", in its own red `#EB0A2D` (from mathcamp.org; `#F4707F` in
@@ -905,16 +882,8 @@ cloud's look and the institution colours. The grid cards are mathviz's
 
 ## 8. Redirects
 
-There are none, by Apurva's choice. Pages that moved in the 2026
-reorganisation (`notes.html`, `rec letters.html`, `teaching statement.html`,
-`teaching-statement.html`, every post under `/math-blog/`, now under
-`/blog/`, everything under `/blog/maths/` and `/blog/posts/maths/`, and every
-post under `/blog/posts/`, `/blog/math/` or `/blog/scribbles/`, now directly
-under `/blog/`, and every page and PDF under `/courses/<course>/`, now
-`/courses/<course>.html` and `/courses/<course>-*.pdf`) now 404 at their old
-addresses. Do not add a redirect
-mechanism back unless asked. A page moved from here on breaks its
-old links, so prefer keeping URLs stable.
+There are none, by Apurva's choice. Do not add a redirect mechanism unless
+asked. A moved page breaks its old links, so keep URLs stable.
 
 ---
 
@@ -938,7 +907,7 @@ old links, so prefer keeping URLs stable.
   frontmatter `description:` text, which also feeds the generated
   home-page cards.
 - Section headers are `##` / `###`. Do not use `{-}` to hide sections from the
-  TOC any more; the listing and CV layouts handle their own navigation.
+  TOC; the listing and CV layouts handle their own navigation.
 
 ---
 
@@ -967,6 +936,5 @@ from the files themselves. Each one is described in full in the section named.
   the gitignored `_pdf/` rather than the repo root, because a full
   `quarto render` deletes a `CV.pdf` or `teaching-portfolio.pdf` left at the
   root (both pages have a PDF format, and Quarto clears their old output).
-- **All cover art is local** (§5). Nothing hot-links a remote image any
-  more; `_scripts/make_covers.py` is the only source of
+- **All cover art is local** (§5). Nothing hot-links a remote image; `_scripts/make_covers.py` is the only source of
   `images/projects/*.svg`; the `*.png` covers are committed screenshots.
