@@ -36,13 +36,14 @@ body.course-page main.content { max-width: 50rem; }
 
 // --------------------------------------------------------------- home page
 // The solana about template sits the photo beside the title, top-aligned to the
-// h1's line box; the half-leading above the glyphs left the photo about 7px
-// higher than the cap line. Below lg the photo stacks above the text instead.
+// h1's line box. The photo is a full-bleed portrait, so it needs the margin to
+// start at the h1's cap line rather than at the half-leading and title-block
+// margin above the glyphs. Below lg the photo stacks above the text instead.
 // Quarto's template means to centre it there, but its media query is followed
 // by an unscoped `align-items: start` on the same selector, which wins, so the
 // stacked photo sat flush left. Restate the centring after it.
 @include media-breakpoint-up(lg) {
-  .quarto-about-solana .about-image { margin-top: 0.4rem; }
+  .quarto-about-solana .about-image { margin-top: 2.1rem; }
 }
 @include media-breakpoint-down(lg) {
   div.quarto-about-solana .about-entity { align-items: center; }
@@ -51,7 +52,7 @@ body.course-page main.content { max-width: 50rem; }
 // The intro is the page: the photo smaller, the contact links plain text
 // rather than outlined buttons, the pronunciation grey rather than accent.
 // Quarto's own rules start with `div.`, so these do too.
-div.quarto-about-solana .about-entity .about-image { width: 11rem !important; height: auto !important; }
+div.quarto-about-solana .about-entity .about-image { width: 13rem !important; height: auto !important; }
 div.quarto-about-solana .about-entity .about-links {
   flex-direction: row;
   column-gap: 1.25rem;
