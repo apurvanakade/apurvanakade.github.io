@@ -255,7 +255,7 @@ easy to read, give it a `###`, not fewer words.
 shapes into page furniture: each `###` and what follows it, up to the next
 `##` or `###`, becomes a closed `<details class="course-fold">` keeping the
 heading's id, so `courses/_metadata.yml` sets `toc-depth: 2` (the toggles'
-headings are no longer headings); the bullet list before the first `##`, and
+headings are not headings); the bullet list before the first `##`, and
 any later list whose items are each a single link, becomes pill buttons, in
 a row when no item has a note, else one per line with the note beside it; a
 table whose first column is "Project" with a "Description" column (project
