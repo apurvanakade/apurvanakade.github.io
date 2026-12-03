@@ -1,7 +1,7 @@
 ---
 title: Apurva Nakade
 subtitle: <a href="https://ipa-reader.com/?text=%C9%99p%CA%8Arv%C9%99%20n%C9%91%CB%90k%C9%91d%C9%9B" target="_blank">əpʊrvə nɑːkɑːdɛ</a>
-image: images/cartoon0.png
+image: images/headshot.jpg
 about:
   template: solana
   image-shape: rounded
