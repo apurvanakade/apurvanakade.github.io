@@ -68,6 +68,10 @@ For $f(x) = x^k$,
 $$
 I^\alpha x^k = \frac{\Gamma(k+1)}{\Gamma(k + \alpha + 1)} \, x^{k + \alpha}.
 $$
+When $\alpha = n$ and $k$ are both non-negative integers, the Gamma functions are factorials, and this is exactly what integrating $x^k$ $n$ times gives:
+$$
+I^n x^k = \frac{k!}{(k + n)!} \, x^{k + n} = \frac{x^{k+n}}{(k+1)(k+2)\cdots(k+n)}.
+$$
 Taking $k = 0$ and $\alpha = 1/2$, the half-integral of the constant function $1$ is $2\sqrt{x/\pi}$.
 
 ## A concrete use: the tautochrone
