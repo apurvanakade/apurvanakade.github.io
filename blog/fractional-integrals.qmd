@@ -457,10 +457,12 @@ since $\Gamma(1/2) = \sqrt{\pi}$. The descent time is a half-integral of $s'$!
 
 Now suppose $T$ is the same for every release height $y_0$. **Then $I^{1/2} s'$ should be a constant:**
 $$
-I^{1/2} s' = c.
+\boxed{\, I^{1/2} s' = c \,}
 $$
-Apply $I^{1/2}$ to both sides. On the left, $I^{1/2} I^{1/2} s' = I s'$ by the semigroup law (@thm-semigroup), and $I s' = s$ because the arc length at the bottom is $s(0) = 0$. On the right, the half-integral of a constant is $c$ times @eq-half-integral-of-one. So
+This can be thought of as the tautochrone differential equation (here $s$ is the arc length).
+
+To solve it, apply $I^{1/2}$ to both sides. On the left, $I^{1/2} I^{1/2} s' = I s'$ by the semigroup law (@thm-semigroup), and $I s' = s$ because the arc length at the bottom is $s(0) = 0$. On the right, the half-integral of a constant is $c$ times @eq-half-integral-of-one. So
 $$
-s(y) = \frac{2c}{\sqrt{\pi}} \, \sqrt{y}.
+s(y) = c' \sqrt{y}.
 $$
-So the arc length from the bottom grows like the square root of the height. The curve with this property is the cycloid, traced by a point on a circle rolling along the underside of a line: for a circle of radius $r$, $s = \sqrt{8ry}$. Since $c = T\sqrt{2g/\pi}$, matching the constants gives $T = \pi\sqrt{r/g}$. Wikipedia's article on the tautochrone curve gives [Abel's solution](https://en.wikipedia.org/wiki/Tautochrone_curve#Abel's_solution) in full, including the step from $s \propto \sqrt{y}$ to the cycloid.
+where $c'$ is another constant. Abel showed that the curve with this property is the cycloid, traced by a point on a circle rolling along the underside of a line! See Wikipedia's article on the tautochrone curve gives [Abel's solution](https://en.wikipedia.org/wiki/Tautochrone_curve#Abel's_solution) in full, including the step from $s \propto \sqrt{y}$ to the cycloid.
