@@ -26,7 +26,10 @@
 --                                  # width, behind a slim rail at the left
 --                                  # edge; a string names the pin's
 --                                  # localStorage key (true:
---                                  # "vm-sidebar-pinned")
+--                                  # "vm-sidebar-pinned"); a map takes
+--                                  # pin-key: (that key) and default:
+--                                  # closed (start closed at every width
+--                                  # instead of pinned from 992px up)
 --     sidebar-search: true         # a search box atop Quarto's sidebar that
 --                                  # narrows the menu to matching titles
 --     category-cloud: true         # a listing's category cloud above its
@@ -45,6 +48,10 @@
 --     quiet-apps: true             # every .vm-app without panel boxes,
 --                                  # readout tiles or a legend frame;
 --                                  # Share on hover
+--     quiet-toc: true              # the table of contents without its
+--                                  # heading and rule, in small soft
+--                                  # text, faded until hovered, at the
+--                                  # middle of the window's height
 --
 -- One page changes options with `mathviz-page:` in its front matter, never
 -- with `mathviz:` there. Quarto merges a page's front matter over the
@@ -69,7 +76,7 @@
 --
 -- Keep VERSION in step with _extension.yml and package.json --
 -- scripts/build.mjs refuses to build when the three disagree.
-local VERSION    = "1.11.0"
+local VERSION    = "1.17.0"
 local PLOTLY_URL = "https://cdn.plot.ly/plotly-2.35.2.min.js"
 local MATHJS_URL = "https://cdn.jsdelivr.net/npm/mathjs@15.2.0/lib/browser/math.js"
 
@@ -236,10 +243,15 @@ function Pandoc(doc)
   -- custom properties on :root, Quarto's defaults when unset. Only when
   -- the rail is on: nothing here reaches a page that doesn't use it.
   if enabled(opts, "sidebar-rail") then
-    local pin = opts["sidebar-rail"]
-    local pinKey = nil
-    if type(pin) ~= "boolean" then pinKey = pandoc.utils.stringify(pin) end
-    chrome("sidebar-rail", { ["sidebar-pin-key"] = pinKey })
+    local rail = opts["sidebar-rail"]
+    local pinKey, startState = nil, nil
+    if pandoc.utils.type(rail) == "table" then
+      pinKey = subOption(opts, "sidebar-rail", "pin-key")
+      startState = subOption(opts, "sidebar-rail", "default")
+    elseif type(rail) ~= "boolean" then
+      pinKey = pandoc.utils.stringify(rail)
+    end
+    chrome("sidebar-rail", { ["sidebar-pin-key"] = pinKey, ["sidebar-default"] = startState })
     local grid = doc.meta.grid
     local function gridValue(key, default)
       if pandoc.utils.type(grid) ~= "table" or grid[key] == nil then return default end
@@ -256,12 +268,29 @@ function Pandoc(doc)
   if enabled(opts, "sidebar-search") then
     chrome("sidebar-search")
   end
+  -- On unless `smooth-scroll: false`: the one piece of chrome a site opts
+  -- out of, since it changes nothing a page is laid out with. Not on a page
+  -- that turns on Quarto's own `smooth-scroll` (format metadata, so a plain
+  -- top-level key here): that loads zenscroll, which drives the scroll from
+  -- script, frame by frame, and with the CSS property on as well each of
+  -- its steps would itself be animated.
+  if option(opts, "smooth-scroll", true) ~= false and doc.meta["smooth-scroll"] ~= true then
+    chrome("smooth-scroll")
+  end
   -- Stylesheet only: no script, no settings.
   if enabled(opts, "quiet-apps") then
     quarto.doc.add_html_dependency({
       name = "mathviz-quiet-apps",
       version = VERSION,
       stylesheets = { "chrome/quiet-apps.css" }
+    })
+  end
+  -- Stylesheet only too.
+  if enabled(opts, "quiet-toc") then
+    quarto.doc.add_html_dependency({
+      name = "mathviz-quiet-toc",
+      version = VERSION,
+      stylesheets = { "chrome/quiet-toc.css" }
     })
   end
   if enabled(opts, "category-cloud") then
