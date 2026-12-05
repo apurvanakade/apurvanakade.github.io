@@ -47,7 +47,7 @@ This follows by induction, swapping the order of integration at each step.
 
 I had never seen this formula before, and I don't quite understand what it means. It is much weaker than the previous formula, as it applies to real functions and is about the real line, meaning no connections to geometry or topology. Still, the parallel is stunning.
 
-I read the Wikipedia article about this, and one use it suggested was generalizing to _fractional integration_, and using these fractional derivatives and integrals in differential equations for better modeling. Fascinating...
+I read the [Wikipedia article](https://en.wikipedia.org/wiki/Cauchy_formula_for_repeated_integration) about this, and one use it suggested was generalizing to _fractional integration_, and using these fractional derivatives and integrals in differential equations for better modeling. Fascinating...
 
 ### Replacing the factorial
 
