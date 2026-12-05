@@ -133,7 +133,7 @@ I^\alpha I^\beta = I^{\alpha + \beta}.
 $$
 :::
 
-This is a restatement of the Beta integral. In particular, $I^{1/2}$ applied twice is $I$: half-integrating twice is integrating once.
+In particular, $I^{1/2}$ applied twice is $I$: half-integrating twice is integrating once.
 
 ### An example
 
@@ -145,13 +145,13 @@ When $\alpha = n$ and $k$ are both non-negative integers, the Gamma functions ar
 $$
 I^n x^k = \frac{k!}{(k + n)!} \, x^{k + n} = \frac{x^{k+n}}{(k+1)(k+2)\cdots(k+n)}.
 $$
-Taking $k = 0$ and $\alpha = 1/2$, the half-integral of the constant function $1$ is $2\sqrt{x/\pi}$.
+Taking $k = 0$ and $\alpha = 1/2$, the half-integral of the constant function $1$ is $\dfrac{2}{\sqrt{\pi}}\sqrt{x}$.
 
 ## A concrete use: the tautochrone
 
-The first application of a fractional integral is older than the name. In 1823, Abel asked: on which curve does a bead, sliding without friction under gravity, take the same time to reach the bottom no matter where it starts?
+The first application of a fractional integral is older than the name. Consider the question, on which curve does a bead, sliding without friction under gravity, take the same time to reach the bottom no matter where it starts? This was solved by Abel in 1823 and the differential equation involves a fractional integral.
 
-Try it. Four beads are released from rest at different heights on a track 1 m tall. On the cycloid they all reach the bottom together. Pick another track to see that this is special.
+Try it yourself. Which curve is this? Pick another track to see that this is special.
 
 ```{ojs}
 //| output: false
@@ -185,7 +185,7 @@ function tautTrack(name) {
     const u = i / 4000
     let x = u * tautWidth
     let y = 0
-    if (name === "Cycloid") {
+    if (name === "Tautochrone") {
       const theta = u * Math.PI
       x = (theta + Math.sin(theta)) / 2
       y = (1 - Math.cos(theta)) / 2
@@ -274,7 +274,7 @@ function tautSlide(track, y0) {
 ::: {#tautochrone-app .vm-app}
 ::: {.ojs-panel .ojs-row}
 ```{ojs}
-viewof tautCurve = Inputs.radio(["Line", "Parabola", "Circle", "Cycloid"], {label: "Track", value: "Cycloid"})
+viewof tautCurve = Inputs.radio(["Line", "Parabola", "Circle", "Tautochrone"], {label: "Track", value: "Tautochrone"})
 ```
 :::
 
@@ -351,7 +351,7 @@ viewof tautTime = Inputs.range([0, 1], {label: "time (s)", step: 0.005, value: 0
 ```{ojs}
 {
   // Every track, not just the chosen one: seconds from each release height.
-  const names = ["Line", "Parabola", "Circle", "Cycloid"]
+  const names = ["Line", "Parabola", "Circle", "Tautochrone"]
   const rows = []
   for (const y0 of tautStarts) rows.push([y0.toFixed(2) + " m"])
   for (const name of names) {
@@ -375,7 +375,7 @@ since $\Gamma(1/2) = \sqrt{\pi}$. The descent time is a half-integral of $s'$.
 {
   // The derivation's variables on the cycloid: a bead released at height y,
   // now at height eta, with the arc s(eta) still ahead of it.
-  const track = tautTrack("Cycloid")
+  const track = tautTrack("Tautochrone")
   const release = 0.85
   const eta = 0.4
   let top = 0
