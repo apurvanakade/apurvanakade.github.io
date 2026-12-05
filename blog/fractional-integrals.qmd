@@ -89,10 +89,11 @@ tautG = 9.81          // gravity, m/s^2
 tautWidth = Math.PI / 2   // the track is 1 m tall and pi/2 m wide: half an arch of a cycloid
 tautStarts = [1, 0.7, 0.4, 0.15]   // release heights, m
 
-// The slider's times: 0, 0.025, ..., 1 s.
+// The slider's times: 0, 0.005, ..., 1 s. The step is fine enough that a
+// play sweep shows a new position on every frame.
 tautTimes = {
   const times = []
-  for (let k = 0; k <= 40; k++) times.push(k * 0.025)
+  for (let k = 0; k <= 200; k++) times.push(k * 0.005)
   return times
 }
 
@@ -210,14 +211,14 @@ tautRun = {
 ```
 
 ::: {.ojs-chart-block}
-::: {.ojs-chart-controls}
+::: {.ojs-chart-controls data-vm-play-duration="2500"}
 ```{ojs}
-viewof tautTime = Inputs.range([0, 1], {label: "time (s)", step: 0.025, value: 0})
+viewof tautTime = Inputs.range([0, 1], {label: "time (s)", step: 0.005, value: 0})
 ```
 :::
 ```{ojs}
 {
-  const step = Math.round(tautTime / 0.025)
+  const step = Math.round(tautTime / 0.005)
   const colors = [chartColors.fn, chartColors.alt, chartColors.accent2, chartColors.accent3]
   const trackX = []
   const trackY = []
