@@ -1,12 +1,22 @@
 ---
 title: "Fractional integrals"
 description: "Integrating a function half a time."
-date: 2026-11-17
+date: 2026-12-05
 author: Apurva Nakade
 categories: [math]
 image: "images/fractional-integrals-equation.svg"
 filters: [mathviz]
 ---
+
+```{ojs}
+//| output: false
+vmTheme = Generators.observe(notify => VM.plotting.onThemeChange(notify))
+chartColors = VM.plotting.colors(vmTheme)
+regionPlot = VM.plotting.persistentPlot({aspectRatio: 1, maxHeight: "240px"})
+tautPlot = VM.plotting.persistentPlot({aspectRatio: 1.5})
+tautSketchPlot = VM.plotting.persistentPlot({aspectRatio: 1.5})
+tautCycloidPlot = VM.plotting.persistentPlot({aspectRatio: 2.4})
+```
 
 My favorite thing in a student presentation is learning a simple new math fact that I had not known before.
 I teach in an applied math department, so most talks are about applications of methods to other fields, graphs of numerical analysis, etc.
@@ -16,7 +26,7 @@ Here's one such fact I learned from the presentations in my Computational Math c
 
 But first, a better-known result from complex analysis.
 
-### Cauchy's integral formula for repeated differentiation
+## Cauchy's integral formula for repeated differentiation
 
 Suppose you have a holomorphic (complex differentiable) function $f: \mathbb{C} \to \mathbb{C}$.
 Cauchy's integral formula says that its value at any point $a$ is determined by its values on any loop $\gamma$ going once counterclockwise around $a$:
@@ -34,7 +44,7 @@ f^{(n)}(a) = \frac{n!}{2\pi i} \oint_\gamma \frac{f(z)}{(z - a)^{n+1}} \, dz.
 $$
 :::
 
-This is a foundational formula in complex analysis that foreshadows its connections to algebraic geometry and algebraic topology. 
+This is a foundational formula in complex analysis.
 It turns out there is a related formula for repeated integration, but this time for _real functions_!
 
 ## Cauchy's formula for repeated integration
@@ -43,11 +53,10 @@ Suppose $f: \mathbb{R} \to \mathbb{R}$ is continuous. For $n \ge 1$, define $I^n
 $$
 (I^n f)(x) = \int_0^x \int_0^{u_1} \cdots \int_0^{u_{n-1}} f(u_n) \, du_n \cdots du_2 \, du_1,
 $$
-with $u_1$ running over $[0, x]$ and each $u_{k+1}$ over $[0, u_k]$. 
- So the variables satisfy $0 \le u_n \le u_{n-1} \le \cdots \le u_1 \le x$. 
- Note that $If(x)$ is just the antiderivative of $f$ that vanishes at 0. So we can think of $I^nf$ as the $n^{th}$ antiderivative.
- 
- 
+with $u_1$ running over $[0, x]$ and each $u_{k+1}$ over $[0, u_k]$.
+So the variables satisfy $0 \le u_n \le u_{n-1} \le \cdots \le u_1 \le x$.
+Note that $(If)(x)$ is just the antiderivative of $f$ that vanishes at 0. So we can think of $I^n f$ as the $n$th antiderivative.
+
 Cauchy's formula for repeated integration says the nested integrals collapse into one.
 
 ::: {#thm-cauchy-integration}
@@ -64,10 +73,6 @@ $$
 (I^2 f)(x) = \int_0^x \Big( \int_0^u f(t) \, dt \Big) du.
 $$
 Here the outer variable $u$ runs over $[0, x]$, and for each $u$ the inner variable $t$ runs over $[0, u]$. So the pairs $(t, u)$ fill the triangle $0 \le t \le u \le x$: the part of the square $[0, x] \times [0, x]$ above the diagonal $u = t$, shaded in the diagram below.
-
-```{ojs}
-regionPlot = VM.plotting.persistentPlot({aspectRatio: 1, maxHeight: "240px"})
-```
 
 ```{ojs}
 {
@@ -111,11 +116,11 @@ Changing the order of integration gives us
 $$
 (I^2 f)(x) = \int_0^x \int_t^x f(t) \, du \, dt = \int_0^x (x - t) f(t) \, dt,
 $$
-matching the direct formula with $n = 2$. The inner integral over $u$ does not involve $f$, so it is just the length $x - t$. The general case follows by induction, with the same change of order at each step.
+matching the theorem with $n = 2$. The inner integral over $u$ does not involve $f$, so it is just the length $x - t$. The general case follows by induction, with the same change of order at each step.
 
-I had never seen this formula before, and I don't quite understand what it means. I read the [Wikipedia article](https://en.wikipedia.org/wiki/Cauchy_formula_for_repeated_integration) about this, and one use it suggested was generalizing to _fractional integration_, and using these fractional derivatives and integrals in differential equations for better modeling. 
+I had never seen this formula before, and I don't quite understand what it means. The [Wikipedia article](https://en.wikipedia.org/wiki/Cauchy_formula_for_repeated_integration) suggests one use: generalizing it to _fractional integration_.
 
-### Fractional integrals
+## Fractional integrals
 
 The only place where $n$ needs to be an integer is the factorial. Replacing $(n-1)!$ with $\Gamma(n)$ gives the **Riemann–Liouville fractional integral**, defined for every $\alpha > 0$:
 $$
@@ -133,6 +138,7 @@ I^\alpha I^\beta = I^{\alpha + \beta}.
 $$
 :::
 
+This law is related to the [Beta integral](https://en.wikipedia.org/wiki/Beta_function).
 In particular, $I^{1/2}$ applied twice is $I$: half-integrating twice is integrating once.
 
 ### An example
@@ -152,18 +158,9 @@ $$ {#eq-half-integral-of-one}
 
 ## A concrete use: the tautochrone
 
-The first application of a fractional integral is older than the name. Consider the question, on which curve does a bead, sliding without friction under gravity, take the same time to reach the bottom no matter where it starts? This was solved by Abel in 1823 and the differential equation involves a fractional integral.
+The first application of a fractional integral is older than the name. Consider the question: on which curve does a bead, sliding without friction under gravity, take the same time to reach the bottom no matter where it starts? Huygens solved this geometrically in 1659. In 1823 Abel solved it again, with an integral equation that involves a fractional integral.
 
-Try it yourself. Which curve is this? Pick another track to see that this is special.
-
-```{ojs}
-//| output: false
-vmTheme = Generators.observe(notify => VM.plotting.onThemeChange(notify))
-chartColors = VM.plotting.colors(vmTheme)
-tautPlot = VM.plotting.persistentPlot({aspectRatio: 1.5})
-tautSketchPlot = VM.plotting.persistentPlot({aspectRatio: 1.5})
-tautCycloidPlot = VM.plotting.persistentPlot({aspectRatio: 2.4})
-```
+Try it yourself. Watch the four beads arrive together, then pick another track to see that this is special.
 
 ```{ojs}
 //| output: false
@@ -369,7 +366,7 @@ viewof tautTime = Inputs.range([0, 1], {label: "time (s)", step: 0.004, value: 0
 ```
 :::
 
-To derive the differential equation, denote by $y$ the height of the bead from the bottom. Suppose $y_0$ is the height at which the bead is released so the speed at $y=y_0$ is 0. Let $s(y)$ be the length of the curve from the bottom up to height $y$. 
+To derive the integral equation, denote by $y$ the height of the bead from the bottom. Suppose $y_0$ is the height at which the bead is released, so the speed at $y = y_0$ is 0. Let $s(y)$ be the length of the curve from the bottom up to height $y$.
 
 ```{ojs}
 {
@@ -432,21 +429,19 @@ To derive the differential equation, denote by $y$ the height of the bead from t
 }
 ```
 
+Suppose the speed of the bead at height $y$ is $v(y)$. Then by conservation of energy,
+$$
+\frac{1}{2} m v(y)^2 = mg (y_0 - y),
+$$
+so
+$$
+v(y) = \sqrt{2g(y_0 - y)}.
+$$
 
-
-
-Suppose the speed of the bead at height $y$ is $v$. Then by conservation of energy, 
-
-$$ \dfrac{1}{2}mv(y)^2 = mg (y_0 - y)$$
-
-giving us  
-
-$$v(y) = \sqrt{2g(y_0 - y)}.$$ 
-
-Suppose $ds$ denotes a small length of the string. Then
+Suppose $ds$ denotes a small length of the curve. Then
 $$
 \begin{aligned}
-T(y_0) 
+T(y_0)
 &= \int_0^{s(y_0)} \frac{ds}{v} \\
 &= \int_0^{y_0} \frac{s'(y)}{\sqrt{2g(y_0 - y)}} \, dy \\
 &= \sqrt{\frac{1}{2g}} \int_0^{y_0} \frac{s'(y)}{\sqrt{y_0 - y}} \, dy \\
@@ -460,13 +455,13 @@ Now suppose $T$ is the same for every release height $y_0$. **Then $I^{1/2} s'$ 
 $$
 \boxed{\, I^{1/2} s' = c \,}
 $$
-This can be thought of as the tautochrone differential equation (here $s$ is the arc length).
+This can be thought of as the tautochrone integral equation (here $s$ is the arc length).
 
-To solve it, apply $I^{1/2}$ to both sides. On the left, $I^{1/2} I^{1/2} s' = I s'$ by the semigroup law (@thm-semigroup), and $I s' = s$ because the arc length at the bottom is $s(0) = 0$. On the right, the half-integral of a constant is $c$ times @eq-half-integral-of-one. So
+To solve it, apply $I^{1/2}$ to both sides. On the left, $I^{1/2} I^{1/2} s' = I s'$ by the semigroup law (@thm-semigroup), and $I s' = s$ because the arc length at the bottom is $s(0) = 0$. On the right, the half-integral of the constant $c$ is $2c\sqrt{y}/\sqrt{\pi}$ by @eq-half-integral-of-one. So
 $$
-s(y) = c' \sqrt{y}.
+s(y) = c' \sqrt{y},
 $$
-where $c'$ is another constant. Abel showed that the curve with this property is the cycloid, traced by a point on a circle rolling along the underside of a line!
+where $c'$ is another constant. The curve with this property is the cycloid, traced by a point on a circle rolling along the underside of a line!
 
 ```{ojs}
 {
@@ -519,3 +514,5 @@ where $c'$ is another constant. Abel showed that the curve with this property is
 ```
 
 Wikipedia's article on the tautochrone curve gives [Abel's solution](https://en.wikipedia.org/wiki/Tautochrone_curve#Abel's_solution) in full, including the step from $s \propto \sqrt{y}$ to the cycloid.
+
+Not bad for a fact I picked up from a student presentation: a formula for repeated integration, stretched to half an integral, that explains why the beads arrive together.
