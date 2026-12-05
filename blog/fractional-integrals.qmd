@@ -15,7 +15,7 @@ Here's one such fact I learned from the presentations in my Computational Math c
 
 But first, a better-known result from complex analysis.
 
-## Cauchy's integral formula for repeated differentiation
+### Cauchy's integral formula for repeated differentiation
 
 Suppose you have a holomorphic (think smooth) function $f: \mathbb{C} \to \mathbb{C}$.
 Cauchy's integral formula says that its value at any point $a$ is determined by its values on any loop $\gamma$ going once counterclockwise around $a$:
@@ -28,8 +28,7 @@ f^{(n)}(a) = \frac{n!}{2\pi i} \oint_\gamma \frac{f(z)}{(z - a)^{n+1}} \, dz.
 $$
 So differentiating $n$ times collapses into a single integral, and $n$ appears only in the factorial and the exponent.
 
-This is a foundational formula in complex analysis that foreshadows its connections to algebraic geometry and algebraic topology. The fact that it works for any loop tells us that it contains some kind of homotopical or homological information (algebraic topology), and suggests that, thanks to complex rigidity, we can interpret it as being about zeros of sections of certain line bundles (algebraic geometry).
-
+This is a foundational formula in complex analysis that foreshadows its connections to algebraic geometry and algebraic topology. 
 It turns out there is a related formula for repeated integration, but this time for _real functions_!
 
 ## Cauchy's formula for repeated integration
@@ -43,9 +42,13 @@ Integrating $n$ times collapses into a single integral:
 $$
 (I^n f)(x) = \frac{1}{(n-1)!} \int_0^x (x - t)^{n-1} f(t) \, dt.
 $$
-This follows by induction, swapping the order of integration at each step.
+For $n = 2$, write out the double integral and swap the order of integration. The region is $0 \le t \le u \le x$, so for a fixed $t$ the variable $u$ runs from $t$ to $x$:
+$$
+(I^2 f)(x) = \int_0^x \int_0^u f(t) \, dt \, du = \int_0^x \int_t^x f(t) \, du \, dt = \int_0^x (x - t) f(t) \, dt.
+$$
+The inner integral no longer involves $f$, so it can be computed: it is just the length $x - t$. The general case follows by induction, with the same swap at each step.
 
-I had never seen this formula before, and I don't quite understand what it means. It is much weaker than the previous formula, as it applies to real functions and is about the real line, meaning no connections to geometry or topology. Still, the parallel is stunning.
+I had never seen this formula before, and I don't quite understand what it means. 
 
 I read the [Wikipedia article](https://en.wikipedia.org/wiki/Cauchy_formula_for_repeated_integration) about this, and one use it suggested was generalizing to _fractional integration_, and using these fractional derivatives and integrals in differential equations for better modeling. Fascinating...
 
