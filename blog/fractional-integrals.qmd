@@ -5,6 +5,7 @@ date: 2026-11-17
 author: Apurva Nakade
 categories: [math]
 image: "images/fractional-integrals-equation.svg"
+filters: [mathviz]
 ---
 
 My favorite thing in a student presentation is learning a simple new math fact that I had not known before.
@@ -72,6 +73,218 @@ Taking $k = 0$ and $\alpha = 1/2$, the half-integral of the constant function $1
 ## A concrete use: the tautochrone
 
 The first application of a fractional integral is older than the name. In 1823, Abel asked: on which curve does a bead, sliding without friction under gravity, take the same time to reach the bottom no matter where it starts?
+
+Try it. Four beads are released from rest at different heights on a track 1 m tall. Pick a track and press ▶ on the time slider: on which one do they all arrive together?
+
+```{ojs}
+//| output: false
+vmTheme = Generators.observe(notify => VM.plotting.onThemeChange(notify))
+chartColors = VM.plotting.colors(vmTheme)
+tautPlot = VM.plotting.persistentPlot({aspectRatio: 1.5})
+```
+
+```{ojs}
+//| output: false
+tautG = 9.81          // gravity, m/s^2
+tautWidth = Math.PI / 2   // the track is 1 m tall and pi/2 m wide: half an arch of a cycloid
+tautStarts = [1, 0.7, 0.4, 0.15]   // release heights, m
+
+// The slider's times: 0, 0.025, ..., 1 s.
+tautTimes = {
+  const times = []
+  for (let k = 0; k <= 40; k++) times.push(k * 0.025)
+  return times
+}
+
+// A track from (0, 1) down to its lowest point (tautWidth, 0), as n equal
+// steps of arc length ds measured from the bottom, so that xs[i], ys[i] is
+// the point at arc length i * ds.
+function tautTrack(name) {
+  const px = []
+  const py = []
+  for (let i = 0; i <= 4000; i++) {
+    const u = i / 4000
+    let x = u * tautWidth
+    let y = 0
+    if (name === "Cycloid") {
+      const theta = u * Math.PI
+      x = (theta + Math.sin(theta)) / 2
+      y = (1 - Math.cos(theta)) / 2
+    } else if (name === "Line") {
+      y = u
+    } else if (name === "Parabola") {
+      y = u * u
+    } else if (name === "Circle") {
+      // The circle through both ends that is horizontal at the bottom.
+      const radius = (tautWidth * tautWidth + 1) / 2
+      y = radius - Math.sqrt(radius * radius - x * x)
+    }
+    px.push(x)
+    py.push(y)
+  }
+  const ps = [0]
+  for (let i = 1; i < px.length; i++) {
+    ps.push(ps[i - 1] + Math.hypot(px[i] - px[i - 1], py[i] - py[i - 1]))
+  }
+  const n = 4000
+  const length = ps[ps.length - 1]
+  const ds = length / n
+  const xs = []
+  const ys = []
+  let j = 0
+  for (let i = 0; i <= n; i++) {
+    const s = Math.min(i * ds, length)
+    while (j < ps.length - 2 && ps[j + 1] < s) j++
+    const w = (s - ps[j]) / (ps[j + 1] - ps[j])
+    xs.push(tautWidth - (px[j] + w * (px[j + 1] - px[j])))
+    ys.push(py[j] + w * (py[j + 1] - py[j]))
+  }
+  return {xs, ys, ds, n}
+}
+
+// The point of the track at arc length s, and the slope dy/ds there.
+function tautPoint(track, s) {
+  let i = Math.floor(s / track.ds)
+  if (i < 0) i = 0
+  if (i > track.n - 1) i = track.n - 1
+  const w = s / track.ds - i
+  return {
+    x: track.xs[i] + w * (track.xs[i + 1] - track.xs[i]),
+    y: track.ys[i] + w * (track.ys[i + 1] - track.ys[i]),
+    slope: (track.ys[i + 1] - track.ys[i]) / track.ds
+  }
+}
+
+// A bead released from rest at height y0: its position at each slider time,
+// and when it reaches the bottom (null if it hasn't by the last one). Along
+// the track, s'' = -g dy/ds, stepped in time with a small fixed step.
+function tautSlide(track, y0) {
+  let i = 0
+  while (i < track.n && track.ys[i + 1] < y0) i++
+  let s = track.n * track.ds
+  if (i < track.n) s = (i + (y0 - track.ys[i]) / (track.ys[i + 1] - track.ys[i])) * track.ds
+  const dt = 1e-5
+  const xs = []
+  const ys = []
+  let v = 0
+  let t = 0
+  let arrival = null
+  let next = 0
+  while (next < tautTimes.length) {
+    if (t >= tautTimes[next] - 1e-12) {
+      const point = tautPoint(track, s)
+      xs.push(point.x)
+      ys.push(point.y)
+      next++
+    }
+    if (arrival === null) {
+      v += tautG * tautPoint(track, s).slope * dt
+      const before = s
+      s -= v * dt
+      if (s <= 0) {
+        arrival = t + dt * before / (before - s)
+        s = 0
+      }
+    }
+    t += dt
+  }
+  return {xs, ys, arrival}
+}
+```
+
+::: {#tautochrone-app .vm-app}
+::: {.ojs-panel .ojs-row}
+```{ojs}
+viewof tautCurve = Inputs.radio(["Line", "Parabola", "Circle", "Cycloid"], {label: "Track", value: "Line"})
+```
+:::
+
+```{ojs}
+//| output: false
+tautRun = {
+  const track = tautTrack(tautCurve)
+  const beads = []
+  for (const y0 of tautStarts) beads.push(tautSlide(track, y0))
+  return {track, beads}
+}
+```
+
+::: {.ojs-chart-block}
+::: {.ojs-chart-controls}
+```{ojs}
+viewof tautTime = Inputs.range([0, 1], {label: "time (s)", step: 0.025, value: 0})
+```
+:::
+```{ojs}
+{
+  const step = Math.round(tautTime / 0.025)
+  const colors = [chartColors.fn, chartColors.alt, chartColors.accent2, chartColors.accent3]
+  const trackX = []
+  const trackY = []
+  for (let i = 0; i <= tautRun.track.n; i += 20) {
+    trackX.push(tautRun.track.xs[i])
+    trackY.push(tautRun.track.ys[i])
+  }
+  const startX = []
+  const startY = []
+  const beadX = []
+  const beadY = []
+  for (const bead of tautRun.beads) {
+    startX.push(bead.xs[0])
+    startY.push(bead.ys[0])
+    beadX.push(bead.xs[step])
+    beadY.push(bead.ys[step])
+  }
+  const data = [
+    {x: trackX, y: trackY, type: "scatter", mode: "lines", showlegend: false, hoverinfo: "skip",
+      line: {color: chartColors.ink, width: 2.5}},
+    // Where each bead started.
+    {x: startX, y: startY, type: "scatter", mode: "markers", showlegend: false, hoverinfo: "skip",
+      marker: {symbol: "circle-open", color: colors, size: 14, line: {width: 1.5}}},
+    {x: beadX, y: beadY, type: "scatter", mode: "markers", showlegend: false, hoverinfo: "skip",
+      marker: {color: colors, size: 14, line: {color: chartColors.halo, width: 1.5}}}
+  ]
+  return tautPlot(data, {
+    xaxis: {range: [-0.12, tautWidth + 0.12], zeroline: false, showline: false, showgrid: false, showticklabels: false, ticks: "", constrain: "domain"},
+    yaxis: {range: [-0.12, 1.12], zeroline: false, showline: false, showgrid: false, showticklabels: false, ticks: "", scaleanchor: "x", constrain: "domain"},
+    hovermode: false,
+    uirevision: "static",
+    autosize: true
+  })
+}
+```
+```{ojs}
+{
+  const items = []
+  for (let i = 0; i < tautStarts.length; i++) {
+    const arrival = tautRun.beads[i].arrival
+    let value = "sliding"
+    if (arrival !== null && arrival <= tautTime) value = arrival.toFixed(3) + " s"
+    items.push({label: "from " + tautStarts[i].toFixed(2) + " m", value})
+  }
+  return VM.ui.statRow(items)
+}
+```
+:::
+:::
+
+::: {.callout-note collapse="true" title="Times to the bottom"}
+```{ojs}
+{
+  // Every track, not just the chosen one: seconds from each release height.
+  const names = ["Line", "Parabola", "Circle", "Cycloid"]
+  const rows = []
+  for (const y0 of tautStarts) rows.push([y0.toFixed(2) + " m"])
+  for (const name of names) {
+    const track = tautTrack(name)
+    for (let i = 0; i < tautStarts.length; i++) {
+      rows[i].push(tautSlide(track, tautStarts[i]).arrival.toFixed(3))
+    }
+  }
+  return VM.ui.renderTable({headers: ["Released from", ...names], rows, filename: "tautochrone-times.csv"})
+}
+```
+:::
 
 Put the bottom of the curve at height $0$, and let $s(\eta)$ be the length of the curve from the bottom up to height $\eta$. A bead released from rest at height $y$ has speed $\sqrt{2g(y - \eta)}$ when it reaches height $\eta$, by conservation of energy. Dividing each bit of arc length by the speed there, the time to reach the bottom is
 $$
