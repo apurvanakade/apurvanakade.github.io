@@ -7,21 +7,50 @@ categories: [math]
 image: "images/fractional-integrals-equation.svg"
 ---
 
-Let $I$ denote the integration operator,
+My favorite thing in a student presentation is learning some new simple math fact that I had not known previously. 
+I teach in Applied Math department so most talks are about applications of methods to other fields, graphical analysis, etc.
+But every once in a while there's a surprising fact that surfaces that just makes my day. 
+In my heart, I'm still a pure mathematician in an applied mathematicians clothing. 
+Here's one such fact I learned in my Computational Math presentations.
+
+But first, a more well-known result from complex analysis
+
+## Cauchy's integral formula for repeated differentiation
+
+Suppose you have a holomorphic (think smooth) function $f: \mathbb{C} \to \mathbb{C}$.
+Cauchy's integral formula says that its value at any point $a$ is determined by its values on any loop $\gamma$ going once counterclockwise around $a$:
 $$
-(If)(x) = \int_0^x f(t) \, dt.
+f(a) = \frac{1}{2\pi i} \oint_\gamma \frac{f(z)}{z - a} \, dz.
 $$
-Applying $I$ twice, three times, or $n$ times makes sense for every positive integer $n$. Does it make sense to apply $I$ half a time?
+Differentiating under the integral sign $n$ times with respect to $a$ gives
+$$
+f^{(n)}(a) = \frac{n!}{2\pi i} \oint_\gamma \frac{f(z)}{(z - a)^{n+1}} \, dz.
+$$
+So differentiating $n$ times collapses into a single integral, and $n$ appears only in the factorial and the exponent.
+
+This is a well-known foundational formula in complex analysis that foreshadows the connection of complex analysis to algebraic geometric and algebraic topology. The fact that this works for any loop tells us that this is containing some type of homotopical/homological information (algebraic topology) and suggests that thanks to complex rigidity we can interpret as to be about zeros of certain line bundles (algebraic geometry).
+
+Turns out there is another related formula for repeated integration, but this time for _real functions_!
 
 ## Cauchy's formula for repeated integration
 
+Suppose $f: \mathbb{R} \to \mathbb{R}$ is continuous. Define the integration operator $I$ by
+$$
+(I f)(x) = \int_0^x f(t) \, dt,
+$$
+so $If$ is the antiderivative of $f$ that vanishes at $0$, and write $I^n$ for $I$ applied $n$ times.
 Integrating $n$ times collapses into a single integral:
 $$
 (I^n f)(x) = \frac{1}{(n-1)!} \int_0^x (x - t)^{n-1} f(t) \, dt.
 $$
 This follows by induction, swapping the order of integration at each step.
 
-## Replacing the factorial
+I had never seen this formula before. And I don't quite understand what it means. This is much weaker than the previous formula as it applies to real functions and is about the real line - meaning no geometry or topological connections, but still the parallel is stunning.
+
+
+I read wiki about this and one use it suggested was in generalizing to _fractional integration_ and using these fractional derivatives and integrals in differential equations for better modeling. Fascinating...
+
+### Replacing the factorial
 
 The only place where $n$ needs to be an integer is the factorial. Replacing $(n-1)!$ with $\Gamma(n)$ gives the **Riemann–Liouville fractional integral**, defined for every $\alpha > 0$:
 $$
@@ -30,7 +59,7 @@ $$
 
 These operators satisfy the semigroup law $I^\alpha I^\beta = I^{\alpha + \beta}$, which is a restatement of the Beta integral. In particular, $I^{1/2}$ applied twice is $I$.
 
-## An example
+### An example
 
 For $f(x) = x^k$,
 $$
