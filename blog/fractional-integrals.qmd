@@ -9,7 +9,7 @@ filters: [mathviz]
 ---
 
 My favorite thing in a student presentation is learning a simple new math fact that I had not known before.
-I teach in an applied math department, so most talks are about applications of methods to other fields, graphical analysis, etc.
+I teach in an applied math department, so most talks are about applications of methods to other fields, graphs of numerical analysis, etc.
 But every once in a while a surprising fact surfaces that just makes my day.
 At heart, I'm still a pure mathematician in an applied mathematician's clothing.
 Here's one such fact I learned from the presentations in my Computational Math course.
@@ -18,7 +18,7 @@ But first, a better-known result from complex analysis.
 
 ### Cauchy's integral formula for repeated differentiation
 
-Suppose you have a holomorphic (think smooth) function $f: \mathbb{C} \to \mathbb{C}$.
+Suppose you have a holomorphic (complex differentiable) function $f: \mathbb{C} \to \mathbb{C}$.
 Cauchy's integral formula says that its value at any point $a$ is determined by its values on any loop $\gamma$ going once counterclockwise around $a$:
 $$
 f(a) = \frac{1}{2\pi i} \oint_\gamma \frac{f(z)}{z - a} \, dz.
@@ -26,28 +26,70 @@ $$
 Differentiating under the integral sign $n$ times with respect to $a$ gives
 $$
 f^{(n)}(a) = \frac{n!}{2\pi i} \oint_\gamma \frac{f(z)}{(z - a)^{n+1}} \, dz.
-$$
-So differentiating $n$ times collapses into a single integral, and $n$ appears only in the factorial and the exponent.
+$$ {#eq-cauchy-derivative}
 
 This is a foundational formula in complex analysis that foreshadows its connections to algebraic geometry and algebraic topology. 
 It turns out there is a related formula for repeated integration, but this time for _real functions_!
 
 ## Cauchy's formula for repeated integration
 
-Suppose $f: \mathbb{R} \to \mathbb{R}$ is continuous. Define the integration operator $I$ by
+Suppose $f: \mathbb{R} \to \mathbb{R}$ is continuous. For $n \ge 1$, define $I^n f$ as $n$ nested integrals:
 $$
-(I f)(x) = \int_0^x f(t) \, dt,
+(I^n f)(x) = \int_0^x \int_0^{u_1} \cdots \int_0^{u_{n-1}} f(u_n) \, du_n \cdots du_2 \, du_1,
 $$
-so $If$ is the antiderivative of $f$ that vanishes at $0$, and write $I^n$ for $I$ applied $n$ times.
-Integrating $n$ times collapses into a single integral:
+with $u_1$ running over $[0, x]$ and each $u_{k+1}$ over $[0, u_k]$. 
+ So the variables satisfy $0 \le u_n \le u_{n-1} \le \cdots \le u_1 \le x$. 
+ Note that $If(x)$ is just the antiderivative of $f$ that vanishes at 0. So we can think of $I^(n)f$ as the $n^{th}$ antiderivative.
+ 
+ 
+ Cauchy's formula for repeated integration says the nested integrals collapse into one:
 $$
-(I^n f)(x) = \frac{1}{(n-1)!} \int_0^x (x - t)^{n-1} f(t) \, dt.
+(I^n f)(x) = \frac{1}{(n-1)!} \int_0^x (x - t)^{n-1} f(t) \, dt, \qquad n \ge 1.
 $$
-For $n = 2$, write out the double integral and swap the order of integration. The region is $0 \le t \le u \le x$, so for a fixed $t$ the variable $u$ runs from $t$ to $x$:
+
+For $n = 2$, the nested form from the definition is
 $$
-(I^2 f)(x) = \int_0^x \int_0^u f(t) \, dt \, du = \int_0^x \int_t^x f(t) \, du \, dt = \int_0^x (x - t) f(t) \, dt.
+(I^2 f)(x) = \int_0^x \Big( \int_0^u f(t) \, dt \Big) du.
 $$
-The inner integral no longer involves $f$, so it can be computed: it is just the length $x - t$. The general case follows by induction, with the same swap at each step.
+Here the outer variable $u$ runs over $[0, x]$, and for each $u$ the inner variable $t$ runs over $[0, u]$. So the pairs $(t, u)$ fill the triangle $0 \le t \le u \le x$, shaded in the diagram below.
+
+```{ojs}
+regionPlot = VM.plotting.persistentPlot({aspectRatio: 1, maxHeight: "240px"})
+```
+
+```{ojs}
+{
+  // The region 0 ≤ t ≤ u ≤ x (unit square: x = 1), shaded inside the square [0, x] × [0, x].
+  const side = 1
+  const square = {x: [0, side, side, 0, 0], y: [0, 0, side, side, 0], type: "scatter", mode: "lines",
+    showlegend: false, hoverinfo: "skip", line: {color: chartColors.muted, width: 1.5}}
+  const region = {x: [0, 0, side], y: [0, side, side], type: "scatter", mode: "lines", fill: "toself",
+    showlegend: false, hoverinfo: "skip", fillcolor: chartColors.fn, opacity: 0.25, line: {width: 0}}
+  const label = {showarrow: false, font: {size: 15}}
+  return regionPlot([region, square], {
+    xaxis: {range: [-0.2, 1.15], zeroline: false, showline: false, showgrid: false, showticklabels: false, ticks: "", fixedrange: true},
+    yaxis: {range: [-0.2, 1.15], zeroline: false, showline: false, showgrid: false, showticklabels: false, ticks: "", scaleanchor: "x", constrain: "domain", fixedrange: true},
+    annotations: [
+      {...label, x: 0.33, y: 0.67, text: "<i>t</i> ≤ <i>u</i>"},
+      {...label, x: 0, y: -0.09, text: "0"},
+      {...label, x: side, y: -0.09, text: "<i>x</i>"},
+      {...label, x: -0.09, y: 0, text: "0"},
+      {...label, x: -0.09, y: side, text: "<i>x</i>"},
+      {...label, x: side / 2, y: -0.17, text: "<i>t</i>"},
+      {...label, x: -0.17, y: side / 2, text: "<i>u</i>"}
+    ],
+    hovermode: false,
+    uirevision: "static",
+    margin: {l: 10, r: 10, t: 10, b: 10}
+  })
+}
+```
+
+Changing the order of integration gives us
+$$
+(I^2 f)(x) = \int_0^x \int_t^x f(t) \, du \, dt = \int_0^x (x - t) f(t) \, dt,
+$$
+matching the direct formula with $n = 2$. The inner integral over $u$ does not involve $f$, so it is just the length $x - t$. Both orders integrate over the same triangle, so they give the same value. The general case follows by induction, with the same change of order at each step.
 
 I had never seen this formula before, and I don't quite understand what it means. 
 
