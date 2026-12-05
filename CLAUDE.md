@@ -661,6 +661,11 @@ under `window.VM`. This site consumes it the same way Monte-Carlo-Methods does.
   `VM.ui.renderTable`. mathviz finds its play button, fullscreen and readout
   placement by those classes, so they cannot move to a filter. Every OJS cell
   name carries the app's prefix (`taut`), since cell names are page-wide.
+  A slider of time sets `data-vm-play-duration="<ms>"` on its
+  `.ojs-chart-controls` and takes a step fine enough for a new value on every
+  frame (about `(max - min) / (0.06 * ms)`): without the attribute mathviz
+  paces a sweep by the slider's stop count, up to 10 s, and a coarse step
+  moves the chart in visible jumps.
 - **Writing a chart.** Follow Monte-Carlo-Methods' CLAUDE.md ("Figures"): a
   `vmTheme` / `chartColors` pair per page, a `VM.plotting.persistentPlot()`
   per chart made in a setup cell, trace colours from `chartColors.*` never
