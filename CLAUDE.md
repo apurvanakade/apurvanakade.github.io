@@ -679,6 +679,10 @@ under `window.VM`. This site consumes it the same way Monte-Carlo-Methods does.
   frame (about `(max - min) / (0.06 * ms)`): without the attribute mathviz
   paces a sweep by the slider's stop count, up to 10 s, and a coarse step
   moves the chart in visible jumps.
+  The beads' bar also carries `data-vm-play="auto"` (it plays while the chart
+  is in view, never under reduced motion, and stays paused once the reader
+  pauses it) and `data-vm-play-mode="loop"` (the mode until the reader picks
+  one in the playback menu, on any mathviz site).
 - **Writing a chart.** Follow Monte-Carlo-Methods' CLAUDE.md ("Figures"): a
   `vmTheme` / `chartColors` pair per page, a `VM.plotting.persistentPlot()`
   per chart made in a setup cell, trace colours from `chartColors.*` never
