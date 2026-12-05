@@ -85,6 +85,7 @@ Try it. Four beads are released from rest at different heights on a track 1 m ta
 vmTheme = Generators.observe(notify => VM.plotting.onThemeChange(notify))
 chartColors = VM.plotting.colors(vmTheme)
 tautPlot = VM.plotting.persistentPlot({aspectRatio: 1.5})
+tautSketchPlot = VM.plotting.persistentPlot({aspectRatio: 1.5})
 ```
 
 ```{ojs}
@@ -296,6 +297,67 @@ $$
 T(y) = \int_0^y \frac{s'(\eta)}{\sqrt{2g(y - \eta)}} \, d\eta = \sqrt{\frac{\pi}{2g}} \, \big(I^{1/2} s'\big)(y),
 $$
 since $\Gamma(1/2) = \sqrt{\pi}$. The descent time is a half-integral of $s'$.
+
+```{ojs}
+{
+  // The derivation's variables on the cycloid: a bead released at height y,
+  // now at height eta, with the arc s(eta) still ahead of it.
+  const track = tautTrack("Cycloid")
+  const release = 0.85
+  const eta = 0.4
+  let top = 0
+  while (track.ys[top] < release) top++
+  let now = 0
+  while (track.ys[now] < eta) now++
+  const trackX = []
+  const trackY = []
+  for (let i = 0; i <= track.n; i += 20) {
+    trackX.push(track.xs[i])
+    trackY.push(track.ys[i])
+  }
+  const arcX = []
+  const arcY = []
+  for (let i = 0; i <= now; i += 20) {
+    arcX.push(track.xs[i])
+    arcY.push(track.ys[i])
+  }
+  arcX.push(track.xs[now])
+  arcY.push(track.ys[now])
+  const left = -0.16
+  const level = {type: "scatter", mode: "lines", showlegend: false, hoverinfo: "skip",
+    line: {color: chartColors.muted, width: 1, dash: "dot"}}
+  const data = [
+    {...level, x: [left, track.xs[top]], y: [release, release]},
+    {...level, x: [left, track.xs[now]], y: [eta, eta]},
+    {...level, x: [left, tautWidth], y: [0, 0]},
+    {x: trackX, y: trackY, type: "scatter", mode: "lines", showlegend: false, hoverinfo: "skip",
+      line: {color: chartColors.muted, width: 2}},
+    {x: arcX, y: arcY, type: "scatter", mode: "lines", showlegend: false, hoverinfo: "skip",
+      line: {color: chartColors.fn, width: 4}},
+    {x: [track.xs[top]], y: [release], type: "scatter", mode: "markers", showlegend: false, hoverinfo: "skip",
+      marker: {symbol: "circle-open", color: chartColors.fn, size: 14, line: {width: 1.5}}},
+    {x: [track.xs[now]], y: [eta], type: "scatter", mode: "markers", showlegend: false, hoverinfo: "skip",
+      marker: {color: chartColors.fn, size: 14, line: {color: chartColors.halo, width: 1.5}}}
+  ]
+  const label = {showarrow: false, font: {size: 15}}
+  const mid = Math.round(now / 2)
+  return tautSketchPlot(data, {
+    xaxis: {range: [-0.3, tautWidth + 0.12], zeroline: false, showline: false, showgrid: false, showticklabels: false, ticks: "", constrain: "domain", fixedrange: true},
+    yaxis: {range: [-0.12, 1.12], zeroline: false, showline: false, showgrid: false, showticklabels: false, ticks: "", scaleanchor: "x", constrain: "domain", fixedrange: true},
+    annotations: [
+      {...label, x: left, y: release, xanchor: "right", xshift: -6, text: "<i>y</i>"},
+      {...label, x: left, y: eta, xanchor: "right", xshift: -6, text: "<i>η</i>"},
+      {...label, x: left, y: 0, xanchor: "right", xshift: -6, text: "0"},
+      {...label, x: track.xs[top], y: release, xanchor: "left", xshift: 14, text: "released from rest"},
+      {...label, x: track.xs[now], y: eta, xanchor: "left", xshift: 14, yshift: 8, text: "speed √(2<i>g</i>(<i>y</i> − <i>η</i>))"},
+      {...label, x: track.xs[mid], y: track.ys[mid], xanchor: "left", xshift: 10, yshift: 14, text: "length <i>s</i>(<i>η</i>)", font: {size: 15, color: chartColors.fn}}
+    ],
+    hovermode: false,
+    uirevision: "static",
+    autosize: true
+  })
+}
+```
 
 Now suppose $T$ is the same for every starting height $y$. Then $I^{1/2} s'$ is the constant $T\sqrt{2g/\pi}$. Half-integrating both sides, the left side becomes $I s' = s$, by the semigroup law, and the right side is the example above:
 $$
