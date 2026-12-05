@@ -72,6 +72,10 @@ installed upstream release, gitignored, and overwritten by
   `<iframe>` embeds in blog posts.** Apurva embeds YouTube videos, Visual Math
   Lab apps and the like by pasting the embed code those sites hand out; the
   theme makes it fit (§7). The one thing to set is `height=` in pixels.
+  **Two more, both Quarto's own syntax rather than chrome:** a theorem block
+  in a post (`::: {#thm-<name>}` with a `##` line as its name, as in
+  `fractional-integrals.qmd`), which Quarto numbers and mathviz's theme
+  spaces, and a mathviz app's wrapper divs (§6, "mathviz").
 - `styles.css` is Apurva's scratch space. Never write to it. All generated CSS
   goes in `_theme/`.
 - Anything in `_includes/` that says `GENERATED` is overwritten on every render.

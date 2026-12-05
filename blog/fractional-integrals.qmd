@@ -23,10 +23,16 @@ Cauchy's integral formula says that its value at any point $a$ is determined by 
 $$
 f(a) = \frac{1}{2\pi i} \oint_\gamma \frac{f(z)}{z - a} \, dz.
 $$
-Differentiating under the integral sign $n$ times with respect to $a$ gives
+Differentiating under the integral sign $n$ times with respect to $a$ gives a formula for every derivative of $f$.
+
+::: {#thm-cauchy-differentiation}
+## Cauchy's differentiation formula
+
+Let $f: \mathbb{C} \to \mathbb{C}$ be holomorphic, and let $\gamma$ be a loop going once counterclockwise around a point $a$. Then for every $n \ge 0$,
 $$
 f^{(n)}(a) = \frac{n!}{2\pi i} \oint_\gamma \frac{f(z)}{(z - a)^{n+1}} \, dz.
-$$ {#eq-cauchy-derivative}
+$$
+:::
 
 This is a foundational formula in complex analysis that foreshadows its connections to algebraic geometry and algebraic topology. 
 It turns out there is a related formula for repeated integration, but this time for _real functions_!
@@ -42,10 +48,16 @@ with $u_1$ running over $[0, x]$ and each $u_{k+1}$ over $[0, u_k]$.
  Note that $If(x)$ is just the antiderivative of $f$ that vanishes at 0. So we can think of $I^(n)f$ as the $n^{th}$ antiderivative.
  
  
- Cauchy's formula for repeated integration says the nested integrals collapse into one:
+Cauchy's formula for repeated integration says the nested integrals collapse into one.
+
+::: {#thm-cauchy-integration}
+## Cauchy's formula for repeated integration
+
+Let $f: \mathbb{R} \to \mathbb{R}$ be continuous. Then for every $n \ge 1$,
 $$
-(I^n f)(x) = \frac{1}{(n-1)!} \int_0^x (x - t)^{n-1} f(t) \, dt, \qquad n \ge 1.
+(I^n f)(x) = \frac{1}{(n-1)!} \int_0^x (x - t)^{n-1} f(t) \, dt.
 $$
+:::
 
 For $n = 2$, the nested form from the definition is
 $$
@@ -101,9 +113,7 @@ $$
 $$
 matching the direct formula with $n = 2$. The inner integral over $u$ does not involve $f$, so it is just the length $x - t$. The general case follows by induction, with the same change of order at each step.
 
-I had never seen this formula before, and I don't quite understand what it means. 
-
-I read the [Wikipedia article](https://en.wikipedia.org/wiki/Cauchy_formula_for_repeated_integration) about this, and one use it suggested was generalizing to _fractional integration_, and using these fractional derivatives and integrals in differential equations for better modeling. Fascinating...
+I had never seen this formula before, and I don't quite understand what it means. I read the [Wikipedia article](https://en.wikipedia.org/wiki/Cauchy_formula_for_repeated_integration) about this, and one use it suggested was generalizing to _fractional integration_, and using these fractional derivatives and integrals in differential equations for better modeling. 
 
 ### Replacing the factorial
 
