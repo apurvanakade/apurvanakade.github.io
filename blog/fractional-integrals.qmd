@@ -1,5 +1,5 @@
 ---
-title: "Fractional Integrals"
+title: "Fractional integrals"
 description: "Integrating a function half a time."
 date: 2026-11-17
 author: Apurva Nakade
@@ -7,13 +7,13 @@ categories: [math]
 image: "images/fractional-integrals-equation.svg"
 ---
 
-My favorite thing in a student presentation is learning some new simple math fact that I had not known previously. 
-I teach in Applied Math department so most talks are about applications of methods to other fields, graphical analysis, etc.
-But every once in a while there's a surprising fact that surfaces that just makes my day. 
-In my heart, I'm still a pure mathematician in an applied mathematicians clothing. 
-Here's one such fact I learned in my Computational Math presentations.
+My favorite thing in a student presentation is learning a simple new math fact that I had not known before.
+I teach in an applied math department, so most talks are about applications of methods to other fields, graphical analysis, etc.
+But every once in a while a surprising fact surfaces that just makes my day.
+At heart, I'm still a pure mathematician in an applied mathematician's clothing.
+Here's one such fact I learned from the presentations in my Computational Math course.
 
-But first, a more well-known result from complex analysis
+But first, a better-known result from complex analysis.
 
 ## Cauchy's integral formula for repeated differentiation
 
@@ -28,9 +28,9 @@ f^{(n)}(a) = \frac{n!}{2\pi i} \oint_\gamma \frac{f(z)}{(z - a)^{n+1}} \, dz.
 $$
 So differentiating $n$ times collapses into a single integral, and $n$ appears only in the factorial and the exponent.
 
-This is a well-known foundational formula in complex analysis that foreshadows the connection of complex analysis to algebraic geometric and algebraic topology. The fact that this works for any loop tells us that this is containing some type of homotopical/homological information (algebraic topology) and suggests that thanks to complex rigidity we can interpret as to be about zeros of certain line bundles (algebraic geometry).
+This is a foundational formula in complex analysis that foreshadows its connections to algebraic geometry and algebraic topology. The fact that it works for any loop tells us that it contains some kind of homotopical or homological information (algebraic topology), and suggests that, thanks to complex rigidity, we can interpret it as being about zeros of sections of certain line bundles (algebraic geometry).
 
-Turns out there is another related formula for repeated integration, but this time for _real functions_!
+It turns out there is a related formula for repeated integration, but this time for _real functions_!
 
 ## Cauchy's formula for repeated integration
 
@@ -45,10 +45,9 @@ $$
 $$
 This follows by induction, swapping the order of integration at each step.
 
-I had never seen this formula before. And I don't quite understand what it means. This is much weaker than the previous formula as it applies to real functions and is about the real line - meaning no geometry or topological connections, but still the parallel is stunning.
+I had never seen this formula before, and I don't quite understand what it means. It is much weaker than the previous formula, as it applies to real functions and is about the real line, meaning no connections to geometry or topology. Still, the parallel is stunning.
 
-
-I read wiki about this and one use it suggested was in generalizing to _fractional integration_ and using these fractional derivatives and integrals in differential equations for better modeling. Fascinating...
+I read the Wikipedia article about this, and one use it suggested was generalizing to _fractional integration_, and using these fractional derivatives and integrals in differential equations for better modeling. Fascinating...
 
 ### Replacing the factorial
 
