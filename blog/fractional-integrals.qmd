@@ -45,7 +45,7 @@ $$
 $$
 with $u_1$ running over $[0, x]$ and each $u_{k+1}$ over $[0, u_k]$. 
  So the variables satisfy $0 \le u_n \le u_{n-1} \le \cdots \le u_1 \le x$. 
- Note that $If(x)$ is just the antiderivative of $f$ that vanishes at 0. So we can think of $I^(n)f$ as the $n^{th}$ antiderivative.
+ Note that $If(x)$ is just the antiderivative of $f$ that vanishes at 0. So we can think of $I^nf$ as the $n^{th}$ antiderivative.
  
  
 Cauchy's formula for repeated integration says the nested integrals collapse into one.
@@ -115,14 +115,25 @@ matching the direct formula with $n = 2$. The inner integral over $u$ does not i
 
 I had never seen this formula before, and I don't quite understand what it means. I read the [Wikipedia article](https://en.wikipedia.org/wiki/Cauchy_formula_for_repeated_integration) about this, and one use it suggested was generalizing to _fractional integration_, and using these fractional derivatives and integrals in differential equations for better modeling. 
 
-### Replacing the factorial
+### Fractional integrals
 
 The only place where $n$ needs to be an integer is the factorial. Replacing $(n-1)!$ with $\Gamma(n)$ gives the **Riemann–Liouville fractional integral**, defined for every $\alpha > 0$:
 $$
 (I^\alpha f)(x) = \frac{1}{\Gamma(\alpha)} \int_0^x (x - t)^{\alpha-1} f(t) \, dt.
 $$
 
-These operators satisfy the semigroup law $I^\alpha I^\beta = I^{\alpha + \beta}$, which is a restatement of the Beta integral. In particular, $I^{1/2}$ applied twice is $I$.
+These operators compose the way repeated integrals should: integrating $\beta$ times and then $\alpha$ times is integrating $\alpha + \beta$ times.
+
+::: {#thm-semigroup}
+## Semigroup law
+
+For all $\alpha, \beta > 0$,
+$$
+I^\alpha I^\beta = I^{\alpha + \beta}.
+$$
+:::
+
+This is a restatement of the Beta integral. In particular, $I^{1/2}$ applied twice is $I$: half-integrating twice is integrating once.
 
 ### An example
 
