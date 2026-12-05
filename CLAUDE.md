@@ -72,10 +72,11 @@ installed upstream release, gitignored, and overwritten by
   `<iframe>` embeds in blog posts.** Apurva embeds YouTube videos, Visual Math
   Lab apps and the like by pasting the embed code those sites hand out; the
   theme makes it fit (§7). The one thing to set is `height=` in pixels.
-  **Two more, both Quarto's own syntax rather than chrome:** a theorem block
-  in a post (`::: {#thm-<name>}` with a `##` line as its name, as in
-  `fractional-integrals.qmd`), which Quarto numbers and mathviz's theme
-  spaces, and a mathviz app's wrapper divs (§6, "mathviz").
+  **Two more div exceptions in posts:** a theorem block
+  (`::: {#thm-<name>}` with a `##` line as its name, as in `closed-cones.qmd`
+  and `fractional-integrals.qmd`), which is Quarto's own syntax, numbered by
+  Quarto and spaced by mathviz's theme; and a mathviz app's wrapper divs,
+  whose classes mathviz's script looks for (§6, "mathviz").
 - `styles.css` is Apurva's scratch space. Never write to it. All generated CSS
   goes in `_theme/`.
 - Anything in `_includes/` that says `GENERATED` is overwritten on every render.
@@ -656,7 +657,8 @@ under `window.VM`. This site consumes it the same way Monte-Carlo-Methods does.
 - **mathviz's theme is the site's palette** (§7), as on Monte-Carlo-Methods,
   so a chart or panel matches the page with no bridging, and a post moved
   between sites looks the same on each.
-- **An app is the one place a post carries div markup.** A chart with
+- **An app is the one place a post carries mathviz's div markup** (the
+  other div a post may carry is a Quarto theorem block, §1). A chart with
   controls (`fractional-integrals.qmd`'s sliding beads) is wrapped as
   Monte-Carlo-Methods' CLAUDE.md ("Writing an app") says: a
   `::: {#<name>-app .vm-app}` div holding an `.ojs-panel` of inputs and an
