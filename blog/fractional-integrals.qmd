@@ -78,7 +78,7 @@ Taking $k = 0$ and $\alpha = 1/2$, the half-integral of the constant function $1
 
 The first application of a fractional integral is older than the name. In 1823, Abel asked: on which curve does a bead, sliding without friction under gravity, take the same time to reach the bottom no matter where it starts?
 
-Try it. Four beads are released from rest at different heights on a track 1 m tall. Pick a track and press ▶ on the time slider: on which one do they all arrive together?
+Try it. Four beads are released from rest at different heights on a track 1 m tall. On the cycloid they all reach the bottom together. Pick another track to see that this is special.
 
 ```{ojs}
 //| output: false
@@ -200,7 +200,7 @@ function tautSlide(track, y0) {
 ::: {#tautochrone-app .vm-app}
 ::: {.ojs-panel .ojs-row}
 ```{ojs}
-viewof tautCurve = Inputs.radio(["Line", "Parabola", "Circle", "Cycloid"], {label: "Track", value: "Line"})
+viewof tautCurve = Inputs.radio(["Line", "Parabola", "Circle", "Cycloid"], {label: "Track", value: "Cycloid"})
 ```
 :::
 
@@ -215,7 +215,7 @@ tautRun = {
 ```
 
 ::: {.ojs-chart-block}
-::: {.ojs-chart-controls data-vm-play-duration="2500"}
+::: {.ojs-chart-controls data-vm-play-duration="2500" data-vm-play="auto" data-vm-play-mode="loop"}
 ```{ojs}
 viewof tautTime = Inputs.range([0, 1], {label: "time (s)", step: 0.005, value: 0})
 ```
