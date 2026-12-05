@@ -363,4 +363,4 @@ Now suppose $T$ is the same for every starting height $y$. Then $I^{1/2} s'$ is 
 $$
 s(y) = T \sqrt{\frac{2g}{\pi}} \cdot 2\sqrt{\frac{y}{\pi}} = \frac{2T\sqrt{2g}}{\pi} \, \sqrt{y}.
 $$
-So the arc length from the bottom grows like the square root of the height. The curve with this property is the cycloid, traced by a point on a circle rolling along the underside of a line: for a circle of radius $r$, $s = \sqrt{8ry}$. Matching the constants gives $T = \pi\sqrt{r/g}$.
+So the arc length from the bottom grows like the square root of the height. The curve with this property is the cycloid, traced by a point on a circle rolling along the underside of a line: for a circle of radius $r$, $s = \sqrt{8ry}$. Matching the constants gives $T = \pi\sqrt{r/g}$. Wikipedia's article on the tautochrone curve gives [Abel's solution](https://en.wikipedia.org/wiki/Tautochrone_curve#Abel's_solution) in full, including the step from $s \propto \sqrt{y}$ to the cycloid.
