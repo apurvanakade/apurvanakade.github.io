@@ -145,7 +145,10 @@ When $\alpha = n$ and $k$ are both non-negative integers, the Gamma functions ar
 $$
 I^n x^k = \frac{k!}{(k + n)!} \, x^{k + n} = \frac{x^{k+n}}{(k+1)(k+2)\cdots(k+n)}.
 $$
-Taking $k = 0$ and $\alpha = 1/2$, the half-integral of the constant function $1$ is $\dfrac{2}{\sqrt{\pi}}\sqrt{x}$.
+Taking $k = 0$ and $\alpha = 1/2$ gives the half-integral of the constant function $1$:
+$$
+I^{1/2} \, 1 = \frac{2}{\sqrt{\pi}} \, \sqrt{x}.
+$$ {#eq-half-integral-of-one}
 
 ## A concrete use: the tautochrone
 
@@ -365,14 +368,7 @@ viewof tautTime = Inputs.range([0, 1], {label: "time (s)", step: 0.004, value: 0
 ```
 :::
 
-To derive the differential equation, denote by $y$ the height of the bead from the bottom. Suppose $y_0$ is the height at which the bead is released so the speed at $y=y_0$ is 0. Let $s(y)$ be the length of the curve from the bottom up to height $y$. By conservation of energy, the bead has speed $\sqrt{2g(y_0 - y)}$ at height $y$. Dividing each bit of arc length by the speed there, the time to reach the bottom is
-$$
-\begin{aligned}
-T(y_0) &= \int_0^{y_0} \frac{s'(y)}{\sqrt{2g(y_0 - y)}} \, dy \\
-&= \sqrt{\frac{\pi}{2g}} \, \big(I^{1/2} s'\big)(y_0),
-\end{aligned}
-$$
-since $\Gamma(1/2) = \sqrt{\pi}$. The descent time is a half-integral of $s'$.
+To derive the differential equation, denote by $y$ the height of the bead from the bottom. Suppose $y_0$ is the height at which the bead is released so the speed at $y=y_0$ is 0. Let $s(y)$ be the length of the curve from the bottom up to height $y$. 
 
 ```{ojs}
 {
@@ -435,8 +431,36 @@ since $\Gamma(1/2) = \sqrt{\pi}$. The descent time is a half-integral of $s'$.
 }
 ```
 
-Now suppose $T$ is the same for every release height $y_0$. Then $I^{1/2} s'$ is the constant $T\sqrt{2g/\pi}$. Half-integrating both sides, the left side becomes $I s' = s$, by the semigroup law, and the right side is the example above:
+
+
+
+Suppose the speed of the bead at height $y$ is $v$. Then by conservation of energy, 
+
+$$ \dfrac{1}{2}mv(y)^2 = mg (y_0 - y)$$
+
+giving us  
+
+$$v(y) = \sqrt{2g(y_0 - y)}.$$ 
+
+Suppose $ds$ denotes a small length of the string. Then
 $$
-s(y) = T \sqrt{\frac{2g}{\pi}} \cdot 2\sqrt{\frac{y}{\pi}} = \frac{2T\sqrt{2g}}{\pi} \, \sqrt{y}.
+\begin{aligned}
+T(y_0) 
+&= \int_0^{s(y_0)} \frac{ds}{v} \\
+&= \int_0^{y_0} \frac{s'(y)}{\sqrt{2g(y_0 - y)}} \, dy \\
+&= \sqrt{\frac{1}{2g}} \int_0^{y_0} \frac{s'(y)}{\sqrt{y_0 - y}} \, dy \\
+&= \sqrt{\frac{\pi}{2 g}} \left[ \dfrac{1}{\Gamma(1/2)} \int_0^{y_0} \frac{s'(y)}{\sqrt{y_0 - y}} \, dy \right] \\
+&= \sqrt{\frac{\pi}{2g}} \, \big(I^{1/2} s'\big)(y_0),
+\end{aligned}
 $$
-So the arc length from the bottom grows like the square root of the height. The curve with this property is the cycloid, traced by a point on a circle rolling along the underside of a line: for a circle of radius $r$, $s = \sqrt{8ry}$. Matching the constants gives $T = \pi\sqrt{r/g}$. Wikipedia's article on the tautochrone curve gives [Abel's solution](https://en.wikipedia.org/wiki/Tautochrone_curve#Abel's_solution) in full, including the step from $s \propto \sqrt{y}$ to the cycloid.
+since $\Gamma(1/2) = \sqrt{\pi}$. The descent time is a half-integral of $s'$!
+
+Now suppose $T$ is the same for every release height $y_0$. **Then $I^{1/2} s'$ should be a constant:**
+$$
+I^{1/2} s' = c.
+$$
+Apply $I^{1/2}$ to both sides. On the left, $I^{1/2} I^{1/2} s' = I s'$ by the semigroup law (@thm-semigroup), and $I s' = s$ because the arc length at the bottom is $s(0) = 0$. On the right, the half-integral of a constant is $c$ times @eq-half-integral-of-one. So
+$$
+s(y) = \frac{2c}{\sqrt{\pi}} \, \sqrt{y}.
+$$
+So the arc length from the bottom grows like the square root of the height. The curve with this property is the cycloid, traced by a point on a circle rolling along the underside of a line: for a circle of radius $r$, $s = \sqrt{8ry}$. Since $c = T\sqrt{2g/\pi}$, matching the constants gives $T = \pi\sqrt{r/g}$. Wikipedia's article on the tautochrone curve gives [Abel's solution](https://en.wikipedia.org/wiki/Tautochrone_curve#Abel's_solution) in full, including the step from $s \propto \sqrt{y}$ to the cycloid.
