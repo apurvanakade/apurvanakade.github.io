@@ -65,3 +65,19 @@ $$
 I^\alpha x^k = \frac{\Gamma(k+1)}{\Gamma(k + \alpha + 1)} \, x^{k + \alpha}.
 $$
 Taking $k = 0$ and $\alpha = 1/2$, the half-integral of the constant function $1$ is $2\sqrt{x/\pi}$.
+
+## A concrete use: the tautochrone
+
+The first application of a fractional integral is older than the name. In 1823, Abel asked: on which curve does a bead, sliding without friction under gravity, take the same time to reach the bottom no matter where it starts?
+
+Put the bottom of the curve at height $0$, and let $s(\eta)$ be the length of the curve from the bottom up to height $\eta$. A bead released from rest at height $y$ has speed $\sqrt{2g(y - \eta)}$ when it reaches height $\eta$, by conservation of energy. Dividing each bit of arc length by the speed there, the time to reach the bottom is
+$$
+T(y) = \int_0^y \frac{s'(\eta)}{\sqrt{2g(y - \eta)}} \, d\eta = \sqrt{\frac{\pi}{2g}} \, \big(I^{1/2} s'\big)(y),
+$$
+since $\Gamma(1/2) = \sqrt{\pi}$. The descent time is a half-integral of $s'$.
+
+Now suppose $T$ is the same for every starting height $y$. Then $I^{1/2} s'$ is the constant $T\sqrt{2g/\pi}$. Half-integrating both sides, the left side becomes $I s' = s$, by the semigroup law, and the right side is the example above:
+$$
+s(y) = T \sqrt{\frac{2g}{\pi}} \cdot 2\sqrt{\frac{y}{\pi}} = \frac{2T\sqrt{2g}}{\pi} \, \sqrt{y}.
+$$
+So the arc length from the bottom grows like the square root of the height. The curve with this property is the cycloid, traced by a point on a circle rolling along the underside of a line: for a circle of radius $r$, $s = \sqrt{8ry}$. Matching the constants gives $T = \pi\sqrt{r/g}$.
