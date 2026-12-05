@@ -515,4 +515,3 @@ where $c'$ is another constant. The curve with this property is the cycloid, tra
 
 Wikipedia's article on the tautochrone curve gives [Abel's solution](https://en.wikipedia.org/wiki/Tautochrone_curve#Abel's_solution) in full, including the step from $s \propto \sqrt{y}$ to the cycloid.
 
-Not bad for a fact I picked up from a student presentation: a formula for repeated integration, stretched to half an integral, that explains why the beads arrive together.
