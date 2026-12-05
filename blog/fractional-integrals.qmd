@@ -162,6 +162,7 @@ vmTheme = Generators.observe(notify => VM.plotting.onThemeChange(notify))
 chartColors = VM.plotting.colors(vmTheme)
 tautPlot = VM.plotting.persistentPlot({aspectRatio: 1.5})
 tautSketchPlot = VM.plotting.persistentPlot({aspectRatio: 1.5})
+tautCycloidPlot = VM.plotting.persistentPlot({aspectRatio: 2.4})
 ```
 
 ```{ojs}
@@ -465,4 +466,56 @@ To solve it, apply $I^{1/2}$ to both sides. On the left, $I^{1/2} I^{1/2} s' = I
 $$
 s(y) = c' \sqrt{y}.
 $$
-where $c'$ is another constant. Abel showed that the curve with this property is the cycloid, traced by a point on a circle rolling along the underside of a line! See Wikipedia's article on the tautochrone curve gives [Abel's solution](https://en.wikipedia.org/wiki/Tautochrone_curve#Abel's_solution) in full, including the step from $s \propto \sqrt{y}$ to the cycloid.
+where $c'$ is another constant. Abel showed that the curve with this property is the cycloid, traced by a point on a circle rolling along the underside of a line!
+
+```{ojs}
+{
+  // How a cycloid is traced: a circle of radius r rolls along the underside
+  // of a line, and one point of its rim draws the curve. Shown at five turns
+  // of the circle. With r = 1/2, the left half of the arch is the app's track.
+  const r = 0.5
+  const point = phi => [r * (phi - Math.sin(phi)), r + r * Math.cos(phi)]
+  const line = (x, y, style) => ({x, y, type: "scatter", mode: "lines", showlegend: false, hoverinfo: "skip", line: style})
+  const curveX = []
+  const curveY = []
+  for (let i = 0; i <= 240; i++) {
+    const [x, y] = point(2 * Math.PI * i / 240)
+    curveX.push(x)
+    curveY.push(y)
+  }
+  const data = [
+    line([-0.3, 2 * Math.PI * r + 0.3], [2 * r, 2 * r], {color: chartColors.ink, width: 1.5}),
+    line(curveX, curveY, {color: chartColors.fn, width: 3})
+  ]
+  const dotsX = []
+  const dotsY = []
+  for (const phi of [Math.PI / 3, 2 * Math.PI / 3, Math.PI, 4 * Math.PI / 3, 5 * Math.PI / 3]) {
+    const circleX = []
+    const circleY = []
+    for (let i = 0; i <= 90; i++) {
+      circleX.push(r * phi + r * Math.cos(2 * Math.PI * i / 90))
+      circleY.push(r + r * Math.sin(2 * Math.PI * i / 90))
+    }
+    const [x, y] = point(phi)
+    data.push(line(circleX, circleY, {color: chartColors.muted, width: 1}))
+    data.push(line([r * phi, x], [r, y], {color: chartColors.muted, width: 1}))   // the spoke to the traced point
+    dotsX.push(x)
+    dotsY.push(y)
+  }
+  data.push({x: dotsX, y: dotsY, type: "scatter", mode: "markers", showlegend: false, hoverinfo: "skip",
+    marker: {color: chartColors.fn, size: 10, line: {color: chartColors.halo, width: 1.5}}})
+  const hidden = {zeroline: false, showline: false, showgrid: false, showticklabels: false, ticks: "", fixedrange: true}
+  return tautCycloidPlot(data, {
+    xaxis: {...hidden, range: [-0.4, 2 * Math.PI * r + 0.4], constrain: "domain"},
+    yaxis: {...hidden, range: [-0.12, 2 * r + 0.3], scaleanchor: "x", constrain: "domain"},
+    annotations: [
+      {showarrow: false, font: {size: 15}, x: Math.PI * r, y: 2 * r, yanchor: "bottom", yshift: 4, text: "the circle rolls along this line"}
+    ],
+    hovermode: false,
+    uirevision: "static",
+    autosize: true
+  })
+}
+```
+
+Wikipedia's article on the tautochrone curve gives [Abel's solution](https://en.wikipedia.org/wiki/Tautochrone_curve#Abel's_solution) in full, including the step from $s \propto \sqrt{y}$ to the cycloid.
