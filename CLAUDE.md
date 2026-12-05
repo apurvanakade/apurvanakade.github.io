@@ -72,6 +72,11 @@ installed upstream release, gitignored, and overwritten by
   `<iframe>` embeds in blog posts.** Apurva embeds YouTube videos, Visual Math
   Lab apps and the like by pasting the embed code those sites hand out; the
   theme makes it fit (§7). The one thing to set is `height=` in pixels.
+  **Two more div exceptions in posts:** a theorem block
+  (`::: {#thm-<name>}` with a `##` line as its name, as in `closed-cones.qmd`
+  and `fractional-integrals.qmd`), which is Quarto's own syntax, numbered by
+  Quarto and spaced by mathviz's theme; and a mathviz app's wrapper divs,
+  whose classes mathviz's script looks for (§6, "mathviz").
 - `styles.css` is Apurva's scratch space. Never write to it. All generated CSS
   goes in `_theme/`.
 - Anything in `_includes/` that says `GENERATED` is overwritten on every render.
@@ -645,13 +650,32 @@ under `window.VM`. This site consumes it the same way Monte-Carlo-Methods does.
   `filters: [mathviz]` in its frontmatter. The filter loads Plotly (~3.5 MB)
   and math.js from a CDN into the page's `<head>`, so enabling it in
   `_quarto.yml` or `blog/_metadata.yml` would make every page download
-  them. Currently only `nth-fibonacci.qmd` opts in for charts;
+  them. `nth-fibonacci.qmd` and `fractional-integrals.qmd` opt in for charts;
   `projects/index.qmd` and `blog/index.qmd` opt in for the category cloud
   alone, with Plotly, math.js and the component CSS switched off (§5, and
   the blog index above).
 - **mathviz's theme is the site's palette** (§7), as on Monte-Carlo-Methods,
   so a chart or panel matches the page with no bridging, and a post moved
   between sites looks the same on each.
+- **An app is the one place a post carries mathviz's div markup** (the
+  other div a post may carry is a Quarto theorem block, §1). A chart with
+  controls (`fractional-integrals.qmd`'s sliding beads) is wrapped as
+  Monte-Carlo-Methods' CLAUDE.md ("Writing an app") says: a
+  `::: {#<name>-app .vm-app}` div holding an `.ojs-panel` of inputs and an
+  `.ojs-chart-block` (slider in `.ojs-chart-controls`, chart, `VM.ui.statRow`),
+  with any table after it in a `callout-note collapse="true"` through
+  `VM.ui.renderTable`. mathviz finds its play button, fullscreen and readout
+  placement by those classes, so they cannot move to a filter. Every OJS cell
+  name carries the app's prefix (`taut`), since cell names are page-wide.
+  A slider of time sets `data-vm-play-duration="<ms>"` on its
+  `.ojs-chart-controls` and takes a step fine enough for a new value on every
+  frame (about `(max - min) / (0.06 * ms)`): without the attribute mathviz
+  paces a sweep by the slider's stop count, up to 10 s, and a coarse step
+  moves the chart in visible jumps.
+  The beads' bar also carries `data-vm-play="auto"` (it plays while the chart
+  is in view, never under reduced motion, and stays paused once the reader
+  pauses it) and `data-vm-play-mode="loop"` (the mode until the reader picks
+  one in the playback menu, on any mathviz site).
 - **Writing a chart.** Follow Monte-Carlo-Methods' CLAUDE.md ("Figures"): a
   `vmTheme` / `chartColors` pair per page, a `VM.plotting.persistentPlot()`
   per chart made in a setup cell, trace colours from `chartColors.*` never
