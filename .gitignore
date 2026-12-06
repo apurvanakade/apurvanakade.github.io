@@ -27,3 +27,7 @@
 # mathviz, installed from its latest release by _scripts/update-mathviz.sh
 # before every render; never committed. See CLAUDE.md §6.
 /_extensions/
+
+# Python bytecode from the pre-render hooks (build_post_order.py imports
+# build_home_lists.py).
+__pycache__/

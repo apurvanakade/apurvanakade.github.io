@@ -56,7 +56,7 @@ The single most important convention in this repo is a hard split between files
 | `blog/drafts/*.qmd` | `cv/preamble.tex` |
 | `styles.css` (personal CSS overrides) | `projects/_metadata.yml` |
 | | `blog/_metadata.yml`, `blog/drafts/_metadata.yml` |
-| | `blog/_includes/*.html` |
+| | `blog/_includes/*.html`, `projects/_includes/*.html` |
 | | `CLAUDE.md` |
 
 `_extensions/apurvanakade/mathviz/` belongs to neither column: it is an
@@ -104,7 +104,7 @@ colour schemes before claiming a style change works. Quarto's dark mode is a
 manual toggle — click `.quarto-color-scheme-toggle`, don't rely on
 `prefers-color-scheme`.
 
-`quarto render` runs two pre-render hooks defined in `_quarto.yml`:
+`quarto render` runs three pre-render hooks defined in `_quarto.yml`:
 
 - **pre-render** `_scripts/update-mathviz.sh` → installs the latest mathviz
   release into `_extensions/` (§6, "mathviz")
