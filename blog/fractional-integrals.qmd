@@ -127,7 +127,7 @@ $$
 (I^\alpha f)(x) = \frac{1}{\Gamma(\alpha)} \int_0^x (x - t)^{\alpha-1} f(t) \, dt.
 $$
 
-The integral diverges for $\alpha \le 0$, but $I^\alpha f$ continues analytically to negative $\alpha$, and at $\alpha = -n$ it is the $n$-th derivative $f^{(n)}$.
+For holomorphic functions, it is possible to extend this definition to $\alpha < 0$ using analytic continuation. In this case, we recover [Cauchy's integral formula](https://en.wikipedia.org/wiki/Cauchy%27s_integral_formula#Smoothness_and_analyticity) for repeated differentiation!
 
 These operators compose the way repeated integrals should: integrating $\beta$ times and then $\alpha$ times is integrating $\alpha + \beta$ times.
 
