@@ -127,6 +127,8 @@ $$
 (I^\alpha f)(x) = \frac{1}{\Gamma(\alpha)} \int_0^x (x - t)^{\alpha-1} f(t) \, dt.
 $$
 
+The integral diverges for $\alpha \le 0$, but $I^\alpha f$ continues analytically to negative $\alpha$, and at $\alpha = -n$ it is the $n$-th derivative $f^{(n)}$.
+
 These operators compose the way repeated integrals should: integrating $\beta$ times and then $\alpha$ times is integrating $\alpha + \beta$ times.
 
 ::: {#thm-semigroup}
