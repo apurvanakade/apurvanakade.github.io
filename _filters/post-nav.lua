@@ -1,9 +1,17 @@
 --[[
   AI-owned Pandoc filter for blog/. See CLAUDE.md.
 
-  Appends the navigation after a post: "previous | all posts | next", from
+  Adds the navigation after a post: "previous | all posts | next", from
   _includes/post-order.tsv (generated, oldest first). A page not in that file
   (a draft) gets "all posts" alone; the blog index gets nothing.
+
+  The nav goes into Pandoc's `include-after` list, not doc.blocks: a block of
+  the document would render above the footnotes and Quarto's appendix. Quarto
+  has already resolved every include-after-body file into that list (its init
+  filter runs before user filters), and on a website the list opens with
+  "</main>" and ends with the footer, so the nav goes right after "</main>":
+  below the post, above giscus, which is appended to #quarto-content.
+  (quarto.doc.include_text("after-body", ...) would land after the footer.)
 --]]
 
 local dir = PANDOC_SCRIPT_FILE:match("^(.*)[/\\][^/\\]*$") or "."
@@ -50,6 +58,16 @@ function Pandoc(doc)
     side(prev, "prev", "&#8592; Previous") ..
     '<a class="post-nav__all" href="/blog/">All posts</a>' ..
     side(nxt, "next", "Next &#8594;") .. '</nav>'
-  table.insert(doc.blocks, pandoc.RawBlock("html", html))
+  local after = doc.meta["include-after"] or pandoc.List()
+  local pos = 1
+  for i, item in ipairs(after) do
+    local first = item[1]
+    if first and first.t == "RawBlock" and first.text:find("</main>", 1, true) then
+      pos = i + 1
+      break
+    end
+  end
+  after:insert(pos, pandoc.MetaBlocks({ pandoc.RawBlock("html", html) }))
+  doc.meta["include-after"] = after
   return doc
 end

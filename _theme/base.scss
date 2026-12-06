@@ -520,17 +520,18 @@ body.blog-post:not(.blog-index) #title-block-header {
   .quarto-category a:hover { color: var(--vm-accent); }
 }
 
-// giscus is appended to #quarto-content, outside <main>, so it would span the
-// full 50rem body column; it is held to the post's width.
-body.blog-post #quarto-content > .giscus { max-width: 40rem; }
+// giscus and the post nav (_filters/post-nav.lua) sit in #quarto-content,
+// outside <main>, so they would span the full 50rem body column; they are held
+// to the post's width.
+body.blog-post #quarto-content > .giscus,
+body.blog-post #quarto-content > .post-nav { max-width: 40rem; }
 
-// The back-link sits after the post (include-after-body in blog/_metadata.yml).
+// The projects' back-link sits after the page (include-after-body in projects/_metadata.yml).
 .post-backlink {
   font-size: 0.9rem;
   margin-top: 3rem;
 }
-// The projects' back-link comes from projects/_metadata.yml, so the listing
-// page inherits it too, where it would point at itself.
+// The listing page inherits it too, where it would point at itself.
 body:has(.quarto-listing) .post-backlink { display: none; }
 .post-backlink a, .post-nav a { color: var(--vm-text-soft); text-decoration: none; }
 .post-backlink a:hover, .post-nav a:hover { color: var(--vm-accent); }
