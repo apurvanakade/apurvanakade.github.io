@@ -122,12 +122,12 @@ I had never seen this formula before, and I don't quite understand what it means
 
 ## Fractional integrals
 
-The only place where $n$ needs to be an integer is the factorial. Replacing $(n-1)!$ with $\Gamma(n)$ gives the **Riemann–Liouville fractional integral**, defined for every $\alpha > 0$:
+The only place where $n$ needs to be an integer is the factorial. Replacing $(n-1)!$ with $\Gamma(n)$ gives the **Riemann–Liouville fractional integral**, defined for every $\alpha > 0$:[^negative]
 $$
 (I^\alpha f)(x) = \frac{1}{\Gamma(\alpha)} \int_0^x (x - t)^{\alpha-1} f(t) \, dt.
 $$
 
-For holomorphic functions, it is possible to extend this definition to $\alpha < 0$ using analytic continuation. In this case, we recover [Cauchy's integral formula](https://en.wikipedia.org/wiki/Cauchy%27s_integral_formula#Smoothness_and_analyticity) for repeated differentiation!
+[^negative]: For holomorphic functions, it is possible to extend this definition to $\alpha < 0$ using analytic continuation. In this case, we recover [Cauchy's integral formula](https://en.wikipedia.org/wiki/Cauchy%27s_integral_formula#Smoothness_and_analyticity) for repeated differentiation!
 
 These operators compose the way repeated integrals should: integrating $\beta$ times and then $\alpha$ times is integrating $\alpha + \beta$ times.
 
