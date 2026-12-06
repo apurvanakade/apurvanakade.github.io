@@ -67,7 +67,8 @@ def parse_date(raw):
     return None
 
 
-def collect_posts():
+def collect_posts_all():
+    """Every listed post (slug, title, href, date), in no particular order."""
     posts = []
     for path in BLOG.glob("*.qmd"):
         if path.name.startswith("_") or path.name == "index.qmd":
@@ -80,11 +81,16 @@ def collect_posts():
             print(f"build_home_lists: {path.name}: no usable date; skipping")
             continue
         posts.append({
+            "slug": path.stem,
             "title": fm["title"],
             "href": url(f"blog/{path.stem}.html"),
             "date": date,
         })
-    posts.sort(key=lambda p: p["date"], reverse=True)
+    return posts
+
+
+def collect_posts():
+    posts = sorted(collect_posts_all(), key=lambda p: p["date"], reverse=True)
     return posts[:RECENT]
 
 

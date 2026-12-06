@@ -5,4 +5,6 @@ title-block-banner: false
 filters:
   - ../_filters/project-links.lua
 # Colours the institution category chips (see CLAUDE.md §5).
-include-after-body: ../_includes/projects.html
+include-after-body:
+  - ../_includes/projects.html
+  - _includes/back-to-projects.html

@@ -109,6 +109,7 @@ manual toggle — click `.quarto-color-scheme-toggle`, don't rely on
 - **pre-render** `_scripts/update-mathviz.sh` → installs the latest mathviz
   release into `_extensions/` (§6, "mathviz")
 - **pre-render** `_scripts/build_home_lists.py` → writes `_includes/home-lists.html`
+- **pre-render** `_scripts/build_post_order.py` → writes `_includes/post-order.tsv`
 
 The Python hooks need only the standard library; the shell hook needs `git`
 and network access, and falls back to the installed copy when offline.
@@ -200,8 +201,8 @@ a direct link to the AMS course explorer app (`AMS-courses` repo, not a project 
 and recommendation-letter instructions.
 
 **There is no sidebar for the blog subtree, deliberately.** The blog index
-already lists every post, and every post has a
-back-link, so a sidebar would be a column of duplicate navigation. Listings
+already lists every post, and every post has
+previous / all posts / next links, so a sidebar would be a column of duplicate navigation. Listings
 cannot rot, unlike a hand-kept sidebar list. If a sidebar is wanted, note
 that Quarto rejects `auto:` globs combined with a `href:` on the same section.
 
@@ -476,7 +477,9 @@ Prose.
 - `links:` is rendered as a row of pill buttons by `_filters/project-links.lua`.
   Content files carry no markup for it.
 - `projects/_metadata.yml` applies that filter and shared page settings to the
-  whole directory, and includes `_includes/projects.html`, a small script
+  whole directory, adds an "← All projects" link after each page
+  (`projects/_includes/back-to-projects.html`; `base.scss` hides it on the
+  listing page, which inherits it), and includes `_includes/projects.html`, a small script
   that adds `inst-chip` classes to the JHU, Northwestern, UWO and Mathcamp category
   chips (a chip carries only its text, so CSS cannot select it).
 - **The category filter is a word cloud above the grid**, not a margin rail. `projects/index.qmd` sets
@@ -591,17 +594,19 @@ All images, for posts and
 drafts, live in one flat `blog/images/`, referenced as `images/foo.png` from a
 post and `../images/foo.png` from a draft.
 
-`blog/_metadata.yml` sets `echo: false`, the back-link include
-(`blog/_includes/back-to-blog.html`, an `include-after-body`, so "All posts"
-sits after the post, above the comments), `body-classes: blog-post` and the
-giscus config for the whole subtree, `index.qmd` and drafts included. The back-link's `href` is the
-root-relative `/blog/`, so the one include is right from a draft one folder
-down too; Quarto rewrites it to a relative path. The index therefore sets
-`comments: false`, and `body-classes: blog-index`, which `base.scss` uses to
-hide the inherited `.post-backlink` (Quarto concatenates `include-after-body`
-lists, so a page cannot replace an inherited include, only hide it). The
-`blog-post` rules are written `body.blog-post:not(.blog-index)` in case the
-two class lists are ever concatenated too.
+`blog/_metadata.yml` sets `echo: false`, the navigation filter
+`_filters/post-nav.lua`, `body-classes: blog-post` and the giscus config for
+the whole subtree, `index.qmd` and drafts included. The filter appends
+"← previous | all posts | next →" after a post (above the comments), the
+neighbours being the adjacent posts by date in `_includes/post-order.tsv`,
+which the pre-render hook `_scripts/build_post_order.py` regenerates (oldest
+first; it reuses the post parsing of `build_home_lists.py`). A page absent
+from that file (a draft) gets "all posts" alone, and the index gets nothing.
+Links are root-relative (`/blog/...`), so one filter is right from a draft one
+folder down too; Quarto rewrites them. The index sets `comments: false` and
+`body-classes: blog-index`. The `blog-post` rules are written
+`body.blog-post:not(.blog-index)` in case the two class lists are ever
+concatenated.
 
 **A post opens with its title and one grey line, the date and the
 category** ("November 9, 2026 · life"). `base.scss` hides the rest of

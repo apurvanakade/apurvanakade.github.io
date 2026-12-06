@@ -529,11 +529,31 @@ body.blog-post #quarto-content > .giscus { max-width: 40rem; }
   font-size: 0.9rem;
   margin-top: 3rem;
 }
-// The blog index inherits its posts' back-link from blog/_metadata.yml, where it
-// would point at itself; it carries body-classes: blog-index to hide it.
-.blog-index .post-backlink { display: none; }
-.post-backlink a { color: var(--vm-text-soft); text-decoration: none; }
-.post-backlink a:hover { color: var(--vm-accent); }
+// The projects' back-link comes from projects/_metadata.yml, so the listing
+// page inherits it too, where it would point at itself.
+body:has(.quarto-listing) .post-backlink { display: none; }
+.post-backlink a, .post-nav a { color: var(--vm-text-soft); text-decoration: none; }
+.post-backlink a:hover, .post-nav a:hover { color: var(--vm-accent); }
+
+// previous | all posts | next, after each post (_filters/post-nav.lua). The
+// sides share the space equally so "all posts" stays centred when one is missing.
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  font-size: 0.9rem;
+  margin-top: 3rem;
+}
+.post-nav__side { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.post-nav__side--next { text-align: right; }
+.post-nav__label { font-size: 0.8rem; }
+.post-nav__title { color: var(--vm-text); }
+.post-nav__side:hover .post-nav__title { color: var(--vm-accent); }
+@media (max-width: 575.98px) {
+  .post-nav { grid-template-columns: 1fr 1fr; }
+  .post-nav__all { grid-column: 1 / -1; grid-row: 2; text-align: center; }
+}
 
 // The blog index (_includes/post-list.ejs): one ruleless row per post, the
 // date in a narrow left column, which stacks above the title on a phone.

@@ -11,6 +11,7 @@ project:
     # Pulls the latest mathviz release into _extensions/ (see CLAUDE.md §6).
     - _scripts/update-mathviz.sh
     - _scripts/build_home_lists.py
+    - _scripts/build_post_order.py
 
 website:
   title: "Apurva Nakade"
