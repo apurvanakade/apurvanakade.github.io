@@ -520,20 +520,39 @@ body.blog-post:not(.blog-index) #title-block-header {
   .quarto-category a:hover { color: var(--vm-accent); }
 }
 
-// giscus is appended to #quarto-content, outside <main>, so it would span the
-// full 50rem body column; it is held to the post's width.
-body.blog-post #quarto-content > .giscus { max-width: 40rem; }
+// giscus and the post nav (_filters/post-nav.lua) sit in #quarto-content,
+// outside <main>, so they would span the full 50rem body column; they are held
+// to the post's width.
+body.blog-post #quarto-content > .giscus,
+body.blog-post #quarto-content > .post-nav { max-width: 40rem; }
 
-// The back-link sits after the post (include-after-body in blog/_metadata.yml).
+// The projects' back-link sits after the page (include-after-body in projects/_metadata.yml).
 .post-backlink {
   font-size: 0.9rem;
   margin-top: 3rem;
 }
-// The blog index inherits its posts' back-link from blog/_metadata.yml, where it
-// would point at itself; it carries body-classes: blog-index to hide it.
-.blog-index .post-backlink { display: none; }
-.post-backlink a { color: var(--vm-text-soft); text-decoration: none; }
-.post-backlink a:hover { color: var(--vm-accent); }
+// The listing page inherits it too, where it would point at itself.
+body:has(.quarto-listing) .post-backlink { display: none; }
+.post-backlink a, .post-nav a { color: var(--vm-text-soft); text-decoration: none; }
+.post-backlink a:hover, .post-nav a:hover { color: var(--vm-accent); }
+
+// previous | all posts | next, after each post (_filters/post-nav.lua). The
+// sides share the space equally so "all posts" stays centred when one is missing.
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  font-size: 0.9rem;
+  margin-top: 3rem;
+}
+.post-nav__side { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.post-nav__side--next { text-align: right; }
+.post-nav__label, .post-nav__title, .post-nav__all { font-size: 0.8rem; }
+@media (max-width: 575.98px) {
+  .post-nav { grid-template-columns: 1fr 1fr; }
+  .post-nav__all { grid-column: 1 / -1; grid-row: 2; text-align: center; }
+}
 
 // The blog index (_includes/post-list.ejs): one ruleless row per post, the
 // date in a narrow left column, which stacks above the title on a phone.

@@ -11,6 +11,7 @@ project:
     # Pulls the latest mathviz release into _extensions/ (see CLAUDE.md §6).
     - _scripts/update-mathviz.sh
     - _scripts/build_home_lists.py
+    - _scripts/build_post_order.py
 
 website:
   title: "Apurva Nakade"
@@ -42,7 +43,8 @@ website:
   page-footer:
     center: "&copy; 2026 Apurva Nakade"
   # No sidebar for the blog subtree. The blog index already lists every post,
-  # and every post has a back-link, so a sidebar would be a
+  # and every post ends in previous / all posts / next links
+  # (_filters/post-nav.lua), so a sidebar would be a
   # column of duplicate navigation.
   # The standalone blog used an explicit sidebar file list and it had already
   # gone stale (it still pointed at a post deleted months earlier); listings
