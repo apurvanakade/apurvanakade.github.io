@@ -548,7 +548,7 @@ body:has(.quarto-listing) .post-backlink { display: none; }
 .post-nav__side { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
 .post-nav__side--next { text-align: right; }
 .post-nav__label { font-size: 0.8rem; }
-.post-nav__title { color: var(--vm-text); }
+.post-nav__title { color: var(--vm-text); font-size: 0.8rem; }
 .post-nav__side:hover .post-nav__title { color: var(--vm-accent); }
 @media (max-width: 575.98px) {
   .post-nav { grid-template-columns: 1fr 1fr; }
