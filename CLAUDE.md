@@ -501,7 +501,8 @@ Prose.
 - **Images.** Every project cover is local. Some projects use a **screenshot**
   of the thing itself, committed as `images/projects/<slug>.png`: the app
   `visual-math-lab` (a crop of the controls and dot grid of the
-  positive-predictive-value app, with the analytics dialog dismissed), and a figure or formula from the notes for
+  positive-predictive-value app, with the analytics dialog dismissed), the
+  app `gaussian-periods` (a plot from the visualizer), and a figure or formula from the notes for
   `intro-to-optimization`, `group-cohomology`, `expository-notes` and
   `hitchhikers-guide-algebraic-topology`. Screenshots are downscaled to at
   most 1600px wide, and any wider than 3:2 is padded to 3:2 on its own
@@ -527,7 +528,8 @@ with no images, cards or JavaScript, because the home page is meant to be
 quiet.
 
 1. **Selected projects**: the projects named by slug in `PINNED` (currently
-   `visual-math-lab`, `monte-carlo-methods` and `lean-mc2020`), title and `description:`. A
+   `gaussian-periods`, `visual-math-lab`, `monte-carlo-methods` and
+   `lean-mc2020`), title and `description:`. A
    slug that matches no file logs a warning and is skipped.
 2. **Writing**: the `RECENT` (4) newest posts in `blog/*.qmd` by `date:`, title
    and month. Drafts are never listed (`blog/drafts/` is not scanned, and
