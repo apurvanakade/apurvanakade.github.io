@@ -1,0 +1,18 @@
+---
+title: "Gaussian periods"
+description: "An interactive visualizer for Gaussian periods in the complex plane, with a gallery of example plots."
+date: 2026-12-05
+categories: ["app", "visualization", "algebra"]
+image: ../images/projects/gaussian-periods.png
+links:
+  - text: "Visualizer"
+    href: "https://www.gaussianperiods.com/"
+  - text: "Source code"
+    href: "https://github.com/apurvanakade/GaussianPeriods"
+---
+
+Gaussian periods are sums of roots of unity over cosets of a subgroup of the
+multiplicative group mod $n$. The visualizer plots them as points in the complex
+plane, so an abstract number-theory object becomes something you can pan, zoom,
+animate and inspect.
+
