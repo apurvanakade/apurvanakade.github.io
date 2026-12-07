@@ -16,3 +16,4 @@ multiplicative group mod $n$. The visualizer plots them as points in the complex
 plane, so an abstract number-theory object becomes something you can pan, zoom,
 animate and inspect.
 
+This is an exploratory project with Joshua Dayal.

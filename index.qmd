@@ -19,7 +19,15 @@ include-after-body: _includes/home-lists.html
 I'm an Assistant Teaching Professor in the Applied Mathematics & Statistics department at
 Johns Hopkins University.
 
-I care deeply about making university mathematics better taught and more accessible. To that end, I have been busy building [interactive visualizations](projects/visual-math-lab.qmd)
-for teaching, [redesigning courses](projects/index.qmd) from the ground up, and occasionally
-[formalizing mathematics](projects/lean-formalization.qmd) in the Lean theorem prover.
+I have two overlapping academic interests:
+
+- the intersection of mathematics and art;
+- improving mathematics education at the university level.
+
+I care deeply about teaching, and I am fortunate to be able to bring both
+interests into it: I love creating math visualizations and redesigning my
+courses from the ground up (see the projects below).
+
+If you are a student who shares these interests and would like to work on an
+exploratory project, feel free to reach out.
 
