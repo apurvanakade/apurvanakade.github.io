@@ -198,7 +198,7 @@ courses/<course>-*.pdf          its syllabus and project slides, as-is
 
 Navbar: **Home · Projects · Blog · Teaching ▾ · CV**. `Teaching` is a dropdown
 holding the teaching portfolio, course pages,
-a direct link to the AMS course explorer app (`AMS-courses` repo, not a project page),
+a direct link to the AMS course explorer app (it also has a project page, `projects/ams-courses.qmd`),
 and recommendation-letter instructions.
 
 **There is no sidebar for the blog subtree, deliberately.** The blog index
@@ -506,6 +506,7 @@ Prose.
   of the thing itself, committed as `images/projects/<slug>.png`: the app
   `visual-math-lab` (a crop of the controls and dot grid of the
   positive-predictive-value app, with the analytics dialog dismissed), the
+  app `ams-courses` (the course graph with one course hovered), the
   app `gaussian-periods` (a plot from the visualizer), and a figure or formula from the notes for
   `intro-to-optimization`, `group-cohomology`, `expository-notes` and
   `hitchhikers-guide-algebraic-topology`. Screenshots are downscaled to at
@@ -532,8 +533,8 @@ with no images, cards or JavaScript, because the home page is meant to be
 quiet.
 
 1. **Selected projects**: the projects named by slug in `PINNED` (currently
-   `gaussian-periods`, `visual-math-lab`, `monte-carlo-methods` and
-   `lean-mc2020`), title and `description:`. A
+   `gaussian-periods`, `visual-math-lab`, `monte-carlo-methods`,
+   `lean-mc2020` and `ams-courses`), title and `description:`. A
    slug that matches no file logs a warning and is skipped.
 2. **Writing**: the `RECENT` (4) newest posts in `blog/*.qmd` by `date:`, title
    and month. Drafts are never listed (`blog/drafts/` is not scanned, and
