@@ -1,0 +1,19 @@
+---
+title: "AMS course explorer"
+description: "An interactive graph of prerequisites among Applied Mathematics & Statistics courses at Johns Hopkins."
+date: 2026-07-14
+categories: ["app", "visualization", "JHU"]
+image: ../images/projects/ams-courses.png
+links:
+  - text: "Explore the courses"
+    href: "https://apurvanakade.github.io/AMS-courses/"
+  - text: "Source code"
+    href: "https://github.com/apurvanakade/AMS-courses"
+---
+
+The course explorer draws the Applied Mathematics & Statistics courses at Johns Hopkins
+as a graph, one column per course level, with edges for prerequisites and mutually
+exclusive courses. Students can filter by level and term, search by code, title or
+instructor, and click a course to read its details.
+
+The data comes from the public JHU course search and refreshes daily.
