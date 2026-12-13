@@ -470,6 +470,10 @@ image: ../images/projects/foo.svg   # or a remote URL
 links:
   - text: "Course notes"
     href: "https://..."
+screenshots:              # optional
+  - src: ../images/projects/screenshots/foo-1.webp
+    alt: "What it shows"
+    href: "https://..."   # optional; defaults to the first link
 ---
 
 Prose.
@@ -477,6 +481,20 @@ Prose.
 
 - `links:` is rendered as a row of pill buttons by `_filters/project-links.lua`.
   Content files carry no markup for it.
+- **A project page shows pictures of the project**, from the same filter. The
+  first entry of `screenshots:` is the lead image, under the link buttons;
+  the rest sit in a two-column grid after the prose (one alone spans the
+  column). Each is framed with a thin border, because most are a white page
+  on a near-white page, and links to its `href`. A page with no
+  `screenshots:` uses its cover as the lead image when the cover is a PNG
+  (a screenshot or figure from the project itself); an SVG cover is card art
+  drawn for the listing and would only repeat the title, so those pages show
+  no image.
+- **Screenshots** are `images/projects/screenshots/<slug>-<n>.webp`: a
+  1200x750 browser viewport of the live site in its default colour scheme,
+  with any consent dialog declined, saved 1600px wide as WebP at quality 82
+  (50 to 100 KB each). One size for all, so a page's grid lines up. Retake
+  one when the project's look changes enough to mislead.
 - `projects/_metadata.yml` applies that filter and shared page settings to the
   whole directory, adds an "← All projects" link after each page
   (`projects/_includes/back-to-projects.html`; `base.scss` hides it on the
@@ -527,14 +545,17 @@ Prose.
 ### 5.1 The home page's lists
 
 `_scripts/build_home_lists.py` writes `_includes/home-lists.html`, which the home
-page pulls in via `include-after-body`: two plain text lists under the intro,
+page pulls in via `include-after-body`: two plain lists under the intro,
 in this order,
-with no images, cards or JavaScript, because the home page is meant to be
-quiet.
+with no cards or JavaScript, because the home page is meant to be
+quiet. The only images are a small thumbnail beside each selected project.
 
 1. **Selected projects**: the projects named by slug in `PINNED` (currently
    `gaussian-periods`, `visual-math-lab`, `monte-carlo-methods`,
-   `lean-mc2020` and `ams-courses`), title and `description:`. A
+   `lean-mc2020` and `ams-courses`), each a thumbnail of its cover (`image:`,
+   cropped to 3:2 and hidden from screen readers, since it repeats the title
+   link), title and `description:`. A project whose cover is missing or
+   remote gets a row with no thumbnail. A
    slug that matches no file logs a warning and is skipped.
 2. **Writing**: the `RECENT` (4) newest posts in `blog/*.qmd` by `date:`, title
    and month. Drafts are never listed (`blog/drafts/` is not scanned, and
