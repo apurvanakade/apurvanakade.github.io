@@ -10,7 +10,7 @@ links:
   - text: "Source code"
     href: "https://github.com/apurvanakade/GaussianPeriods"
 embeds:
-  - src: "https://www.gaussianperiods.com/embed.html?n=30030&w=1693&c=195&animate=1"
+  - src: "https://www.gaussianperiods.com/embed.html?n=30030&w=1693&c=195&animate=1&caption=false"
     title: "N = 30030, ω = 1693, 195 colors"
     href: "https://www.gaussianperiods.com/visualizer.html?n=30030&w=1693&c=195"
     height: 480
