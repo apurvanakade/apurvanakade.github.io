@@ -509,9 +509,8 @@ Prose.
   so each embed names its own `phone-height:` (default 760): enough for the
   controls plus a chart, found by loading the embed URL in a 338px-wide
   window. Frames load lazily, because each app downloads Plotly. Two per
-  page is plenty. A mathviz app draws in its own site's colour scheme, so it
-  stays light when this site is dark (mathviz's embed mode has no theme
-  parameter); a Gaussian periods plot is on black in both.
+  page is plenty. A mathviz app follows this site's light/dark toggle (§7,
+  "One rule for every embed"); a Gaussian periods plot is on black in both.
 - A screenshot is framed with a thin border, because most are a white page
   on a near-white page, and links to its `href`.
 - **Screenshots** are `images/projects/screenshots/<slug>-<n>.webp`: a
@@ -941,6 +940,17 @@ cloud's look and the institution colours. The grid cards are mathviz's
   dialog measures its own). `height="100%"` does not work, because in a
   flowing column it has nothing to resolve against and collapses to 150px.
   There are no per-site rules; keep it that way.
+- **A framed mathviz app follows this site's colour scheme.** A frame cannot
+  see its host's toggle, so `_includes/embed-theme.html` (on every page, from
+  `_quarto.yml`'s `include-after-body`) tells it: mathviz's embed mode takes
+  `theme=dark` in the frame's URL and a `{mathviz: {theme}}` message, and
+  posts `{mathviz: {embed: "ready"}}` once loaded. The script adds
+  `theme=dark` to each frame's URL when the page loads dark (frames are lazy,
+  so none paints light first), answers each "ready" with the current scheme,
+  and re-sends on every toggle. It finds frames by the `embed=` in their
+  URL, so it covers a project page's `embeds:` and an app pasted into a post
+  alike, and needs nothing from the content file. An app on a site that
+  renders with a mathviz older than this feature stays light.
 - **Every content table has a tinted header row** (`main .table > thead`,
   from mathviz), so course schedules, the portfolio's tables and any new
   table match.

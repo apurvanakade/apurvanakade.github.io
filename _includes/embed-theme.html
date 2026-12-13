@@ -1,0 +1,29 @@
+<!-- AI-owned (see CLAUDE.md §7, "One rule for every embed"). Tells every
+     framed mathviz app (a Visual Math Lab or Monte Carlo embed, on a project
+     page or pasted into a post) which colour scheme this page is in, so the
+     app matches it and follows the toggle. mathviz's embed mode reads
+     theme= from the frame's URL and {mathviz: {theme}} messages, and posts
+     {mathviz: {embed: "ready"}} once it has loaded. Frames are found by the
+     embed= in their URL; any other frame ignores the message. -->
+<script>
+(() => {
+  const scheme = () => document.body.classList.contains("quarto-dark") ? "dark" : "light"
+  const frames = () => document.querySelectorAll('main iframe[src*="embed="]')
+  const send = frame => frame.contentWindow?.postMessage({ mathviz: { theme: scheme() } }, "*")
+  // A dark page asks for dark in the URL too, so a frame that has not
+  // started loading (they are lazy) never paints light first.
+  if (scheme() === "dark") {
+    for (const frame of frames()) {
+      const url = new URL(frame.src)
+      url.searchParams.set("theme", "dark")
+      frame.src = url.href
+    }
+  }
+  window.addEventListener("message", event => {
+    if (event.data?.mathviz?.embed !== "ready") return
+    for (const frame of frames()) if (frame.contentWindow === event.source) send(frame)
+  })
+  new MutationObserver(() => frames().forEach(send))
+    .observe(document.body, { attributes: true, attributeFilter: ["class"] })
+})()
+</script>
