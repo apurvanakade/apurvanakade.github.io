@@ -9,6 +9,13 @@ links:
     href: "https://www.gaussianperiods.com/"
   - text: "Source code"
     href: "https://github.com/apurvanakade/GaussianPeriods"
+screenshots:
+  - src: ../images/projects/screenshots/gaussian-periods-1.webp
+    alt: "The gallery of Gaussian period plots"
+    href: "https://www.gaussianperiods.com/"
+  - src: ../images/projects/screenshots/gaussian-periods-2.webp
+    alt: "The visualizer, with a plot and its controls"
+    href: "https://www.gaussianperiods.com/visualizer.html"
 ---
 
 Gaussian periods are sums of roots of unity over cosets of a subgroup of the

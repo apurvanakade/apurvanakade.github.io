@@ -7,6 +7,16 @@ image: ../images/projects/visual-math-lab.png
 links:
   - text: "Visit VisualMathLab.com"
     href: "https://www.VisualMathLab.com/"
+screenshots:
+  - src: ../images/projects/screenshots/visual-math-lab-1.webp
+    alt: "The Visual Math Lab home page and gallery"
+    href: "https://www.visualmathlab.com/"
+  - src: ../images/projects/screenshots/visual-math-lab-2.webp
+    alt: "The spirographs app"
+    href: "https://www.visualmathlab.com/apps/spirographs/"
+  - src: ../images/projects/screenshots/visual-math-lab-3.webp
+    alt: "The Newton's method app"
+    href: "https://www.visualmathlab.com/apps/newton-method/"
 ---
 
 An ongoing project to build visualizations for mathematical concepts as a tool for

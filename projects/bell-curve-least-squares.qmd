@@ -7,6 +7,10 @@ image: ../images/projects/bell-curve.svg
 links:
   - text: "Notes"
     href: "https://apurvanakade.github.io/2026-Summer-Mathcamp-LeastSquares/"
+screenshots:
+  - src: ../images/projects/screenshots/bell-curve-least-squares-1.webp
+    alt: "The opening page, with Piazzi's observations of Ceres"
+    href: "https://apurvanakade.github.io/2026-Summer-Mathcamp-LeastSquares/"
 ---
 
 My attempt at teaching a week-long class at Mathcamp 2026 on the least squares method and

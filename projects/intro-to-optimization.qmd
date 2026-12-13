@@ -7,6 +7,10 @@ image: ../images/projects/intro-to-optimization.png
 links:
   - text: "Course notes"
     href: "https://apurvanakade.github.io/Introduction-to-Optimization/"
+screenshots:
+  - src: ../images/projects/screenshots/intro-to-optimization-1.webp
+    alt: "The chapter on separation theorems"
+    href: "https://apurvanakade.github.io/Introduction-to-Optimization/separation-theorems.html"
 ---
 
 $$

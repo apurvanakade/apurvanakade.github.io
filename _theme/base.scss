@@ -72,7 +72,7 @@ div.quarto-about-solana .about-entity .about-link:hover { color: var(--vm-accent
 div.quarto-about-solana .quarto-title .subtitle a { color: var(--vm-text-soft); text-decoration: none; }
 
 // Home lists (_includes/home-lists.html, from _scripts/build_home_lists.py):
-// plain rows of titles, no cards or images.
+// plain rows of titles; a project row also has a small thumbnail of its cover.
 .home-list { margin: 2rem 0 0; max-width: 40rem; }
 .home-list + .home-list { margin-top: 3rem; }
 .home-list__title {
@@ -100,6 +100,29 @@ div.quarto-about-solana .quarto-title .subtitle a { color: var(--vm-text-soft); 
   color: var(--vm-text-soft);
   font-variant-numeric: tabular-nums;
 }
+.home-list__item--project {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+.home-list__thumb {
+  display: block;
+  margin-top: 0.2rem;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--vm-surface);
+}
+.home-list__thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.home-list__text { display: flex; flex-direction: column; gap: 0.1rem; }
+.home-list__text > a { text-decoration: none; color: var(--vm-text); }
+.home-list__text > a:hover { color: var(--vm-accent); }
 .home-list__desc { font-size: 0.92rem; color: var(--vm-text-soft); }
 .home-list__more { font-size: 0.88rem; color: var(--vm-text-soft); text-decoration: none; }
 .home-list__more:hover { color: var(--vm-accent); }
@@ -378,6 +401,31 @@ h2.cv-anchor {
 }
 .project-link:hover { border-color: var(--vm-accent); color: var(--vm-accent); }
 .project-link::after { content: " \2192"; }
+
+// Screenshots (from `screenshots:` or a PNG cover, by project-links.lua): the
+// lead one under the link buttons, the rest in a grid after the prose. A thin
+// border, because most are a white page on a near-white page.
+.project-shot {
+  border: 1px solid var(--vm-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--vm-surface);
+  transition: border-color 0.15s ease;
+}
+.project-shot:has(a):hover { border-color: var(--vm-accent); }
+.project-shot a { display: block; }
+.project-shot img { display: block; width: 100%; height: auto; }
+.project-shot--lead { margin: 0 0 2rem; }
+.project-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+}
+.project-shots > :only-child { grid-column: 1 / -1; }
+@media (max-width: 575.98px) {
+  .project-shots { grid-template-columns: minmax(0, 1fr); }
+}
 
 // ------------------------------------------------------------- course pages
 // courses/*.qmd carry a `date:` only so the courses listing can sort by
