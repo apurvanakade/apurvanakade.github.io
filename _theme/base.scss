@@ -379,6 +379,50 @@ h2.cv-anchor {
 .project-link:hover { border-color: var(--vm-accent); color: var(--vm-accent); }
 .project-link::after { content: " \2192"; }
 
+// Screenshots (from `screenshots:` or a PNG cover, by project-links.lua): the
+// lead one under the link buttons, the rest in a grid after the prose. A thin
+// border, because most are a white page on a near-white page.
+.project-shot {
+  border: 1px solid var(--vm-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--vm-surface);
+  transition: border-color 0.15s ease;
+}
+.project-shot:has(a):hover { border-color: var(--vm-accent); }
+.project-shot a { display: block; }
+.project-shot img { display: block; width: 100%; height: auto; }
+.project-shot--lead { margin: 0 0 2rem; }
+// A live app (`embeds:`): the frame takes the whole column, not the 85% a
+// post's embed gets, because an app under about 600px drops to its phone
+// layout. Its caption links to the app's own page.
+.project-embed { margin: 0 0 2rem; }
+.project-embed iframe { width: 100%; max-width: 100%; margin: 0; }
+.project-embed__caption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--vm-text-soft);
+  text-align: center;
+}
+.project-embed__caption a { color: inherit; text-decoration: none; }
+.project-embed__caption a:hover { color: var(--vm-accent); }
+.project-embed__caption a::after { content: " \2192"; }
+.project-media { margin: 2rem 0 0; }
+.project-media > .project-embed:last-child { margin-bottom: 0; }
+.project-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.project-shots > :only-child { grid-column: 1 / -1; }
+@media (max-width: 575.98px) {
+  .project-shots { grid-template-columns: minmax(0, 1fr); }
+  // An app stacks its controls on a phone and fits its chart to what is
+  // left of the frame, so each frame names its own height there
+  // (`phone-height:`, which the filter passes as --phone-height).
+  .project-embed iframe { height: var(--phone-height); }
+}
+
 // ------------------------------------------------------------- course pages
 // courses/*.qmd carry a `date:` only so the courses listing can sort by
 // term; it is the term's start, not a publication date, so the title block's
@@ -587,7 +631,8 @@ body:has(.quarto-listing) .post-backlink { display: none; }
 // One rule for every <iframe> a post pastes in (CLAUDE.md §1): it is 85% of
 // the column and centred, lined up with a post's inset opening figure, so none
 // overflows a phone, and takes its height from its own height= attribute, in
-// pixels. The rule lets a page-like embed's edge show against the page.
+// pixels. The rule lets a page-like embed's edge show against the page. A
+// project page's `embeds:` override the width (`.project-embed iframe`).
 main iframe {
   display: block;
   width: 85%;

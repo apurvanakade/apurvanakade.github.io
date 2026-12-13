@@ -9,6 +9,10 @@ links:
     href: "https://apurvanakade.github.io/AMS-courses/"
   - text: "Source code"
     href: "https://github.com/apurvanakade/AMS-courses"
+screenshots:
+  - src: ../images/projects/screenshots/ams-courses-1.webp
+    alt: "The course graph, one column per course level"
+    href: "https://apurvanakade.github.io/AMS-courses/"
 ---
 
 The course explorer draws the Applied Mathematics & Statistics courses at Johns Hopkins

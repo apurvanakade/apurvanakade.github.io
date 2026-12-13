@@ -7,6 +7,17 @@ image: ../images/projects/visual-math-lab.png
 links:
   - text: "Visit VisualMathLab.com"
     href: "https://www.VisualMathLab.com/"
+embeds:
+  - src: "https://www.visualmathlab.com/apps/spirographs/?embed=1"
+    title: "Spirographs"
+    href: "https://www.visualmathlab.com/apps/spirographs/"
+    height: 620
+    phone-height: 1080
+  - src: "https://www.visualmathlab.com/apps/newton-method/?embed=1"
+    title: "Newton's method"
+    href: "https://www.visualmathlab.com/apps/newton-method/"
+    height: 620
+    phone-height: 960
 ---
 
 An ongoing project to build visualizations for mathematical concepts as a tool for

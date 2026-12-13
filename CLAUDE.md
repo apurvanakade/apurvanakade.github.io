@@ -470,6 +470,16 @@ image: ../images/projects/foo.svg   # or a remote URL
 links:
   - text: "Course notes"
     href: "https://..."
+embeds:                   # optional: live apps
+  - src: "https://www.visualmathlab.com/apps/spirographs/?embed=1"
+    title: "Spirographs"
+    href: "https://www.visualmathlab.com/apps/spirographs/"   # optional
+    height: 620           # optional, pixels
+    phone-height: 1080    # optional, pixels, under 576px wide
+screenshots:              # optional
+  - src: ../images/projects/screenshots/foo-1.webp
+    alt: "What it shows"
+    href: "https://..."   # optional; defaults to the first link
 ---
 
 Prose.
@@ -477,6 +487,37 @@ Prose.
 
 - `links:` is rendered as a row of pill buttons by `_filters/project-links.lua`.
   Content files carry no markup for it.
+- **A project page shows the project itself**, from the same filter: live
+  apps (`embeds:`) and pictures (`screenshots:`). The first embed, or else
+  the first screenshot, is the lead, under the link buttons; everything else
+  follows the prose, embeds one per row, then screenshots in a two-column
+  grid (one alone spans the column). A page with neither uses its cover as
+  the lead when the cover is a PNG (a screenshot or figure from the project
+  itself); an SVG cover is card art drawn for the listing and would only
+  repeat the title, so those pages show no image.
+- **An embed is the project's own embed page**, in an `<iframe>` the
+  filter writes (project pages carry no markup): a Visual Math Lab app is
+  `apps/<app>/?embed=1`, a Monte Carlo one
+  `chapters/<chapter>/?embed=<name>-app` (both mathviz's embed mode), and a
+  Gaussian periods plot is `embed.html?n=…&w=…&c=…` (add `animate=1` to draw
+  it point by point; `caption=false` drops its own caption). `title:` is the
+  frame's title and its caption, which links to `href:`. The frame spans the
+  column (a post's embed gets 85%, §7), since an app narrower than about
+  600px drops to its phone layout, and is 620px tall unless `height:` says
+  otherwise; an app fits its chart to the frame, so that height is a choice,
+  not a measurement. On a phone an app stacks its controls above the chart,
+  so each embed names its own `phone-height:` (default 760): enough for the
+  controls plus a chart, found by loading the embed URL in a 338px-wide
+  window. Frames load lazily, because each app downloads Plotly. Two per
+  page is plenty. A mathviz app follows this site's light/dark toggle (§7,
+  "One rule for every embed"); a Gaussian periods plot is on black in both.
+- A screenshot is framed with a thin border, because most are a white page
+  on a near-white page, and links to its `href`.
+- **Screenshots** are `images/projects/screenshots/<slug>-<n>.webp`: a
+  1200x750 browser viewport of the live site in its default colour scheme,
+  with any consent dialog declined, saved 1600px wide as WebP at quality 82
+  (50 to 100 KB each). One size for all, so a page's grid lines up. Retake
+  one when the project's look changes enough to mislead.
 - `projects/_metadata.yml` applies that filter and shared page settings to the
   whole directory, adds an "← All projects" link after each page
   (`projects/_includes/back-to-projects.html`; `base.scss` hides it on the
@@ -892,13 +933,25 @@ cloud's look and the institution colours. The grid cards are mathviz's
   taught uses `--inst-mc` / `--chip-mc-*` for Mathcamp ones. Every use also
   names the institution in text or shape.
 - **One rule for every embed.** `main iframe` in `base.scss` makes any
-  `<iframe>` 85% of the column and centred, so none overflows a phone,
-  with a `--vm-border` border. Its
+  `<iframe>` in a post or page 85% of the column and centred, so none
+  overflows a phone, with a `--vm-border` border; a project page's
+  `embeds:` span the column instead (`.project-embed iframe`, §5). Its
   `width=` is ignored; its height is its own `height=`, in pixels (325 suits
   a 16:9 video at that width; a Visual Math Lab app's Share
   dialog measures its own). `height="100%"` does not work, because in a
   flowing column it has nothing to resolve against and collapses to 150px.
   There are no per-site rules; keep it that way.
+- **A framed mathviz app follows this site's colour scheme.** A frame cannot
+  see its host's toggle, so `_includes/embed-theme.html` (on every page, from
+  `_quarto.yml`'s `include-after-body`) tells it: mathviz's embed mode takes
+  `theme=dark` in the frame's URL and a `{mathviz: {theme}}` message, and
+  posts `{mathviz: {embed: "ready"}}` once loaded. The script adds
+  `theme=dark` to each frame's URL when the page loads dark (frames are lazy,
+  so none paints light first), answers each "ready" with the current scheme,
+  and re-sends on every toggle. It finds frames by the `embed=` in their
+  URL, so it covers a project page's `embeds:` and an app pasted into a post
+  alike, and needs nothing from the content file. An app on a site that
+  renders with a mathviz older than this feature stays light.
 - **Every content table has a tinted header row** (`main .table > thead`,
   from mathviz), so course schedules, the portfolio's tables and any new
   table match.

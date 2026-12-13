@@ -62,6 +62,8 @@ format:
       light: [_extensions/apurvanakade/mathviz/theme/mathviz-light.scss, _theme/base.scss]
       dark: [_extensions/apurvanakade/mathviz/theme/mathviz-dark.scss, _theme/base.scss]
     include-in-header: _includes/fonts.html
+    # Framed mathviz apps follow this page's light/dark toggle (CLAUDE.md §7).
+    include-after-body: _includes/embed-theme.html
     css: styles.css   # yours to edit; _theme/*.scss is AI-owned
     anchor-sections: true
     link-external-newwindow: true

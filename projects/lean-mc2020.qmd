@@ -14,6 +14,10 @@ links:
   #   href: "https://apurvanakade.github.io/mc2020-Lean/"
   # - text: "Lean 3 source code"
   #   href: "https://github.com/apurvanakade/mc2020-Lean"
+screenshots:
+  - src: ../images/projects/screenshots/lean-mc2020-1.webp
+    alt: "A page of the notes, on proving there are infinitely many primes"
+    href: "https://apurvanakade.github.io/lean4-crash-course/day3.html"
 ---
 
 A completely interactive class on the Lean theorem prover from Mathcamp 2020. You learn

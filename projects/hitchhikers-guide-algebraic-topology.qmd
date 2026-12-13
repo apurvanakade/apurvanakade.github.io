@@ -4,12 +4,104 @@ description: "A two-week intersession course introducing non-math majors to alge
 date: 2017-01-01
 categories: ["course notes", "JHU", "topology"]
 image: ../images/projects/hitchhikers-guide-algebraic-topology.png
-links:
-  - text: "Course website"
-    href: "https://apurvanakade.github.io/courses/2017_h2g2_alg_top/index.html"
 ---
 
-A two-week class from Intersession 2017 at JHU introducing non-math majors to algebraic
-topology and its applications.
+AS.110.360.13, a two-week class from Intersession 2017 at JHU introducing non-math majors to
+algebraic topology and its applications. This page is the course website: the syllabus, and
+the online resources the class was built from.
 
-There are no prerequisites.
+## Syllabus
+
+This is a "fun" exploratory course meant to expose students to the mysterious world of
+algebraic topology. Topology studies "shapes" of objects, and algebraic topology attempts to
+describe these shapes using algebraic data. Apart from being of immense mathematical
+importance, the language of topology has also found several applications in physics (the 2016
+Nobel prize in Physics was awarded for the discovery of topological phases of matter, which I
+know nothing about), computer graphics and, very recently, data analysis.
+
+Some of the topics covered are: topological properties of surfaces, topology of sets,
+non-orientable surfaces, simplicial complexes, knots and their invariants, "proofs" by
+pictures, cutting and pasting methods, and metric spaces.
+
+We'll try to answer questions like: what does it mean for a surface to have only one side?
+How do you describe spheres in higher dimensions? How can you tell if a knot can be untangled
+without breaking it? What is the meaning of life, the universe and everything?
+
+### Prerequisites
+
+The course is inevitably abstract and relies on set theory. Students are required to have
+taken some course introducing them to the language of sets, such as Discrete Mathematics,
+Mathematical Logic, Linear Algebra or any honors math course.
+
+### Text
+
+The internet has been around for more than two decades now and has evolved into an intricate
+beast. We'll rely on online resources for most of the course, along with daily course notes
+and problem sets.
+
+If, like me, you prefer reading books, I'd recommend:
+
+- *Alice's Adventures in Wonderland* by Lewis Carroll
+- *What is Mathematics?* by Richard Courant and Herbert Robbins
+- *Topology* by James Munkres
+
+### Grading
+
+This is a pass-fail course. The first hour every day is a flipped classroom, where students
+present either solutions to problems from the problem sets or interesting things they have
+read by themselves or been assigned in class. Class participation is mandatory.
+
+## Resources
+
+### Euler characteristic
+
+- [Twenty-one proofs of Euler's formula](http://www.ics.uci.edu/~eppstein/junkyard/euler/all.html) (David Eppstein)
+- [When index equals content: Sperner's lemma](http://www.cut-the-knot.org/do_you_know/poincare.shtml) (Cut the Knot)
+
+### Knots
+
+- [Knots Knotes](http://math.ucsd.edu/~justin/Roberts-Knotes-Jan2015.pdf), lecture notes by Justin Roberts
+- [Knot theory](http://www.math.ucla.edu/~radko/191.1.05w/), a UCLA course page, and a [Math Circle handout](http://www.math.ucla.edu/~radko/circles/lib/data/Handout-179-199.pdf)
+- [A knot zoo](http://knotplot.com/zoo/) and [references on knot theory](http://knotplot.com/knot-theory/references.html) (KnotPlot)
+- [Seifert surfaces for knots and links](https://thatsmaths.com/2015/01/08/seifert-surfaces-for-knots-and-links/) (ThatsMaths)
+- [The Jones polynomial](https://math.berkeley.edu/~vfr/jonesakl.pdf), notes by Vaughan Jones
+- [Untangling with continued fractions](http://blog.sigfpe.com/2008/08/untangling-with-continued-fractions_23.html) (A Neighborhood of Infinity)
+- [Tangles](http://nrich.maths.org/content/id/5681/Tangles.pdf) (NRICH)
+- [Rational tangles](http://homepages.math.uic.edu/~kauffman/RTang.pdf) and [On the classification of rational tangles](https://arxiv.org/abs/math/0311499), by Louis Kauffman and Sofia Lambropoulou
+
+### Surfaces
+
+- [Sculptures by Carlo Séquin](https://people.eecs.berkeley.edu/~sequin/SCULPTS/)
+- [Torus triangulation](http://mathematica.stackexchange.com/questions/57829/torus-triangulation) (Mathematica Stack Exchange)
+- [Building a genus-n torus from cubes](http://mathoverflow.net/questions/98925/building-a-genus-n-torus-from-cubes) (MathOverflow)
+- [Orientability](https://professortiz.wordpress.com/2013/02/14/orientability/) (Madness and Genius)
+- [On the fundamental group of surfaces](http://math.uchicago.edu/~may/REU2013/REUPapers/Actipes.pdf), by Matthew Actipes
+
+### Homology
+
+- [Computing homology](https://jeremykun.com/2013/04/10/computing-homology/) (Math ∩ Programming)
+- [The Čech complex and the Vietoris-Rips complex](https://jeremykun.com/2015/08/06/cech-vietoris-rips-complex/) (Math ∩ Programming)
+- [Cell complexes](http://jeffe.cs.illinois.edu/teaching/comptop/2009/notes/cell-complexes.pdf), notes by Jeff Erickson
+- [CS 468: Introduction to computational topology](https://graphics.stanford.edu/courses/cs468-02-fall/schedule.html) (Stanford)
+
+### Applications
+
+- [Lifting the curtain: using topology to probe the hidden action of enzymes](http://www.ams.org/notices/199505/sumners.pdf), by De Witt Sumners
+- [What is persistent homology?](http://www.ams.org/notices/201101/rtx110100036p.pdf), by Shmuel Weinberger
+- [The Nobel Prize in Physics 2016: popular science background](https://www.nobelprize.org/prizes/physics/2016/popular-information/)
+- [Undergraduate lecture notes in topological quantum field theory](https://arxiv.org/abs/0810.0344)
+- [A topological proof of the fundamental theorem of algebra](http://www.cut-the-knot.org/fta/courant.shtml) (Cut the Knot), and [more proofs of it](http://math.uchicago.edu/~may/REU2014/REUPapers/Steed.pdf), by Matthew Steed
+- [The ham sandwich theorem](https://brilliant.org/wiki/ham-sandwich-theorem/) (Brilliant)
+- [The joy of Hex and Brouwer's fixed point theorem](https://vigoroushandwaving.wordpress.com/2013/09/30/the-joy-of-hex-and-brouwers-fixed-point-theorem/) (Vigorous Handwaving)
+- [Sperner's lemma](http://people.scs.carleton.ca/~maheshwa/MAW/MAW/node2.html)
+
+### Videos
+
+- [Geometry in 2, 3 and 4 dimensions](https://www.youtube.com/watch?v=xjcXfdux4t8), by Michael Atiyah
+- [Not Knot](https://www.youtube.com/watch?v=zd_HGjH7QZo)
+- [Outside In](https://www.youtube.com/watch?v=wO61D9x6lNY)
+- [Who cares about topology? (the inscribed rectangle problem)](https://www.youtube.com/watch?v=AmgkSdhK4K8)
+- [The Poincaré conjecture](https://www.youtube.com/watch?v=zy9FLYeYFa0), and [an introduction to it](https://www.youtube.com/watch?v=j0tHkK8XQRM)
+- [How many panels on a soccer ball?](https://www.youtube.com/watch?v=Nyo3TjKyu_c) (Numberphile)
+- [Jordan's curve theorem](https://www.youtube.com/watch?v=hnds9-GmwkM)
+- [What is a knot?](https://www.youtube.com/watch?v=aqyyhhnGraw) (Numberphile), and [its knots playlist](https://www.youtube.com/playlist?list=PLt5AfwLFPxWLyfD4nhZCX_3UZdSSpkBTs)
