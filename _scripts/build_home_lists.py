@@ -4,13 +4,11 @@
 Emits two plain text lists for the home page, below the intro:
 
   1. "Selected projects" -- the projects named in PINNED, in that order, each
-     a small thumbnail of its cover (`image:`), a title and its one-line
-     `description:`.
+     a title and its one-line `description:`.
   2. "Writing" -- the RECENT newest posts in blog/*.qmd, by `date:`, each a
      title and a date. Drafts (blog/drafts/, or `draft: true`) are left out.
 
-No cards, no JavaScript, and no image beyond the project thumbnails: the home
-page is meant to be quiet. Both
+No images, no cards, no JavaScript: the home page is meant to be quiet. Both
 lists are read straight off disk at render time, so they work offline and in
 `quarto preview`.
 
@@ -108,20 +106,8 @@ def collect_projects():
             "title": fm["title"],
             "href": url(f"projects/{slug}.html"),
             "desc": fm.get("description", ""),
-            "image": cover_path(fm.get("image", "")),
         })
     return projects
-
-
-def cover_path(image):
-    """A project's `image:` (written relative to projects/) as a path from the
-    site root, or "" when it is missing, remote or not on disk."""
-    if not image or "://" in image:
-        return ""
-    path = (PROJECTS / image).resolve()
-    if not path.is_file() or ROOT not in path.parents:
-        return ""
-    return url(path.relative_to(ROOT).as_posix())
 
 
 def post_row(p):
@@ -134,21 +120,10 @@ def post_row(p):
 
 
 def project_row(p):
-    href = html.escape(p["href"])
-    text = (
-        f'<div class="home-list__text">'
-        f'<a href="{href}">{html.escape(p["title"])}</a>'
-        f'<span class="home-list__desc">{html.escape(p["desc"])}</span></div>'
-    )
-    if not p["image"]:
-        return f'<li class="home-list__item home-list__item--stacked">{text}</li>'
-    # The thumbnail repeats the title link beside it, so it is hidden from
-    # assistive technology and skipped by the keyboard.
     return (
-        f'<li class="home-list__item home-list__item--project">'
-        f'<a class="home-list__thumb" href="{href}" tabindex="-1" aria-hidden="true">'
-        f'<img src="{html.escape(p["image"])}" alt="" loading="lazy"></a>'
-        f'{text}</li>'
+        f'<li class="home-list__item home-list__item--stacked">'
+        f'<a href="{html.escape(p["href"])}">{html.escape(p["title"])}</a>'
+        f'<span class="home-list__desc">{html.escape(p["desc"])}</span></li>'
     )
 
 

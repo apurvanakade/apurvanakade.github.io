@@ -470,6 +470,12 @@ image: ../images/projects/foo.svg   # or a remote URL
 links:
   - text: "Course notes"
     href: "https://..."
+embeds:                   # optional: live apps
+  - src: "https://www.visualmathlab.com/apps/spirographs/?embed=1"
+    title: "Spirographs"
+    href: "https://www.visualmathlab.com/apps/spirographs/"   # optional
+    height: 620           # optional, pixels
+    phone-height: 1080    # optional, pixels, under 576px wide
 screenshots:              # optional
   - src: ../images/projects/screenshots/foo-1.webp
     alt: "What it shows"
@@ -481,15 +487,33 @@ Prose.
 
 - `links:` is rendered as a row of pill buttons by `_filters/project-links.lua`.
   Content files carry no markup for it.
-- **A project page shows pictures of the project**, from the same filter. The
-  first entry of `screenshots:` is the lead image, under the link buttons;
-  the rest sit in a two-column grid after the prose (one alone spans the
-  column). Each is framed with a thin border, because most are a white page
-  on a near-white page, and links to its `href`. A page with no
-  `screenshots:` uses its cover as the lead image when the cover is a PNG
-  (a screenshot or figure from the project itself); an SVG cover is card art
-  drawn for the listing and would only repeat the title, so those pages show
-  no image.
+- **A project page shows the project itself**, from the same filter: live
+  apps (`embeds:`) and pictures (`screenshots:`). The first embed, or else
+  the first screenshot, is the lead, under the link buttons; everything else
+  follows the prose, embeds one per row, then screenshots in a two-column
+  grid (one alone spans the column). A page with neither uses its cover as
+  the lead when the cover is a PNG (a screenshot or figure from the project
+  itself); an SVG cover is card art drawn for the listing and would only
+  repeat the title, so those pages show no image.
+- **An embed is a mathviz app in its embed mode**, in an `<iframe>` the
+  filter writes (project pages carry no markup): a Visual Math Lab app is
+  `apps/<app>/?embed=1`, a Monte Carlo one
+  `chapters/<chapter>/?embed=<name>-app`. `title:` is the frame's title and
+  its caption, which links to `href:`. The frame spans the column (a post's
+  embed gets 85%, §7), since an app narrower than about 600px drops to its
+  phone layout, and is 620px tall unless `height:` says otherwise; the app
+  fits its chart to the frame, so that height is a choice, not a
+  measurement. On a phone the app stacks its controls above the chart, so
+  each embed names its own `phone-height:` (default 760): enough for the
+  controls plus a chart, found by loading the embed URL in a 338px-wide
+  window. Frames load lazily, because each downloads
+  Plotly. Two per page is plenty. An embed draws in the app site's own
+  colour scheme, so it stays light when this site is dark: mathviz's embed
+  mode has no theme parameter. Gaussian Periods has no embed mode a frame
+  can use (its plots run a same-origin web worker), so that page uses
+  screenshots.
+- A screenshot is framed with a thin border, because most are a white page
+  on a near-white page, and links to its `href`.
 - **Screenshots** are `images/projects/screenshots/<slug>-<n>.webp`: a
   1200x750 browser viewport of the live site in its default colour scheme,
   with any consent dialog declined, saved 1600px wide as WebP at quality 82
@@ -545,17 +569,14 @@ Prose.
 ### 5.1 The home page's lists
 
 `_scripts/build_home_lists.py` writes `_includes/home-lists.html`, which the home
-page pulls in via `include-after-body`: two plain lists under the intro,
+page pulls in via `include-after-body`: two plain text lists under the intro,
 in this order,
-with no cards or JavaScript, because the home page is meant to be
-quiet. The only images are a small thumbnail beside each selected project.
+with no images, cards or JavaScript, because the home page is meant to be
+quiet.
 
 1. **Selected projects**: the projects named by slug in `PINNED` (currently
    `gaussian-periods`, `visual-math-lab`, `monte-carlo-methods`,
-   `lean-mc2020` and `ams-courses`), each a thumbnail of its cover (`image:`,
-   cropped to 3:2 and hidden from screen readers, since it repeats the title
-   link), title and `description:`. A project whose cover is missing or
-   remote gets a row with no thumbnail. A
+   `lean-mc2020` and `ams-courses`), title and `description:`. A
    slug that matches no file logs a warning and is skipped.
 2. **Writing**: the `RECENT` (4) newest posts in `blog/*.qmd` by `date:`, title
    and month. Drafts are never listed (`blog/drafts/` is not scanned, and

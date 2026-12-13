@@ -72,7 +72,7 @@ div.quarto-about-solana .about-entity .about-link:hover { color: var(--vm-accent
 div.quarto-about-solana .quarto-title .subtitle a { color: var(--vm-text-soft); text-decoration: none; }
 
 // Home lists (_includes/home-lists.html, from _scripts/build_home_lists.py):
-// plain rows of titles; a project row also has a small thumbnail of its cover.
+// plain rows of titles, no cards or images.
 .home-list { margin: 2rem 0 0; max-width: 40rem; }
 .home-list + .home-list { margin-top: 3rem; }
 .home-list__title {
@@ -100,29 +100,6 @@ div.quarto-about-solana .quarto-title .subtitle a { color: var(--vm-text-soft); 
   color: var(--vm-text-soft);
   font-variant-numeric: tabular-nums;
 }
-.home-list__item--project {
-  display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
-  align-items: start;
-  gap: 1rem;
-  margin-bottom: 1.1rem;
-}
-.home-list__thumb {
-  display: block;
-  margin-top: 0.2rem;
-  border-radius: 6px;
-  overflow: hidden;
-  background: var(--vm-surface);
-}
-.home-list__thumb img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-}
-.home-list__text { display: flex; flex-direction: column; gap: 0.1rem; }
-.home-list__text > a { text-decoration: none; color: var(--vm-text); }
-.home-list__text > a:hover { color: var(--vm-accent); }
 .home-list__desc { font-size: 0.92rem; color: var(--vm-text-soft); }
 .home-list__more { font-size: 0.88rem; color: var(--vm-text-soft); text-decoration: none; }
 .home-list__more:hover { color: var(--vm-accent); }
@@ -416,15 +393,34 @@ h2.cv-anchor {
 .project-shot a { display: block; }
 .project-shot img { display: block; width: 100%; height: auto; }
 .project-shot--lead { margin: 0 0 2rem; }
+// A live app (`embeds:`): the frame takes the whole column, not the 85% a
+// post's embed gets, because an app under about 600px drops to its phone
+// layout. Its caption links to the app's own page.
+.project-embed { margin: 0 0 2rem; }
+.project-embed iframe { width: 100%; max-width: 100%; margin: 0; }
+.project-embed__caption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--vm-text-soft);
+  text-align: center;
+}
+.project-embed__caption a { color: inherit; text-decoration: none; }
+.project-embed__caption a:hover { color: var(--vm-accent); }
+.project-embed__caption a::after { content: " \2192"; }
+.project-media { margin: 2rem 0 0; }
+.project-media > .project-embed:last-child { margin-bottom: 0; }
 .project-shots {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
-  margin: 2rem 0 0;
 }
 .project-shots > :only-child { grid-column: 1 / -1; }
 @media (max-width: 575.98px) {
   .project-shots { grid-template-columns: minmax(0, 1fr); }
+  // An app stacks its controls on a phone and fits its chart to what is
+  // left of the frame, so each frame names its own height there
+  // (`phone-height:`, which the filter passes as --phone-height).
+  .project-embed iframe { height: var(--phone-height); }
 }
 
 // ------------------------------------------------------------- course pages
