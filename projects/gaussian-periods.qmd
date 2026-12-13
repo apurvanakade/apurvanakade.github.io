@@ -9,13 +9,17 @@ links:
     href: "https://www.gaussianperiods.com/"
   - text: "Source code"
     href: "https://github.com/apurvanakade/GaussianPeriods"
-screenshots:
-  - src: ../images/projects/screenshots/gaussian-periods-1.webp
-    alt: "The gallery of Gaussian period plots"
-    href: "https://www.gaussianperiods.com/"
-  - src: ../images/projects/screenshots/gaussian-periods-2.webp
-    alt: "The visualizer, with a plot and its controls"
-    href: "https://www.gaussianperiods.com/visualizer.html"
+embeds:
+  - src: "https://www.gaussianperiods.com/embed.html?n=30030&w=1693&c=195&animate=1"
+    title: "N = 30030, ω = 1693, 195 colors"
+    href: "https://www.gaussianperiods.com/visualizer.html?n=30030&w=1693&c=195"
+    height: 480
+    phone-height: 340
+  - src: "https://www.gaussianperiods.com/embed.html?n=29070&w=1189&c=171&caption=false"
+    title: "N = 29070, ω = 1189, 171 colors"
+    href: "https://www.gaussianperiods.com/visualizer.html?n=29070&w=1189&c=171"
+    height: 480
+    phone-height: 340
 ---
 
 Gaussian periods are sums of roots of unity over cosets of a subgroup of the

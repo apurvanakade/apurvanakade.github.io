@@ -495,23 +495,23 @@ Prose.
   the lead when the cover is a PNG (a screenshot or figure from the project
   itself); an SVG cover is card art drawn for the listing and would only
   repeat the title, so those pages show no image.
-- **An embed is a mathviz app in its embed mode**, in an `<iframe>` the
+- **An embed is the project's own embed page**, in an `<iframe>` the
   filter writes (project pages carry no markup): a Visual Math Lab app is
   `apps/<app>/?embed=1`, a Monte Carlo one
-  `chapters/<chapter>/?embed=<name>-app`. `title:` is the frame's title and
-  its caption, which links to `href:`. The frame spans the column (a post's
-  embed gets 85%, §7), since an app narrower than about 600px drops to its
-  phone layout, and is 620px tall unless `height:` says otherwise; the app
-  fits its chart to the frame, so that height is a choice, not a
-  measurement. On a phone the app stacks its controls above the chart, so
-  each embed names its own `phone-height:` (default 760): enough for the
+  `chapters/<chapter>/?embed=<name>-app` (both mathviz's embed mode), and a
+  Gaussian periods plot is `embed.html?n=…&w=…&c=…` (add `animate=1` to draw
+  it point by point; `caption=false` drops its own caption). `title:` is the
+  frame's title and its caption, which links to `href:`. The frame spans the
+  column (a post's embed gets 85%, §7), since an app narrower than about
+  600px drops to its phone layout, and is 620px tall unless `height:` says
+  otherwise; an app fits its chart to the frame, so that height is a choice,
+  not a measurement. On a phone an app stacks its controls above the chart,
+  so each embed names its own `phone-height:` (default 760): enough for the
   controls plus a chart, found by loading the embed URL in a 338px-wide
-  window. Frames load lazily, because each downloads
-  Plotly. Two per page is plenty. An embed draws in the app site's own
-  colour scheme, so it stays light when this site is dark: mathviz's embed
-  mode has no theme parameter. Gaussian Periods has no embed mode a frame
-  can use (its plots run a same-origin web worker), so that page uses
-  screenshots.
+  window. Frames load lazily, because each app downloads Plotly. Two per
+  page is plenty. A mathviz app draws in its own site's colour scheme, so it
+  stays light when this site is dark (mathviz's embed mode has no theme
+  parameter); a Gaussian periods plot is on black in both.
 - A screenshot is framed with a thin border, because most are a white page
   on a near-white page, and links to its `href`.
 - **Screenshots** are `images/projects/screenshots/<slug>-<n>.webp`: a
