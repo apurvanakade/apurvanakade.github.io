@@ -631,7 +631,8 @@ body:has(.quarto-listing) .post-backlink { display: none; }
 // One rule for every <iframe> a post pastes in (CLAUDE.md §1): it is 85% of
 // the column and centred, lined up with a post's inset opening figure, so none
 // overflows a phone, and takes its height from its own height= attribute, in
-// pixels. The rule lets a page-like embed's edge show against the page.
+// pixels. The rule lets a page-like embed's edge show against the page. A
+// project page's `embeds:` override the width (`.project-embed iframe`).
 main iframe {
   display: block;
   width: 85%;
