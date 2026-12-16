@@ -733,7 +733,8 @@ under `window.VM`. This site consumes it the same way Monte-Carlo-Methods does.
   `filters: [mathviz]` in its frontmatter. The filter loads Plotly (~3.5 MB)
   and math.js from a CDN into the page's `<head>`, so enabling it in
   `_quarto.yml` or `blog/_metadata.yml` would make every page download
-  them. `nth-fibonacci.qmd` and `fractional-integrals.qmd` opt in for charts;
+  them. `nth-fibonacci.qmd`, `fractional-integrals.qmd` and the posts copied
+  from Visual Math Lab (below) opt in for charts and apps;
   `projects/index.qmd` and `blog/index.qmd` opt in for the category cloud
   alone, with Plotly, math.js and the component CSS switched off (§5, and
   the blog index above).
@@ -741,7 +742,8 @@ under `window.VM`. This site consumes it the same way Monte-Carlo-Methods does.
   so a chart or panel matches the page with no bridging, and a post moved
   between sites looks the same on each.
 - **An app is the one place a post carries mathviz's div markup** (the
-  other div a post may carry is a Quarto theorem block, §1). A chart with
+  other div a post may carry is a Quarto theorem block, §1), except in a post
+  copied from Visual Math Lab, which keeps that page's markup (below). A chart with
   controls (`fractional-integrals.qmd`'s sliding beads) is wrapped as
   Monte-Carlo-Methods' CLAUDE.md ("Writing an app") says: a
   `::: {#<name>-app .vm-app}` div holding an `.ojs-panel` of inputs and an
@@ -781,7 +783,8 @@ A copy is the page's `apps/<slug>/index.qmd` as `blog/<slug>.qmd`, with:
   when there is one;
 - `wide` added to each app's div (`<div class="vm-app wide">`), which lets
   the app reach past the 40rem column (§7, `body.blog-post main .vm-app.wide`
-  in `base.scss`): these apps were laid out for a wider page.
+  in `base.scss`): these apps were laid out for a wider page;
+- some em dashes replaced by a colon, semicolon or comma (§9).
 
 The body is otherwise unchanged, markup included (§1). It needs nothing from
 Visual Math Lab's own chrome: that site's Share button, embed mode and
