@@ -8,16 +8,16 @@ links:
   - text: "Course notes"
     href: "https://apurvanakade.github.io/Monte-Carlo-Methods/"
 embeds:
-  - src: "https://montecarlomethods.com/chapters/estimating-pi/?embed=pi-app"
-    title: "Estimating pi from random points"
-    href: "https://montecarlomethods.com/chapters/estimating-pi/"
+  - src: "https://montecarlomethods.com/chapters/estimating-pi/?embed=buffon-app"
+    title: "Buffon's needle"
+    href: "https://montecarlomethods.com/chapters/estimating-pi/#buffon-app"
     height: 620
-    phone-height: 700
-  - src: "https://montecarlomethods.com/chapters/metropolis-hastings/?embed=metropolis-app"
-    title: "A Metropolis-Hastings chain"
-    href: "https://montecarlomethods.com/chapters/metropolis-hastings/"
+    phone-height: 860
+  - src: "https://montecarlomethods.com/chapters/metropolis-hastings/?embed=rw-metropolis-app"
+    title: "A random-walk Metropolis chain"
+    href: "https://montecarlomethods.com/chapters/metropolis-hastings/#rw-metropolis-app"
     height: 620
-    phone-height: 900
+    phone-height: 980
 ---
 
 Notes for the semester-long Monte Carlo Methods course I teach at JHU AMS. The course
