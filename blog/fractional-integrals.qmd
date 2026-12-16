@@ -68,6 +68,26 @@ $$
 $$
 :::
 
+::: {.callout-note icon=false}
+## The two formulas side by side
+
+:::: {layout-ncol="2"}
+::::: {}
+**Differentiating** a holomorphic $f$
+$$
+f^{(n)}(a) = \frac{n!}{2\pi i} \oint_\gamma \frac{f(z)}{(z - a)^{n+1}} \, dz
+$$
+:::::
+
+::::: {}
+**Integrating** a continuous $f$
+$$
+(I^n f)(x) = \frac{1}{(n-1)!} \int_0^x (x - t)^{n-1} f(t) \, dt
+$$
+:::::
+::::
+:::
+
 For $n = 2$, the nested form from the definition is
 $$
 (I^2 f)(x) = \int_0^x \Big( \int_0^u f(t) \, dt \Big) du.

@@ -73,10 +73,15 @@ installed upstream release, gitignored, and overwritten by
   `<iframe>` embeds in blog posts.** Apurva embeds YouTube videos, Visual Math
   Lab apps and the like by pasting the embed code those sites hand out; the
   theme makes it fit (§7). The one thing to set is `height=` in pixels.
-  **Two more div exceptions in posts:** a theorem block
+  **Three more div exceptions in posts:** a theorem block
   (`::: {#thm-<name>}` with a `##` line as its name, as in `closed-cones.qmd`
   and `fractional-integrals.qmd`), which is Quarto's own syntax, numbered by
-  Quarto and spaced by mathviz's theme; and a mathviz app's wrapper divs,
+  Quarto and spaced by mathviz's theme; a side-by-side comparison, a
+  `::: {.callout-note icon=false}` with a `##` title holding a
+  `:::: {layout-ncol="2"}` panel of two `::::: {}` columns (as in
+  `fractional-integrals.qmd`), all Quarto's own syntax, which `base.scss`
+  sets off with an accent edge and tint (`.callout:has(.quarto-layout-panel)`
+  in posts) and which stacks on a phone; and a mathviz app's wrapper divs,
   whose classes mathviz's script looks for (§6, "mathviz").
 - `styles.css` is Apurva's scratch space. Never write to it. All generated CSS
   goes in `_theme/`.
