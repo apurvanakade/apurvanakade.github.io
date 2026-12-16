@@ -191,7 +191,7 @@ preview; it has no effect on the published site.
 index.qmd                       home; pulls in _includes/home-lists.html
 projects/index.qmd              grid listing, filter + category UI
 projects/<slug>.qmd             one project per file
-blog/index.qmd                  all posts, a plain dated list under a category row
+blog/index.qmd                  all posts, a dated list with thumbnails under a category row
 blog/<post>.qmd                 every post, beside the listing
 blog/drafts/*.qmd               rendered and published, but not listed anywhere
 blog/images/                    every post's and draft's images, one flat folder
@@ -697,12 +697,21 @@ restyled as plain grey text. Quarto's own script wraps it in a link to
 listing's URL there); arriving directly, it stays plain text. The
 frontmatter stays as it is; only the display changes.
 
-**The index is a plain list**, from a custom listing template,
+**The index is a list**, from a custom listing template,
 `_includes/post-list.ejs`: per post, the date in a narrow left column and the
-title with its `description:` beside it. No images, no per-row categories.
+title with its `description:` beside it, and the post's `image:` as a small
+4:3 thumbnail on the right (cropped to the centre; a post with none leaves
+the cell empty). No per-row categories.
 Its output is read as Markdown, so its lines are not indented (an indented
 line becomes a code block). The template must keep `metadataAttrs(item)` on
 each row: that is where Quarto's category filter reads the post's category.
+
+Hovering a title shows a card with that cover and the post's opening
+paragraphs (`_includes/post-hover.html`, through `include-after-body`), using
+the Tippy that Quarto already loads. The text is read from the post's own page
+on first hover, so it never goes stale, and MathJax loads only if the excerpt
+has math. It binds nothing on touch devices, where a hover popup would get in
+the way of the tap.
 
 **Above the list is one row of categories** (`all · AI · life · math ·
 teaching`), the same mathviz category cloud as on Projects (§5): the
@@ -810,11 +819,11 @@ soft gradient panel, writing `blog/images/<slug>-equation.svg`.
 Output is committed. Never write a formula cover as SVG `<text>`: it shows raw ASCII
 instead of typeset math.
 
-The blog index reads `title`, `date` and `description`; the home page's
-"Writing" list reads `title` and `date` (§5.1); `image` is the post's social
-card (`open-graph`). **Quarto does not excerpt the post body**: a post with no
-`description:` gets a row with no text, so every post carries one. Any
-listing meant to show them must also name `description` in its `fields:`.
+The blog index reads `title`, `date`, `description` and `image`; the home
+page's "Writing" list reads `title` and `date` (§5.1). `image` is also the
+post's social card (`open-graph`). **Quarto does not excerpt the post body**: a
+post with no `description:` gets a row with no text, so every post carries one.
+Any listing meant to show them must also name `description` in its `fields:`.
 
 ### Comments
 

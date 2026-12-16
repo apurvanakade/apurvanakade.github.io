@@ -688,7 +688,8 @@ body:has(.quarto-listing) .post-backlink { display: none; }
 }
 
 // The blog index (_includes/post-list.ejs): one ruleless row per post, the
-// date in a narrow left column, which stacks above the title on a phone.
+// date in a narrow left column, which stacks above the title on a phone, and
+// the post's image as a thumbnail on the right, kept beside the text there.
 .blog-index #title-block-header .description { color: var(--vm-text-soft); }
 // The category row above the list (the Projects cloud's rules, above, style
 // it): every word one size, since a count-sized "math" would only say the
@@ -698,8 +699,9 @@ body:has(.quarto-listing) .post-backlink { display: none; }
 .blog-index .quarto-listing-category.category-cloud .quarto-category-count { font-size: inherit; }
 .post-list__item {
   display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  gap: 0 1.5rem;
+  grid-template-columns: 7.5rem minmax(0, 1fr) 6.5rem;
+  align-items: start;
+  gap: 0 1.25rem;
   margin-bottom: 1.75rem;
 }
 .post-list__date {
@@ -712,8 +714,17 @@ body:has(.quarto-listing) .post-backlink { display: none; }
 .post-list__title a { color: var(--vm-text); text-decoration: none; }
 .post-list__title a:hover { color: var(--vm-accent); }
 .post-list__desc { font-size: 0.92rem; color: var(--vm-text-soft); margin: 0; }
+.post-list__thumb img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--vm-surface);
+}
 @media (max-width: 575px) {
-  .post-list__item { grid-template-columns: 1fr; }
+  .post-list__item { grid-template-columns: minmax(0, 1fr) 5rem; }
+  .post-list__date, .post-list__body { grid-column: 1; }
+  .post-list__thumb { grid-column: 2; grid-row: 1 / span 2; }
 }
 
 // ----------------------------------------------------------- embedded frames
