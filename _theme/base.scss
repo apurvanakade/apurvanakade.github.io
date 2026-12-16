@@ -72,8 +72,13 @@ div.quarto-about-solana .about-entity .about-image { width: 9rem !important; hei
 // to centre it there, but its media query is followed by an unscoped
 // `align-items: start` on the same selector, which wins, so the stacked photo
 // sat flush left. Restate the centring after it.
+// The template also centres every line there; that suits the name and the
+// links, but centred paragraphs and bullets are hard to read, so the prose
+// is set left again. The name's block margin is cut as from lg up.
 @include media-breakpoint-down(lg) {
   div.quarto-about-solana .about-entity { align-items: center; }
+  div.quarto-about-solana .about-entity .about-contents { text-align: left; padding-right: 0; }
+  div.quarto-about-solana #title-block-header.quarto-title-block { margin-bottom: 0.5rem; }
 }
 
 // The contact links are plain text rather than outlined buttons, and the

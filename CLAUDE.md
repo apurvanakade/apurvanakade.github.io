@@ -602,7 +602,9 @@ at the column's full width below; the template's own layout ran the prose in
 a narrow strip beside the photo and far past its foot. That is a grid on
 `.about-entity` with `.entity-contents` dissolved (`display: contents`), and
 its `display` needs `!important` because Quarto's does. Below `lg` the
-template's stack stays: photo, name, links, prose, centred. The outlined link
+template's stack stays (photo, name, links, prose), centred but for the
+prose, which is set left: the template centres every line, and centred
+paragraphs and bullets are hard to read. The outlined link
 buttons become plain grey text. Selectors start with `div.` because Quarto's
 do, and a plain `.quarto-about-solana` rule loses.
 
