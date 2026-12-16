@@ -895,8 +895,12 @@ space between prose list items, slightly smaller table text, and the
 taller navbar with no rule and grey links over a ruleless small grey footer.
 Do not restate any of it in `base.scss`; a fix of that kind goes to mathviz.
 What stays here is this site's own taste: the 40rem column, the category
-cloud's look and the institution colours. The grid cards are mathviz's
-(see below).
+cloud's look, the institution colours, and the side-by-side callout in posts
+(a callout holding a `layout-ncol` panel, with an accent edge and tint,
+display math at 100% so a formula fits its half of the 40rem column, and
+stacked cells stretched to full width on a phone); that callout is one
+post's design so far, kept here until another mathviz site needs one. The
+grid cards are mathviz's (see below).
 
 - **One typeface throughout: Inter** (variable, with its optical-size axis) for
   prose, headings, navbar and UI alike; **JetBrains Mono** for code. Both load
