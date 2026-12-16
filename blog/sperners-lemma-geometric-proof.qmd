@@ -11,18 +11,6 @@ filters: [mathviz]
 *This post is also on [Visual Math Lab](https://www.visualmathlab.com/apps/sperners-lemma-geometric-proof/), with the rest of my interactive apps.*
 
 <style>
-/* Page-local: the side-by-side comparison pair below the sliders. In
-   fullscreen, mathviz's .ojs-svg-block letterbox chain makes every
-   wrapper around a figure a centered column (so each plot's caption stays
-   above it); the pair's own wrapper has to stay a row, or the two plots
-   stack. Markup only this page emits, so it lives here (see CLAUDE.md).
-   Both block classes are spelled out for specificity: the chain rule this
-   overrides ends in `div:has(.vm-fs-figure)`, and :has() counts its
-   argument, so a plain `.ojs-svg-block:fullscreen .sperner-compare` loses. */
-.ojs-chart-block.ojs-svg-block:fullscreen .sperner-compare {
-  flex-direction: row;
-}
-
 /* The two orientation shades named in the prose, matching the hatch fills
    makeOrientationDefs draws (the same accent2 hue at a light and a dark
    opacity) rather than the flat 40% tint .vm-swatch uses for a plain
@@ -308,12 +296,10 @@ viewof comparisonRegenerate = {
 ```{ojs}
 // Side by side, with each plot captioned above (stacking into one column
 // on a phone-width viewport, where two half-width panels would be too
-// small to read). .sperner-compare is what keeps the pair a row in
-// fullscreen, where mathviz's letterbox chain otherwise turns every
-// wrapper around a figure into a column (see the page-local <style> block).
-html`<div class="sperner-compare" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
-  <div style="flex: 1 1 280px; min-width: 0;"><p><b>Sperner's condition satisfied</b></p>${plotValid}</div>
-  <div style="flex: 1 1 280px; min-width: 0;"><p><b>Sperner's condition violated</b></p>${plotInvalid}</div>
+// small to read), and side by side in fullscreen: mathviz's vm-figure-row.
+html`<div class="vm-figure-row">
+  <div><p><b>Sperner's condition satisfied</b></p>${plotValid}</div>
+  <div><p><b>Sperner's condition violated</b></p>${plotInvalid}</div>
 </div>`
 ```
 
