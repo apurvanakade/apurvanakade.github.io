@@ -11,13 +11,15 @@ embeds:
   - src: "https://montecarlomethods.com/chapters/estimating-pi/?embed=buffon-app"
     title: "Buffon's needle"
     href: "https://montecarlomethods.com/chapters/estimating-pi/#buffon-app"
-    height: 620
+    height: 720
     phone-height: 860
+    wide: true
   - src: "https://montecarlomethods.com/chapters/metropolis-hastings/?embed=rw-metropolis-app"
     title: "A random-walk Metropolis chain"
     href: "https://montecarlomethods.com/chapters/metropolis-hastings/#rw-metropolis-app"
     height: 620
     phone-height: 980
+    wide: true
 ---
 
 Notes for the semester-long Monte Carlo Methods course I teach at JHU AMS. The course

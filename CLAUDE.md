@@ -512,11 +512,12 @@ Prose.
   window. `wide: true` lets the frame reach past the text column by the
   same amount on each side (60rem from 1200px, 52rem from 992px, the column
   below that; `.project-embed--wide` in `base.scss`, widths the left gutter
-  has room for, since the column sits left of the page's centre). It is for
-  a Visual Math Lab app with many controls, which then wrap into fewer rows
-  and leave the chart the height. A Monte Carlo app gains nothing from it
-  while its chapter page keeps the body column at about 580px in embed
-  mode. Frames load lazily, because each app downloads Plotly. Two per
+  has room for, since the column sits left of the page's centre). It gives
+  an app with many controls room to wrap them into fewer rows and leave the
+  chart the height. A mathviz app fills whatever width its frame has,
+  provided its own site renders with mathviz 1.20.1 or later (an older one
+  keeps an article page's reading column in a wider frame). Frames load
+  lazily, because each app downloads Plotly. Two per
   page is plenty. A mathviz app follows this site's light/dark toggle (§7,
   "One rule for every embed"); a Gaussian periods plot is on black in both.
 - A screenshot is framed with a thin border, because most are a white page
