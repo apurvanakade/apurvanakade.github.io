@@ -953,7 +953,8 @@ cloud's look and the institution colours. The grid cards are mathviz's
 - **One rule for every embed.** `main iframe` in `base.scss` makes any
   `<iframe>` in a post or page 85% of the column and centred, so none
   overflows a phone, with a `--vm-border` border; a project page's
-  `embeds:` span the column instead (`.project-embed iframe`, §5). Its
+  `embeds:` span the column instead (`.project-embed iframe`, §5), or
+  reach past it with `wide: true`. Its
   `width=` is ignored; its height is its own `height=`, in pixels (325 suits
   a 16:9 video at that width; a Visual Math Lab app's Share
   dialog measures its own). `height="100%"` does not work, because in a
