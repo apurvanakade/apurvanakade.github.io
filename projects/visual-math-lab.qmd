@@ -13,11 +13,13 @@ embeds:
     href: "https://www.visualmathlab.com/apps/spirographs/"
     height: 620
     phone-height: 1080
+    wide: true
   - src: "https://www.visualmathlab.com/apps/particle-filter-tracking/?embed=1"
     title: "Particle filter tracking"
     href: "https://www.visualmathlab.com/apps/particle-filter-tracking/"
-    height: 860
+    height: 720
     phone-height: 1560
+    wide: true
 ---
 
 An ongoing project to build visualizations for mathematical concepts as a tool for

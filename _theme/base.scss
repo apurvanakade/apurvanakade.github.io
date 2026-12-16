@@ -398,6 +398,22 @@ h2.cv-anchor {
 // layout. Its caption links to the app's own page.
 .project-embed { margin: 0 0 2rem; }
 .project-embed iframe { width: 100%; max-width: 100%; margin: 0; }
+// `wide: true`: the frame reaches past the text column by the same amount
+// on each side, so an app with many controls lays them out in fewer rows and
+// its chart gets the height. The column sits left of the page's centre
+// (Quarto keeps a margin track on its right), so each width is one the left
+// gutter has room for at that breakpoint; below 992px there is no gutter to
+// use and the frame stays the column's width.
+@media (min-width: 992px) {
+  .project-embed--wide {
+    --project-embed-wide: 52rem;
+    width: var(--project-embed-wide);
+    margin-left: calc((100% - var(--project-embed-wide)) / 2);
+  }
+}
+@media (min-width: 1200px) {
+  .project-embed--wide { --project-embed-wide: 60rem; }
+}
 .project-embed__caption {
   margin-top: 0.5rem;
   font-size: 0.85rem;

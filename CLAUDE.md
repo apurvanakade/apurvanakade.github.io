@@ -476,6 +476,7 @@ embeds:                   # optional: live apps
     href: "https://www.visualmathlab.com/apps/spirographs/"   # optional
     height: 620           # optional, pixels
     phone-height: 1080    # optional, pixels, under 576px wide
+    wide: true            # optional: wider than the text column
 screenshots:              # optional
   - src: ../images/projects/screenshots/foo-1.webp
     alt: "What it shows"
@@ -508,7 +509,14 @@ Prose.
   not a measurement. On a phone an app stacks its controls above the chart,
   so each embed names its own `phone-height:` (default 760): enough for the
   controls plus a chart, found by loading the embed URL in a 338px-wide
-  window. Frames load lazily, because each app downloads Plotly. Two per
+  window. `wide: true` lets the frame reach past the text column by the
+  same amount on each side (60rem from 1200px, 52rem from 992px, the column
+  below that; `.project-embed--wide` in `base.scss`, widths the left gutter
+  has room for, since the column sits left of the page's centre). It is for
+  a Visual Math Lab app with many controls, which then wrap into fewer rows
+  and leave the chart the height. A Monte Carlo app gains nothing from it
+  while its chapter page keeps the body column at about 580px in embed
+  mode. Frames load lazily, because each app downloads Plotly. Two per
   page is plenty. A mathviz app follows this site's light/dark toggle (§7,
   "One rule for every embed"); a Gaussian periods plot is on black in both.
 - A screenshot is framed with a thin border, because most are a white page
