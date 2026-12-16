@@ -13,11 +13,11 @@ embeds:
     href: "https://www.visualmathlab.com/apps/spirographs/"
     height: 620
     phone-height: 1080
-  - src: "https://www.visualmathlab.com/apps/newton-method/?embed=1"
-    title: "Newton's method"
-    href: "https://www.visualmathlab.com/apps/newton-method/"
-    height: 620
-    phone-height: 960
+  - src: "https://www.visualmathlab.com/apps/particle-filter-tracking/?embed=1"
+    title: "Particle filter tracking"
+    href: "https://www.visualmathlab.com/apps/particle-filter-tracking/"
+    height: 860
+    phone-height: 1560
 ---
 
 An ongoing project to build visualizations for mathematical concepts as a tool for
