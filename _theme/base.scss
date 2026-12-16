@@ -45,7 +45,7 @@ body.course-page main.content { max-width: 50rem; }
 // `display: contents` so its three children and the photo are cells of one
 // grid. Quarto's own rules start with `div.`, so these do too.
 div.quarto-about-solana { max-width: 40rem; }
-div.quarto-about-solana .about-entity .about-image { width: 9rem !important; height: auto !important; }
+div.quarto-about-solana .about-entity .about-image { width: 10rem !important; height: auto !important; }
 @include media-breakpoint-up(lg) {
   div.quarto-about-solana .about-entity {
     display: grid !important; // Quarto's `display: flex` is !important too
