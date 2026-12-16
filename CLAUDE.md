@@ -83,6 +83,11 @@ installed upstream release, gitignored, and overwritten by
   sets off with an accent edge and tint (`.callout:has(.quarto-layout-panel)`
   in posts) and which stacks on a phone; and a mathviz app's wrapper divs,
   whose classes mathviz's script looks for (§6, "mathviz").
+  **A post copied from Visual Math Lab keeps that page's markup as it is**
+  (§6, "Posts copied from Visual Math Lab"): its raw `<div>` wrappers,
+  `<span class="vm-swatch">` colour words, callouts and page-local `<style>`
+  block. Apurva copies those pages by hand, and rewriting them into this
+  site's conventions would make each copy a port.
 - `styles.css` is Apurva's scratch space. Never write to it. All generated CSS
   goes in `_theme/`.
 - Anything in `_includes/` that says `GENERATED` is overwritten on every render.
@@ -728,7 +733,8 @@ under `window.VM`. This site consumes it the same way Monte-Carlo-Methods does.
   `filters: [mathviz]` in its frontmatter. The filter loads Plotly (~3.5 MB)
   and math.js from a CDN into the page's `<head>`, so enabling it in
   `_quarto.yml` or `blog/_metadata.yml` would make every page download
-  them. `nth-fibonacci.qmd` and `fractional-integrals.qmd` opt in for charts;
+  them. `nth-fibonacci.qmd`, `fractional-integrals.qmd` and the posts copied
+  from Visual Math Lab (below) opt in for charts and apps;
   `projects/index.qmd` and `blog/index.qmd` opt in for the category cloud
   alone, with Plotly, math.js and the component CSS switched off (§5, and
   the blog index above).
@@ -736,7 +742,8 @@ under `window.VM`. This site consumes it the same way Monte-Carlo-Methods does.
   so a chart or panel matches the page with no bridging, and a post moved
   between sites looks the same on each.
 - **An app is the one place a post carries mathviz's div markup** (the
-  other div a post may carry is a Quarto theorem block, §1). A chart with
+  other div a post may carry is a Quarto theorem block, §1), except in a post
+  copied from Visual Math Lab, which keeps that page's markup (below). A chart with
   controls (`fractional-integrals.qmd`'s sliding beads) is wrapped as
   Monte-Carlo-Methods' CLAUDE.md ("Writing an app") says: a
   `::: {#<name>-app .vm-app}` div holding an `.ojs-panel` of inputs and an
@@ -758,6 +765,30 @@ under `window.VM`. This site consumes it the same way Monte-Carlo-Methods does.
   `vmTheme` / `chartColors` pair per page, a `VM.plotting.persistentPlot()`
   per chart made in a setup cell, trace colours from `chartColors.*` never
   literals, and `VM.plotting.plotWithLegend` for any chart with a legend.
+
+### Posts copied from Visual Math Lab
+
+Some posts are copies of article pages on
+[Visual Math Lab](https://www.visualmathlab.com/) (`cats-on-ladders`,
+`positive-predictive-value`, the three `sperners-lemma-*`). They are copied by
+hand and are not kept in step afterwards: either copy may change on its own.
+A copy is the page's `apps/<slug>/index.qmd` as `blog/<slug>.qmd`, with:
+
+- this site's frontmatter (below) plus `filters: [mathviz]`; the page's
+  `topic:`, `order:`, `toc:` and category list are dropped, and its date kept;
+- its cover as `blog/images/<slug>.png`, and any other image beside it;
+- a first line linking back to the page on Visual Math Lab;
+- links to other Visual Math Lab pages made absolute
+  (`https://www.visualmathlab.com/apps/<slug>/`), or pointed at the blog copy
+  when there is one;
+- `wide` added to each app's div (`<div class="vm-app wide">`), which lets
+  the app reach past the 40rem column (§7, `body.blog-post main .vm-app.wide`
+  in `base.scss`): these apps were laid out for a wider page;
+- some em dashes replaced by a colon, semicolon or comma (§9).
+
+The body is otherwise unchanged, markup included (§1). It needs nothing from
+Visual Math Lab's own chrome: that site's Share button, embed mode and
+sidebar are options this site does not set.
 
 ### Post frontmatter
 
@@ -970,6 +1001,12 @@ grid cards are mathviz's (see below).
   dialog measures its own). `height="100%"` does not work, because in a
   flowing column it has nothing to resolve against and collapses to 150px.
   There are no per-site rules; keep it that way.
+- **An app written into a post can be wider than the text.** A `.vm-app`
+  div that also carries `wide` takes the widths a project page's
+  `wide: true` embed does (60rem from 1200px, 52rem from 992px, the column
+  below that), centred on the column (§6, "Posts copied from Visual Math
+  Lab"). It is opt-in per app, so a post written for the 40rem column
+  keeps its layout.
 - **A framed mathviz app follows this site's colour scheme.** A frame cannot
   see its host's toggle, so `_includes/embed-theme.html` (on every page, from
   `_quarto.yml`'s `include-after-body`) tells it: mathviz's embed mode takes

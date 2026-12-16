@@ -444,6 +444,19 @@ h2.cv-anchor {
 @media (min-width: 1200px) {
   .project-embed--wide { --project-embed-wide: 60rem; }
 }
+// A mathviz app written into a post (§6, "mathviz") reaches past the text
+// column the same way when its div also carries `wide`
+// (`<div class="vm-app wide">`): the same widths, for the same reason.
+@media (min-width: 992px) {
+  body.blog-post main .vm-app.wide {
+    --app-wide: 52rem;
+    width: var(--app-wide);
+    margin-left: calc((100% - var(--app-wide)) / 2);
+  }
+}
+@media (min-width: 1200px) {
+  body.blog-post main .vm-app.wide { --app-wide: 60rem; }
+}
 .project-embed__caption {
   margin-top: 0.5rem;
   font-size: 0.85rem;
