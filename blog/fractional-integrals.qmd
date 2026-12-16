@@ -69,7 +69,7 @@ $$
 :::
 
 ::: {.callout-note icon=false}
-## The two formulas side by side
+## Cauchy's differentiation and integration formulae
 
 :::: {layout-ncol="2"}
 ::::: {}
