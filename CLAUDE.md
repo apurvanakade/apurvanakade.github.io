@@ -476,6 +476,7 @@ embeds:                   # optional: live apps
     href: "https://www.visualmathlab.com/apps/spirographs/"   # optional
     height: 620           # optional, pixels
     phone-height: 1080    # optional, pixels, under 576px wide
+    wide: true            # optional: wider than the text column
 screenshots:              # optional
   - src: ../images/projects/screenshots/foo-1.webp
     alt: "What it shows"
@@ -508,7 +509,14 @@ Prose.
   not a measurement. On a phone an app stacks its controls above the chart,
   so each embed names its own `phone-height:` (default 760): enough for the
   controls plus a chart, found by loading the embed URL in a 338px-wide
-  window. Frames load lazily, because each app downloads Plotly. Two per
+  window. `wide: true` lets the frame reach past the text column by the
+  same amount on each side (60rem from 1200px, 52rem from 992px, the column
+  below that; `.project-embed--wide` in `base.scss`, widths the left gutter
+  has room for, since the column sits left of the page's centre). It is for
+  a Visual Math Lab app with many controls, which then wrap into fewer rows
+  and leave the chart the height. A Monte Carlo app gains nothing from it
+  while its chapter page keeps the body column at about 580px in embed
+  mode. Frames load lazily, because each app downloads Plotly. Two per
   page is plenty. A mathviz app follows this site's light/dark toggle (§7,
   "One rule for every embed"); a Gaussian periods plot is on black in both.
 - A screenshot is framed with a thin border, because most are a white page
@@ -586,9 +594,19 @@ disk and make **no network request**, so they work offline and under
 `quarto preview`; keep it that way. Styles are `.home-list*` in `base.scss`.
 
 The contact links and photo come from `index.qmd`'s `about:` (solana
-template). `base.scss` turns the template's outlined link buttons into plain
-grey text and shrinks the photo; its selectors start with `div.` because
-Quarto's do, and a plain `.quarto-about-solana` rule loses.
+template), which `base.scss` lays out again: the block is held to the 40rem
+column the lists keep (the template gives it Quarto's wider body track, so
+the photo hung past the lists' right edge), and from `lg` up the photo sits
+beside the name and contact links only, centred against them, with the prose
+at the column's full width below; the template's own layout ran the prose in
+a narrow strip beside the photo and far past its foot. That is a grid on
+`.about-entity` with `.entity-contents` dissolved (`display: contents`), and
+its `display` needs `!important` because Quarto's does. Below `lg` the
+template's stack stays (photo, name, links, prose), centred but for the
+prose, which is set left: the template centres every line, and centred
+paragraphs and bullets are hard to read. The outlined link
+buttons become plain grey text. Selectors start with `div.` because Quarto's
+do, and a plain `.quarto-about-solana` rule loses.
 
 ### Adding a project
 
@@ -935,7 +953,8 @@ cloud's look and the institution colours. The grid cards are mathviz's
 - **One rule for every embed.** `main iframe` in `base.scss` makes any
   `<iframe>` in a post or page 85% of the column and centred, so none
   overflows a phone, with a `--vm-border` border; a project page's
-  `embeds:` span the column instead (`.project-embed iframe`, §5). Its
+  `embeds:` span the column instead (`.project-embed iframe`, §5), or
+  reach past it with `wide: true`. Its
   `width=` is ignored; its height is its own `height=`, in pixels (325 suits
   a 16:9 video at that width; a Visual Math Lab app's Share
   dialog measures its own). `height="100%"` does not work, because in a

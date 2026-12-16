@@ -13,6 +13,7 @@
           href: "https://..."     (optional: the caption links here)
           height: 620             (pixels; default 620)
           phone-height: 900       (pixels, under 576px wide; default 760)
+          wide: true              (optional: wider than the text column)
       screenshots:                -> framed pictures
         - src: ../images/...
           alt: "What it shows"
@@ -69,7 +70,9 @@ local function embed(e)
     blocks[#blocks + 1] = pandoc.Div({ pandoc.Plain({ caption }) },
       pandoc.Attr("", { "project-embed__caption" }))
   end
-  return pandoc.Div(blocks, pandoc.Attr("", { "project-embed" }))
+  local classes = { "project-embed" }
+  if e.wide then classes[#classes + 1] = "project-embed--wide" end
+  return pandoc.Div(blocks, pandoc.Attr("", classes))
 end
 
 function Pandoc(doc)
@@ -93,7 +96,8 @@ function Pandoc(doc)
       frames[#frames + 1] = {
         src = str(e.src), title = str(e.title) or "", href = str(e.href),
         height = tonumber(str(e.height) or "") or DEFAULT_EMBED_HEIGHT,
-        phone_height = tonumber(str(e["phone-height"]) or "") or DEFAULT_PHONE_HEIGHT }
+        phone_height = tonumber(str(e["phone-height"]) or "") or DEFAULT_PHONE_HEIGHT,
+        wide = str(e.wide) == "true" }
     end
   end
 
