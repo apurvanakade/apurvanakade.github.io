@@ -610,6 +610,36 @@ body.blog-post:not(.blog-index) #title-block-header {
   .quarto-category a:hover { color: var(--vm-accent); }
 }
 
+// A side-by-side callout in a post (a callout holding a `layout-ncol` panel,
+// as in fractional-integrals.qmd) sets two results against each other, so it
+// stands out a little more than mathviz's quiet callout: an accent edge, an
+// accent-tinted body and header, and a hairline between the columns. The
+// panel stacks below md (Quarto's layout), where the line is dropped and each
+// cell spans the full width, so its formula is centred: Quarto's rows align
+// cells to the start (a stacked cell shrinks to its formula and sits left)
+// and keep the 20px gap between columns as a margin on every cell but the
+// last (the first stacked cell sits 10px left of centre). Each
+// column is half of the 40rem text column, so its display math is set at
+// 100% rather than mathviz's 110% (an inline style, hence !important): at
+// 110% a formula of ordinary length overflows its half and scrolls.
+body.blog-post .callout:has(.quarto-layout-panel) {
+  border-left: 3px solid var(--vm-accent);
+  background: color-mix(in srgb, var(--vm-accent) 6%, var(--vm-bg));
+  .callout-header { background: color-mix(in srgb, var(--vm-accent) 15%, var(--vm-bg)); }
+  .quarto-layout-cell mjx-container[jax="CHTML"][display="true"] { font-size: 100% !important; }
+  .callout-title-container { color: var(--vm-text); }
+  .quarto-layout-row { margin-bottom: 0; align-items: stretch; }
+  @include media-breakpoint-down(md) {
+    .quarto-layout-cell { margin-right: 0; }
+  }
+  @include media-breakpoint-up(md) {
+    .quarto-layout-cell + .quarto-layout-cell {
+      border-left: 1px solid var(--vm-border);
+      padding-left: 0.75rem;
+    }
+  }
+}
+
 // giscus and the post nav (_filters/post-nav.lua) sit in #quarto-content,
 // outside <main>, so they would span the full 50rem body column; they are held
 // to the post's width.
