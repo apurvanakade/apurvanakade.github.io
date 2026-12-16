@@ -594,9 +594,17 @@ disk and make **no network request**, so they work offline and under
 `quarto preview`; keep it that way. Styles are `.home-list*` in `base.scss`.
 
 The contact links and photo come from `index.qmd`'s `about:` (solana
-template). `base.scss` turns the template's outlined link buttons into plain
-grey text and shrinks the photo; its selectors start with `div.` because
-Quarto's do, and a plain `.quarto-about-solana` rule loses.
+template), which `base.scss` lays out again: the block is held to the 40rem
+column the lists keep (the template gives it Quarto's wider body track, so
+the photo hung past the lists' right edge), and from `lg` up the photo sits
+beside the name and contact links only, centred against them, with the prose
+at the column's full width below; the template's own layout ran the prose in
+a narrow strip beside the photo and far past its foot. That is a grid on
+`.about-entity` with `.entity-contents` dissolved (`display: contents`), and
+its `display` needs `!important` because Quarto's does. Below `lg` the
+template's stack stays: photo, name, links, prose, centred. The outlined link
+buttons become plain grey text. Selectors start with `div.` because Quarto's
+do, and a plain `.quarto-about-solana` rule loses.
 
 ### Adding a project
 

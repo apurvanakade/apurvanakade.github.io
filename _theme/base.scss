@@ -35,24 +35,49 @@ body.course-page main.content { max-width: 50rem; }
 .page-layout-full main.content, main.content.page-columns { max-width: none; }
 
 // --------------------------------------------------------------- home page
-// The solana about template sits the photo beside the title, top-aligned to the
-// h1's line box. The photo is a full-bleed portrait, so it needs the margin to
-// start at the h1's cap line rather than at the half-leading and title-block
-// margin above the glyphs. Below lg the photo stacks above the text instead.
-// Quarto's template means to centre it there, but its media query is followed
-// by an unscoped `align-items: start` on the same selector, which wins, so the
-// stacked photo sat flush left. Restate the centring after it.
+// The solana about template puts the photo in a column beside everything
+// (name, links and prose), in a block as wide as Quarto's body track. The
+// prose then ran in a narrow strip far below the photo's foot, and the photo
+// hung past the 40rem column the lists below keep. Here the block is that
+// 40rem column: the photo sits beside the name and contact links only,
+// centred against them, and the prose runs the column's full width below.
+// `.entity-contents` (name, links, prose) is dissolved with
+// `display: contents` so its three children and the photo are cells of one
+// grid. Quarto's own rules start with `div.`, so these do too.
+div.quarto-about-solana { max-width: 40rem; }
+div.quarto-about-solana .about-entity .about-image { width: 9rem !important; height: auto !important; }
 @include media-breakpoint-up(lg) {
-  .quarto-about-solana .about-image { margin-top: 2.1rem; }
+  div.quarto-about-solana .about-entity {
+    display: grid !important; // Quarto's `display: flex` is !important too
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+  }
+  div.quarto-about-solana .about-entity .entity-contents { display: contents; }
+  div.quarto-about-solana #title-block-header.quarto-title-block {
+    grid-area: 1 / 1;
+    align-self: end;
+    margin: 0 0 0.5rem;
+  }
+  div.quarto-about-solana .about-entity .about-links { grid-area: 2 / 1; align-self: start; }
+  div.quarto-about-solana .about-entity .about-image { grid-area: 1 / 2 / span 2; }
+  div.quarto-about-solana .about-entity .about-contents {
+    grid-area: 3 / 1 / auto / -1;
+    align-self: start;
+    padding: 0;
+    margin-top: 1.75rem;
+  }
 }
+// Below lg the photo stacks above the text instead. Quarto's template means
+// to centre it there, but its media query is followed by an unscoped
+// `align-items: start` on the same selector, which wins, so the stacked photo
+// sat flush left. Restate the centring after it.
 @include media-breakpoint-down(lg) {
   div.quarto-about-solana .about-entity { align-items: center; }
 }
 
-// The intro is the page: the photo smaller, the contact links plain text
-// rather than outlined buttons, the pronunciation grey rather than accent.
-// Quarto's own rules start with `div.`, so these do too.
-div.quarto-about-solana .about-entity .about-image { width: 13rem !important; height: auto !important; }
+// The contact links are plain text rather than outlined buttons, and the
+// pronunciation grey rather than accent.
 div.quarto-about-solana .about-entity .about-links {
   flex-direction: row;
   column-gap: 1.25rem;
