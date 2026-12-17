@@ -10,9 +10,11 @@ a soft gradient panel. Output goes to blog/images/*-equation.svg and
 is committed; it is not part of the Quarto build. Re-running is a no-op unless
 COVERS changes.
 
-The panel is 1200x630. Blog cards crop with object-fit: cover at aspects from
-about 1.3 (the blog grid) to about 2.2 (the home card), so the formula is kept
-inside the centre band that survives both, as in _scripts/make_covers.py.
+The panel is 1200x630. The blog index crops it with object-fit: cover to a
+4:3 thumbnail (the centre 840x630) and its hover card to a full-width 150px
+strip, about 3.3:1 at the card's 500px maximum (the centre 1200x360), so the
+formula is kept inside the centre box that survives both, as in
+_scripts/make_covers.py.
 """
 import pathlib
 import re
@@ -34,7 +36,7 @@ COVERS = [
      r"f(s_1, s_2, \ldots, s_n) \neq 0",
      "#f4f9ff", "#eef8f4", "#1b3550"),
     ("fractional-integrals", "The Riemann-Liouville fractional integral of f",
-     r"(I^\alpha f)(x) = \frac{1}{\Gamma(\alpha)} \int_0^x (x - t)^{\alpha - 1} f(t)\, dt",
+     r"\begin{gathered} (I^\alpha f)(x) = \\ \frac{1}{\Gamma(\alpha)} \int_0^x (x - t)^{\alpha - 1} f(t)\, dt \end{gathered}",
      "#f4f8fb", "#f1effa", "#1f2d4a"),
     ("ln-series", "The sum of chi'(n)/n over n equals ln(pi/4)",
      r"\sum_{n \in \mathbb{N}} \frac{\chi'(n)}{n} = \ln\left(\frac{\pi}{4}\right)",

@@ -3,7 +3,8 @@
 // See CLAUDE.md §6.
 //
 // One quiet row per post: the date on the left, the title and its
-// `description:` on the right. No images, no categories.
+// `description:` in the middle, its `image:` as a thumbnail on the right.
+// No categories.
 // Lines are not indented: Quarto reads the output as Markdown, and an
 // indented line would become a code block.
 %>
@@ -15,6 +16,7 @@
 <h3 class="post-list__title no-anchor"><a href="<%- item.path %>"><%= item.title %></a></h3>
 <% if (item.description) { %><p class="post-list__desc"><%= item.description %></p><% } %>
 </div>
+<% if (item.image) { %><a class="post-list__thumb" href="<%- item.path %>" tabindex="-1" aria-hidden="true"><img src="<%- item.image %>" alt="" loading="lazy"></a><% } %>
 </article>
 <% } %>
 </div>
