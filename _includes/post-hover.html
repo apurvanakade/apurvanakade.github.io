@@ -7,15 +7,19 @@ document.addEventListener("DOMContentLoaded", () => {
   // The index has no math of its own, so MathJax is loaded from the post's
   // own script tag the first time an excerpt needs it.
   let mathjax;
+  // A failed load is forgotten, so the next hover tries again.
   const loadMathJax = (page) => mathjax ||= new Promise((resolve, reject) => {
     if (window.MathJax?.typesetPromise) return resolve();
     const src = page.querySelector('script[src*="mathjax"]')?.getAttribute("src");
     if (!src) return reject(new Error("post has math but no MathJax"));
     const script = document.createElement("script");
     script.src = src;
-    script.onload = () => window.MathJax.startup.promise.then(resolve);
-    script.onerror = reject;
+    script.onload = () => window.MathJax.startup.promise.then(resolve, reject);
+    script.onerror = () => { script.remove(); reject(new Error("MathJax failed to load")); };
     document.head.append(script);
+  }).catch((error) => {
+    mathjax = undefined;
+    throw error;
   });
 
   const excerpt = (page) => {
@@ -80,9 +84,14 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             parts.push(text);
             card.replaceChildren(...parts);
+            // Without MathJax the excerpt still shows, with its raw TeX.
             if (text.querySelector(".math")) {
-              await loadMathJax(page);
-              await window.MathJax.typesetPromise([text]);
+              try {
+                await loadMathJax(page);
+                await window.MathJax.typesetPromise([text]);
+              } catch (error) {
+                console.warn("post preview: math not typeset:", link.href, error);
+              }
             }
             tip.popperInstance?.update();
           })
