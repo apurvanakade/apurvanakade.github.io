@@ -673,7 +673,8 @@ the whole subtree, `index.qmd` and drafts included. The filter adds
 Pandoc's `include-after` list right after Quarto's `</main>` entry, so it
 lands below the footnotes and appendix and above the comments (a block
 appended to the document would sit above the footnotes, and
-`quarto.doc.include_text("after-body", ...)` below the page footer), the
+`quarto.doc.include_text("after-body", ...)` outside the page's content
+grid, after the comments), the
 neighbours being the adjacent posts by date in `_includes/post-order.tsv`,
 which the pre-render hook `_scripts/build_post_order.py` regenerates (oldest
 first; it reuses the post parsing of `build_home_lists.py`). A page absent
@@ -959,8 +960,12 @@ grid cards are mathviz's (see below).
   grey links (from mathviz). There is no page footer (`_quarto.yml` sets no
   `page-footer`): a copyright line is not needed for copyright to hold and
   reads as boilerplate on a personal site, and the navbar already carries the
-  name. Grid cards (the Projects grid, the course index) come wholly
-  from mathviz's theme: no border or shadow at rest, a rounded image with
+  name. With no footer, the space under a page's last line is Quarto's own:
+  its content grid ends in an empty 60px row. A block placed after `<main>`
+  (the home lists, a post's nav and comments, a project's back link) fills
+  that row, so one `#quarto-content` rule in `base.scss` pads those pages to
+  match; a new block added after `<main>` joins that rule's selector.
+  Grid cards (the Projects grid, the course index) come wholly from mathviz's theme: no border or shadow at rest, a rounded image with
   the text under it; on hover the card rises 3px over a soft panel (a
   `::before`, so the grid never moves). Each card is capped at
   `--vm-card-width` (18rem) and the grid fits as many columns as the width
