@@ -10,7 +10,7 @@ filters: [mathviz]
 
 *This post is also on [Visual Math Lab](https://www.visualmathlab.com/apps/sperners-lemma-combinatorial-proof/), with the rest of my interactive apps.*
 
-This picture is a combinatorial proof of [Sperner's Lemma](sperners-lemma-statement.qmd).
+This picture is a combinatorial proof of [Sperner's lemma](sperners-lemma-statement.qmd).
 
 ```{ojs}
 //| output: false
@@ -368,13 +368,13 @@ triangles = generateAllTriangles(N, cpMap);
 ```
 
 
-Imagine each small triangle as a **room with three walls**. Treat each `RG` edge as a **door**. Here's what we observe:
+## Rooms and doors
 
-1. <span class="vm-swatch vm-swatch-accent2">**RGB**</span> triangles have **exactly one** door.
-2. <span class="vm-swatch vm-swatch-warn">**RRG**</span> and <span class="vm-swatch vm-swatch-warn">**RGG**</span> triangles have **two** doors.
-3. All other triangles have **no** doors.
+Think of each small triangle as a room, and of each `RG` edge as a door. Then
 
-(In the plot above, `RRG`/`RGG` triangles are shaded a much fainter amber than in the diagram below, so the rainbow triangles stay the visual focus; every other non-rainbow triangle is left unfilled. Doors are dashed, as in the diagram below; every other edge is a plain gray line.)
+- an <span class="vm-swatch vm-swatch-accent2">`RGB`</span> triangle has one door,
+- an <span class="vm-swatch vm-swatch-warn">`RRG`</span> or <span class="vm-swatch vm-swatch-warn">`RGG`</span> triangle has two doors,
+- every other triangle has no doors.
 
 ```{ojs}
 // The three room types, each drawn with its vertex colors; the fill is
@@ -491,59 +491,33 @@ viewof doorExamplePlot = Plot.plot(VM.plotting.plotOptions({
 
 </div>
 
-In other words, we can identify <span class="vm-swatch vm-swatch-accent2">**RGB**</span> triangles as the rooms with an **odd** number of doors. Sperner's Lemma, then, can be restated in a more visual way: **If Sperner's condition holds, there is at least one room with an odd number of doors.** We'll prove a related version of this statement.
+So the <span class="vm-swatch vm-swatch-accent2">`RGB`</span> triangles are the rooms with an odd number of doors. In the picture at the top the doors are dashed, the rooms with one door are shaded, and the rooms with two doors are shaded faintly.
 
-## Following the Doors
+## Following the doors
 
-Picture all the possible paths that can be formed by stepping through these `RG` doors: the thick solid lines in the first diagram represent all of these paths, crossing the dashed doors.
+Walk through the doors. The thick lines in the picture at the top are all the walks you can take.
 
-- The <span class="vm-swatch vm-swatch-warn">amber</span> triangles have paths that **enter through one door and exit through another**, like hallways.
-- The <span class="vm-swatch vm-swatch-accent2">**RGB**</span> triangles have **only one door**, so they are endpoints: there's no way to pass through.
+In a room with two doors, a walk comes in through one door and leaves through the other. In a room with one door, a walk stops. So the walks are paths that never cross and never branch, and each path is either a closed loop or has two ends. An end is one of two things: an <span class="vm-swatch vm-swatch-accent2">`RGB`</span> triangle, or a door on the boundary of the big triangle.
 
-Using simple logic, we can deduce the following:
+Every path has two ends or none, so the number of ends is even.
 
-1. No two paths intersect.
-2. Some paths form **closed loops**.
-3. Paths that do not form loops must have **two endpoints**, so the **total number of endpoints is even**.
-4. The **only possible endpoints** are:
-   a. An `RG` door on the outer boundary of the big triangle
-   b. An <span class="vm-swatch vm-swatch-accent2">**RGB**</span> triangle.
+::: {#thm-even}
+## RGB triangles and boundary doors
 
-Putting this all together gives us a key result:
-
-::: {#even-theorem .callout-note title="Theorem: Doors plus RGB triangles is even"}
-The sum of the number of `RG` boundary edges, and the number of <span class="vm-swatch vm-swatch-accent2">**RGB**</span> triangles must be **even**.
+For every coloring, the number of `RGB` triangles plus the number of `RG` edges on the boundary is even. So the number of `RGB` triangles is odd exactly when the number of `RG` edges on the boundary is odd.
 :::
 
-From this, we immediately get:
+## Counting the doors on the boundary
 
-::: {#same-parity-theorem .callout-note title="Theorem: RGB triangles share parity with the boundary"}
-The number of <span class="vm-swatch vm-swatch-accent2">**RGB**</span> triangles is **odd** if and only if the number of `RG` edges on the boundary is **odd**.
-:::
-
-So to conclude the proof, all that remains is to show:
-
-::: {#boundary-odd-conjecture .callout-note title="Conjecture: Odd number of RG boundary edges"}
-The number of `RG` boundary edges is odd.
-:::
-
-**Sperner's condition** implies that the only `RG` boundary edges must appear on the bottom edge (the edge running from the red vertex to the green vertex; the blue vertex can't be an endpoint of an `RG` edge), which reduces the problem to the following.
-
-::: {#bottom-conjecture .callout-note title="Conjecture: Odd number of RG edges on the bottom"}
-The number of `RG` boundary edges on the bottom edge is odd.
-:::
-
-This has a short, elegant proof, but it's also easy to *think* you've proven it when you haven't, so rather than writing it out, here it is as a genuine exercise. Try each step before opening the next.
+So far the coloring was arbitrary. Sperner's condition says that a vertex on a side of the big triangle has the color of one of the two ends of that side. So the left side has no green vertex and the right side has no red vertex, and every `RG` edge on the boundary is on the bottom side. The bottom side is a row of red and green points that starts with red and ends with green.
 
 ::: {.callout-tip title="Exercise"}
-Prove the [conjecture above](#bottom-conjecture): the bottom edge is a sequence of points colored red or green, starting red and ending green (by Sperner's condition, no blue is possible there). Call the sequence of colors $x_0, x_1, \dots, x_M$, read left to right.
+Show that a row of red and green points that starts with red and ends with green has an odd number of `RG` edges. Call the colors $x_0, x_1, \dots, x_M$, read left to right.
 
-1. Encode each color as a number: $x_i = 0$ if the $i$-th point is red, $x_i = 1$ if it's green. What are $x_0$ and $x_M$?
-2. An `RG` edge is an index $i$ with $x_i \neq x_{i+1}$. Write the total number of `RG` edges as a sum involving the $x_i$, without an absolute value or a case split. (Consider working modulo 2.)
-3. Combine steps 1 and 2 to conclude the number of `RG` edges is odd.
+1. Write $x_i = 0$ if the $i$-th point is red and $x_i = 1$ if it is green. What are $x_0$ and $x_M$?
+2. An `RG` edge is an index $i$ with $x_i \neq x_{i+1}$. Write the number of `RG` edges modulo $2$ as a sum of the $x_i$, with no absolute value and no case split.
+3. Combine steps 1 and 2.
 :::
-
-Try it below: click **Regenerate colors** a few times and check that the count is always odd, no matter how the interior points are colored.
 
 <div class="vm-app wide" id="boundary">
 
@@ -639,9 +613,17 @@ boundaryEdges = {
 ```
 
 
+With @thm-even, this proves Sperner's lemma:
+
+::: {#thm-sperner}
+## Sperner's lemma
+
+If the coloring satisfies Sperner's condition, then the number of `RGB` triangles is odd. In particular there is at least one.
+:::
+
 ## Questions
 
 - Design an app for visualizing this proof for any triangulation of a triangle, not just uniform subdivisions. How would you generate random triangulations? How would you efficiently loop through all the triangles?
 
 - This proof generalizes to an $n$-simplex for any $n$. For $n=1$, we recover the case of a line segment. For $n=2$, we have Sperner's lemma. What is the statement for $n=3$? How would you visualize it?
-  - For $n=2$, the case of a line segment can be thought of as an intermediate value theorem: if a continuous function $f$ has $f(a) < 0$ and $f(b) > 0$, then there is a point $c \in (a, b)$ with $f(c) = 0$. Do you see it? What is the analogous statement for $n=3$? 
+  - For $n=1$, the case of a line segment can be thought of as an intermediate value theorem: if a continuous function $f$ has $f(a) < 0$ and $f(b) > 0$, then there is a point $c \in (a, b)$ with $f(c) = 0$. Do you see it? What is the analogous statement for $n=3$? 
