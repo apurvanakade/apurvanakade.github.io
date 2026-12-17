@@ -54,6 +54,14 @@ website:
     type: overlay
     location: navbar
 
+# mathviz on every page, for the hover card on links to other pages of the
+# site (CLAUDE.md §6). Its Plotly and math.js load only on a page with
+# OJS cells.
+filters:
+  - mathviz
+mathviz:
+  link-preview: true
+
 format:
   html:
     theme:
