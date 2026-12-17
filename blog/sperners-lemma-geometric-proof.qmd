@@ -193,6 +193,28 @@ function makeOrientationDefs(ccwId, cwId, color) {
 ```
 
 ```{ojs}
+// The boundary of the triangulation, as a closed counterclockwise loop of
+// 3N vertex keys starting at the red corner.
+function boundaryKeys(N) {
+  const keys = []
+  for (let a = 0; a <= N; a++) keys.push([a, 0, N - a])
+  for (let j = 1; j <= N; j++) keys.push([N - j, j, 0])
+  for (let j = 1; j <= N; j++) keys.push([0, N - j, j])
+  return keys.map(k => k.join(","))
+}
+
+// A(t): the sum of the signed areas of the moved triangles, as a multiple
+// of the area of the big triangle. Every small triangle lists its vertices
+// counterclockwise at t = 0.
+function signedArea(triangles, morphedPoints) {
+  let twice = 0
+  for (const tri of triangles) {
+    const [p, q, r] = tri.coordinates.map(c => morphedPoints.morphedMap.get(c.join(',')))
+    twice += (q.x - p.x) * (r.y - p.y) - (r.x - p.x) * (q.y - p.y)
+  }
+  return twice / (Math.sqrt(3) / 2)
+}
+
 // `colors` is the caller's VM.plotting.colors() snapshot (chartColors), so
 // a plot cell that passes it re-runs, and repaints, on a theme toggle.
 function plotTriangles(triangles, morphedPoints, N, colors) {
@@ -238,6 +260,10 @@ function plotTriangles(triangles, morphedPoints, N, colors) {
     x: {domain: [0, 1], axis: null},
     y: {domain: [0, Math.sqrt(3) / 2], axis: null},
     marks: [
+      // The outline of the big triangle, dashed, and over it the moved
+      // boundary of the triangulation in bold.
+      Plot.line([...vertices, vertices[0]], {x: "x", y: "y", stroke: colors.muted, strokeWidth: 1, strokeDasharray: "6,4"}),
+      Plot.line(boundaryKeys(N).map(k => morphedPoints.morphedMap.get(k)), {x: "x", y: "y", stroke: colors.ink, strokeWidth: 5, strokeLinejoin: "round"}),
       Plot.geo({ type: "FeatureCollection", features }, {
         fill: d => d.properties.fillColor,
         stroke: colors.muted,
@@ -294,13 +320,19 @@ viewof comparisonRegenerate = {
 </div>
 
 ```{ojs}
-// Side by side, with each plot captioned above (stacking into one column
-// on a phone-width viewport, where two half-width panels would be too
-// small to read), and side by side in fullscreen: mathviz's vm-figure-row.
+// Two captioned plots side by side (one column on a phone, a row in
+// fullscreen): mathviz's vm-figure-row.
 html`<div class="vm-figure-row">
   <div><p><b>Sperner's condition satisfied</b></p>${plotValid}</div>
   <div><p><b>Sperner's condition violated</b></p>${plotInvalid}</div>
 </div>`
+```
+
+```{ojs}
+VM.ui.statRow([
+  {label: "Signed area, satisfied", value: signedArea(trianglesValid, morphedValid).toFixed(2).replace("-", "−"), title: "A(t): the sum of the signed areas of the moved triangles, as a multiple of the area of Δ"},
+  {label: "Signed area, violated", value: signedArea(trianglesInvalid, morphedInvalid).toFixed(2).replace("-", "−"), title: "A(t): the sum of the signed areas of the moved triangles, as a multiple of the area of Δ"}
+])
 ```
 
 </div>
@@ -334,128 +366,65 @@ plotInvalid = plotTriangles(trianglesInvalid, morphedInvalid, N, chartColors)
 ```
 
 
-Let $v^R$, $v^G$, and $v^B$ be the vertices of the original triangle, colored
+## Moving the vertices
+
+Consider a triangulation $K$ of a triangle $\Delta$ with corners $R$, $G$, $B$, in counterclockwise order and colored
 <span class="vm-swatch vm-swatch-alt">red</span>,
-<span class="vm-swatch vm-swatch-ok">green</span>, and
-<span class="vm-swatch vm-swatch-fn">blue</span>, respectively.
+<span class="vm-swatch vm-swatch-ok">green</span> and
+<span class="vm-swatch vm-swatch-fn">blue</span>, and a coloring of the vertices of $K$. Scale $\Delta$ so that its area is $1$.
 
-Consider a triangulation $\Delta$ of the triangle $(v^R, v^G, v^B)$.   We’ll use the variable $\delta$ to refer to the smaller triangles within this triangulation $\Delta$. Assume each $\delta$ is oriented counterclockwise, consistent with the orientation of $(v^R, v^G, v^B)$. This orientation will be important when we define [signed areas](#signed-areas).
-
-## Time
-
-We'll now describe how this triangulation evolves over time.
-
-Let $t$ be a real number in $[0, 1]$. Let $v$ be a vertex in the subdivision, and let $c(v)$ denote the color of $v$. Define:
+Move every vertex in a straight line to the corner of its color. Write $c(v)$ for the corner of the color of the vertex $v$. At time $t$, the vertex $v$ is at
 \begin{align*}
-v_t = (1 - t) \cdot v + t \cdot v^{c(v)}
+v_t = (1 - t) \cdot v + t \cdot c(v),
 \end{align*}
-so that $v_0 = v$ and $v_1 = v^{c(v)}$. For each triangle $\delta = (v^1, v^2, v^3) \in \Delta$, define:
+and every small triangle moves with its three vertices. This is what the Time slider does: at $t = 0$ nothing has moved, and at $t = 1$ every vertex is at a corner. The boundary of the triangulation is drawn in bold.
+
+## Signed area
+
+The signed area of a small triangle is its area, with a plus sign as long as the triangle has not been flipped over, and a minus sign once it has. Let $A(t)$ be the sum of the signed areas of all the small triangles at time $t$; the app shows it under each picture. We know three things about it.
+
+**At the start, $A(0) = 1$.** The small triangles tile $\Delta$, and none is flipped.
+
+**At the end, $A(1)$ counts `RGB` triangles.** At $t = 1$ a triangle with two vertices of the same color is squashed onto an edge or a corner of $\Delta$, and its area is $0$. An `RGB` triangle covers all of $\Delta$. Its signed area is $1$ if it is not flipped, and call it a positive `RGB` triangle; these are the light, ⟋-hatched ones. Its signed area is $-1$ if it is flipped, and call it a negative `RGB` triangle; these are the dark, ⟍-hatched ones. Let $n_+$ and $n_-$ be the numbers of positive and negative `RGB` triangles. Then
 \begin{align*}
-\delta_t = (v^1_t, v^2_t, v^3_t)
-\end{align*}
-and let:
-\begin{align*}
-\Delta_t = \{ \delta_t : \delta \in \Delta \}.
-\end{align*}
-Note that $\Delta_0 = \Delta$. However, $\Delta_t$ is simply a collection of triangles; it is not necessarily a triangulation of any shape. In fact, the triangles may overlap, and the union of $\Delta_t$ may not form a proper region. (The "Time" slider above is exactly this $t$ — moving it slowly from $0$ shows you $\Delta_t$ for small $t$, which is the regime the [theorem below](#sperner-local-theorem) is about.)
-
-Our goal is to understand how $\Delta_t$ behaves as $t$ changes.
-
-## (Signed) Areas
-
-A key observation: if a triangle $\delta$ is **not** an `RGB` triangle, then $\delta_1$ becomes degenerate: it has zero area. Assume, for simplicity, that the area of the original triangle $(v^R, v^G, v^B)$ is **1**. This allows us to use area as a tool to identify `RGB` triangles.
-
-::: {#area-theorem .callout-note title="Theorem: RGB triangles via area"}
-A triangle $\delta$ is `RGB` if and only if $\text{area}(\delta_1) = 1$.
-:::
-
-We can rephrase Sperner's Lemma in terms of area:
-
-::: {#sperner-area-conjecture .callout-note title="Conjecture: Sperner's lemma, restated in terms of area"}
-\begin{align*}
-\text{area}(\Delta_1) > 0,
-\end{align*}
-where
-\begin{align*}
-\text{area}(\Delta_t) = \sum_{\delta \in \Delta} \text{area}(\delta_t).
-\end{align*}
-:::
-
-In fact, we will prove the following stronger statement:
-
-::: {#signed-area-conjecture .callout-note title="Conjecture: Signed area at $t = 1$"}
-\begin{align*}
-|\Delta_1| = 1,
-\end{align*}
-where
-\begin{align*}
-|\Delta_t| = \sum_{\delta \in \Delta} |\delta_t|,
-\end{align*}
-and $|\delta_t|$ denotes the **signed** area of the triangle $\delta_t$.
-:::
-
-One way to define the signed area of a counterclockwise-oriented triangle $\delta = (v^1, v^2, v^3)$ is as:
-\begin{align*}
-|\delta| = \det \begin{bmatrix} v^2 - v^1 & v^3 - v^1 \end{bmatrix}
-\end{align*}
-This is the determinant of a $2 \times 2$ matrix, and therefore the signed area of $\delta_t$ is a **quadratic** function of $t$.
-
-::: {#quadratic-theorem .callout-note title="Theorem: Signed area is quadratic in $t$"}
-The signed area $|\Delta_t|$ is a quadratic function of $t$.
-:::
-
-## Sperner's Condition
-
-At time $t = 0$, $\Delta_0$ is a triangulation of $(v^R, v^G, v^B)$, so:
-\begin{align*}
-|\Delta_0| = 1.
+A(1) = n_+ - n_-.
 \end{align*}
 
-If the triangulation satisfies **Sperner’s condition**, then for small values of $t > 0$, $\Delta_t$ continues to form a triangulation of the original triangle. This is the only step in the proof where we use Sperner’s condition!
-
-::: {#sperner-local-theorem .callout-note title="Theorem: The triangulation persists for small $t$"}
-If the coloring satisfies Sperner's condition, then there exists $\varepsilon > 0$ such that
+**In between, $A(t)$ is a quadratic polynomial in $t$.** The signed area of a triangle with vertices $p$, $q$, $r$, listed counterclockwise at time $0$, is
 \begin{align*}
-|\Delta_t| = 1 \quad \text{for all } t \in [0, \varepsilon].
+\tfrac{1}{2} \det \begin{bmatrix} q_t - p_t & r_t - p_t \end{bmatrix}.
+\end{align*}
+Each vertex moves in a straight line, so every entry of this $2 \times 2$ matrix is linear in $t$, and the determinant is quadratic in $t$.
+
+## Sperner's condition
+
+So far the coloring was arbitrary. Sperner's condition says that a vertex on a side of $\Delta$ has the color of one of the two ends of that side. Such a vertex slides along its side, so the boundary of $\Delta$ stays where it is. For a short time no small triangle is flipped, and the small triangles still tile $\Delta$:
+\begin{align*}
+A(t) = 1 \quad \text{for all small } t.
+\end{align*}
+This is the only place where the proof uses Sperner's condition.
+
+A quadratic polynomial that is constant on an interval is constant. So $A(1) = A(0) = 1$:
+
+::: {#thm-sperner-strong}
+## Sperner's lemma, strong form
+
+If the coloring satisfies Sperner's condition, then the number of positive `RGB` triangles is one more than the number of negative ones:
+\begin{align*}
+n_+ = n_- + 1.
 \end{align*}
 :::
 
-But since $|\Delta_t|$ is a quadratic function and is constant on an interval, it must be constant everywhere.
-This gives us the full strength of Sperner’s Lemma:
-
-::: {#sperner-constant-theorem .callout-note title="Theorem: Signed area is constant in $t$"}
-If the coloring satisfies Sperner’s condition, then $|\Delta_t|$ is constant in $t$.
-In particular,
-\begin{align*}
-|\Delta_1| = |\Delta_0| = 1.
-\end{align*}
-:::
-
-By the [theorem above](#area-theorem), every non-`RGB` triangle contributes $0$ to $|\Delta_1| = \sum_\delta |\delta_1|$, so only `RGB` triangles matter. For an `RGB` triangle $\delta$, the vertices of $\delta_1$ are exactly $v^R, v^G, v^B$ in some order, so $|\delta_1| = \pm 1$: the sign is $+1$ if $\delta$'s vertices, read in its own (counterclockwise) order, visit the colors in the cyclic order $R \to G \to B$ — the same cyclic order as $(v^R, v^G, v^B)$ itself — and $-1$ if they visit them in the reverse cyclic order $R \to B \to G$. (This is exactly the light-vs-dark hatching in the app above: light ⟋-hatched triangles are the $+1$'s, dark ⟍-hatched triangles are the $-1$'s.) Summing over all triangles,
-\begin{align*}
-|\Delta_1| = |\{\text{counterclockwise `RGB`}\}| - |\{\text{clockwise `RGB`}\}|.
-\end{align*}
-Combined with $|\Delta_1| = 1$ from the [theorem above](#sperner-constant-theorem), this gives us the following strengthening:
-
-::: {#sperner-corollary .callout-note title="Corollary: Sperner's lemma, strong form"}
-If the coloring satisfies Sperner’s condition, then
-\begin{align*}
-|\{ \text{counterclockwise oriented RGB triangles} \}|
-=
-|\{ \text{clockwise oriented RGB triangles} \}| + 1.
-\end{align*}
-:::
-
-Sperner’s condition is crucial in asserting that $|\Delta_t|$ is constant. If the condition is violated, $\Delta_t$ is no longer a triangulation of the original triangle, even for small $t > 0$, and thus we cannot conclude that $|\Delta_t|$ remains constant. 
+Without Sperner's condition a vertex on a side of $\Delta$ can move into the triangle. Then the small triangles stop tiling $\Delta$ at once, and $A(t)$ is not constant.
 
 ## Questions
 
-The combinatorial proof of Sperner's lemma does not require the full Sperner's condition. All it needs is that **the number of boundary `RG` edges is odd**. This condition is guaranteed by Sperner's condition but is weaker than it. Is there a way to extend the above proofs for this alternate hypothesis?
+The combinatorial proof of Sperner's lemma does not require the full Sperner's condition. All it needs is that **the number of boundary `RG` edges is odd**. This condition is guaranteed by Sperner's condition but is weaker than it. Is there a way to extend this proof to this weaker hypothesis?
 
 ## References
 
 McLennan, Andrew, and Rabee Tourky. “Using Volume to Prove Sperner’s Lemma.” Economic Theory 35, no. 3 (2008): 593–97. [http://www.jstor.org/stable/40282878](http://www.jstor.org/stable/40282878).
 
-[https://mathpages.blogspot.com/2010/05/sperners-lemma.html](https://mathpages.blogspot.com/2010/05/sperners-lemma.html)
+“Sperner’s lemma.” Math Pages Blog, May 2010. [https://mathpages.blogspot.com/2010/05/sperners-lemma.html](https://mathpages.blogspot.com/2010/05/sperners-lemma.html)
 
 Kannai, Y. Using oriented volume to prove Sperner’s lemma. Econ Theory Bull 1, 11–19 (2013). [https://doi.org/10.1007/s40505-013-0013-5](https://doi.org/10.1007/s40505-013-0013-5)

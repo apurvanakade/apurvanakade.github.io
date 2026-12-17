@@ -779,7 +779,7 @@ under `window.VM`. This site consumes it the same way Monte-Carlo-Methods does.
 
 Some posts are copies of article pages on
 [Visual Math Lab](https://www.visualmathlab.com/) (`cats-on-ladders`,
-`positive-predictive-value`, the three `sperners-lemma-*`). They are copied by
+`positive-predictive-value`, the four `sperners-lemma-*`). They are copied by
 hand and are not kept in step afterwards: either copy may change on its own.
 A copy is the page's `apps/<slug>/index.qmd` as `blog/<slug>.qmd`, with:
 
