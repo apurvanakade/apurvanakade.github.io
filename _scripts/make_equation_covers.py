@@ -34,7 +34,7 @@ COVERS = [
      r"f(s_1, s_2, \ldots, s_n) \neq 0",
      "#f4f9ff", "#eef8f4", "#1b3550"),
     ("fractional-integrals", "The Riemann-Liouville fractional integral of f",
-     r"(I^\alpha f)(x) = \frac{1}{\Gamma(\alpha)} \int_0^x (x - t)^{\alpha - 1} f(t)\, dt",
+     r"\begin{gathered} (I^\alpha f)(x) = \\ \frac{1}{\Gamma(\alpha)} \int_0^x (x - t)^{\alpha - 1} f(t)\, dt \end{gathered}",
      "#f4f8fb", "#f1effa", "#1f2d4a"),
     ("ln-series", "The sum of chi'(n)/n over n equals ln(pi/4)",
      r"\sum_{n \in \mathbb{N}} \frac{\chi'(n)}{n} = \ln\left(\frac{\pi}{4}\right)",
