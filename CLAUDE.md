@@ -932,7 +932,8 @@ also carries this site's quiet look as its defaults: the 17px root,
 semibold headings with no h2 rule, the title block's spacing, one block gap
 (1.75rem) around callouts, theorems, figures, tables and apps, a little
 space between prose list items, slightly smaller table text, and the
-taller navbar with no rule and grey links over a ruleless small grey footer.
+taller navbar with no rule and grey links, and a ruleless small grey footer
+(which this site does not use).
 Do not restate any of it in `base.scss`; a fix of that kind goes to mathviz.
 What stays here is this site's own taste: the 40rem column, the category
 cloud's look, the institution colours, and the side-by-side callout in posts
@@ -955,8 +956,10 @@ grid cards are mathviz's (see below).
   portfolio and course pages keep 50rem (matched with `:has(.cv-section)`,
   `:has(.portfolio-stats)` and `body.course-page`), because their label, year
   and table columns overflow at 40rem. The navbar has no rule under it and
-  grey links; the footer is one small grey line with no icons (both from
-  mathviz). Grid cards (the Projects grid, the course index) come wholly
+  grey links (from mathviz). There is no page footer (`_quarto.yml` sets no
+  `page-footer`): a copyright line is not needed for copyright to hold and
+  reads as boilerplate on a personal site, and the navbar already carries the
+  name. Grid cards (the Projects grid, the course index) come wholly
   from mathviz's theme: no border or shadow at rest, a rounded image with
   the text under it; on hover the card rises 3px over a soft panel (a
   `::before`, so the grid never moves). Each card is capped at
