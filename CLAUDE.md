@@ -81,11 +81,9 @@ make release   # fast-forward main to origin/develop and push: publishes the sit
   - `_scripts/build_post_order.py` writes `_includes/post-order.tsv` (§6). Standard library only.
 - **Nothing executes at render time.** Every code cell is Observable JS, run in the reader's browser: no Jupyter kernel, no R, no Python cell, no `freeze`, no `_freeze/`. Keep it that way: Python would need a kernel in CI, or a committed `_freeze/` cache to avoid one. A computation a post needs runs in the browser; a fixed figure is rendered once and committed as an image.
 
-### Branches and deployment
+### Deployment
 
-- **`develop` is where work lands; `main` is the last published state** (and the GitHub default branch). Only a push to `main`, or a manual `workflow_dispatch`, publishes.
-- **A release is a fast-forward of `main` to `develop`**: `make release` (`git push origin origin/develop:main`, which the remote refuses unless it is a fast-forward). Never squash- or merge-commit into `main`, and never force-push it: a squash records no parent link back to `develop`, so the merge base stops advancing and every later release conflicts.
-- **`.github/workflows/publish.yml`** renders through the composite action `.github/actions/render` (installs Quarto, runs `quarto render --to html`; no LaTeX, R or Python), uploads `docs/` with `actions/upload-pages-artifact` and publishes it with `actions/deploy-pages`.
+- **`.github/workflows/publish.yml`** runs on a push to `main` (the GitHub default branch, holding the last published state) or a manual `workflow_dispatch`; pushing any other branch publishes nothing. It renders through the composite action `.github/actions/render` (installs Quarto, runs `quarto render --to html`; no LaTeX, R or Python), uploads `docs/` with `actions/upload-pages-artifact` and publishes it with `actions/deploy-pages`.
 - **`.github/workflows/pr-check.yml`** runs the same composite on every PR into `develop` and attaches the site as a `site` artifact. It cannot see an OJS cell that throws in the browser, so touched pages are checked in a preview. One composite, so the two workflows cannot drift; bump its Quarto `version:` pin when bumping Quarto locally.
 - **This is GitHub's native Pages deployment** (Settings → Pages → Source: "GitHub Actions"). Nothing writes a `gh-pages` branch, and the existing one is unused. Changing the source to "Deploy from a branch" would silently stop deploys.
 - **`docs/` is local build output**: gitignored, never committed, never hand-edited, with no effect on the published site.
