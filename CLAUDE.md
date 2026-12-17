@@ -211,7 +211,7 @@ The layout, in PDF and HTML alike: a narrow bold label column on the left, entri
 **Styles**
 
 - **HTML: `_theme/portfolio.css`**, attached by the filter to this page alone as an HTML dependency.
-  - **Every class the filter emits starts with `portfolio-`** (BEM-style parts, as in `portfolio-chart__tip`), so no Bootstrap, Quarto or mathviz (`vm-`, `ojs-`) rule can reach these elements, nor these rules theirs. Keep the prefix on any new class.
+  - **Every class the filter emits starts with `portfolio-`** (BEM-style parts, as in `portfolio-chart__tip`), so no Bootstrap, Quarto or mathviz (`vm-`, `ojs-`) rule can reach these elements, nor these rules theirs. Keep the prefix on any new class. The one exception is `vm-no-preview` on the project link card, which is mathviz's own switch: the card already shows what a hover preview (§6, "mathviz") would.
   - Course tables are wrapped in `div.portfolio-course__table` rather than given a class, because Quarto drops the classes of a table whose header holds a footnote; the wrapper also lets a table scroll sideways on a phone.
   - The `portfolio-inst-*` classes land on each course's `<section>` too (`section-divs`, as above), so they set only custom properties, never a visible style.
   - Under Courses it sizes the `h3`, `h4` and `h5` itself, because the theme's `h5` is larger than its `h4`.
@@ -299,7 +299,7 @@ Prose.
 
 ### 5.1 The home page's lists
 
-`_scripts/build_home_lists.py` writes `_includes/home-lists.html`, which `index.qmd` pulls in through `include-after-body`: two plain text lists under the intro, with no images, cards or JavaScript, because the home page is meant to be quiet.
+`_scripts/build_home_lists.py` writes `_includes/home-lists.html`, which `index.qmd` pulls in through `include-after-body`: two plain text lists under the intro, with no images, cards or JavaScript of their own, because the home page is meant to be quiet at rest. Hovering an entry shows its page's preview card, as any link to a page of the site does (§6, "mathviz").
 
 1. **Selected projects**: the slugs in `PINNED`, each with its title and `description:`. A slug that matches no file logs a warning and is skipped.
 2. **Writing**: the `RECENT` (4) newest posts in `blog/*.qmd` by `date:`, title and month. Drafts are never listed (`blog/drafts/` is not scanned, and `draft: true` is skipped).
@@ -352,7 +352,7 @@ The blog ("Scribbles") lives under `blog/`. The navbar brand is "Apurva Nakade",
 - Per post: the date in a narrow left column, the title with its `description:` beside it, and the `image:` as a small 4:3 thumbnail on the right (cropped to the centre; a post with none leaves the cell empty). No per-row categories.
 - The template's output is read as Markdown, so its lines are not indented (an indented line becomes a code block).
 - The template must keep `metadataAttrs(item)` on each row: that is where Quarto's category filter reads the post's category.
-- **Hover card** (`_includes/post-hover.html`, through `include-after-body`): hovering a title shows the cover and the post's opening paragraphs, using the Tippy that Quarto already loads. The text is read from the post's own page on first hover, so it never goes stale; MathJax loads only if the excerpt has math. It binds nothing on touch devices, where a hover popup would get in the way of the tap.
+- **Hover card**: hovering a title shows the post's cover, title and opening paragraphs. It is mathviz's `link-preview`, on for the whole site (below, "mathviz"); the index has nothing of its own for it.
 - **Category row** above the list (`all · AI · life · math · teaching`): the same mathviz category cloud as on Projects (§5), with the same frontmatter in `blog/index.qmd`. Clicking a word filters the list in place (`#category=math`, shareable). `base.scss` gives every word one size (Quarto sizes them by post count). The cloud script places itself above a custom-template listing only when the page has no grid, default or table listing, which is true here.
 
 ### Post frontmatter
@@ -380,7 +380,9 @@ image: "images/random-points-triangle.png"
   - Never edit the installed copy; fix mathviz upstream.
   - `_extensions/` is gitignored: a committed copy would be modified by every render after a release, leaving every checkout with modified tracked files.
   - A fresh clone therefore has no copy, and its first render needs the network (CI always has it); offline, that render fails.
-- **Opt in per page, never site-wide.** A page that uses mathviz puts `filters: [mathviz]` in its frontmatter. The filter loads Plotly (~3.5 MB) and math.js from a CDN into the page's `<head>`, so enabling it in `_quarto.yml` or `blog/_metadata.yml` would make every page download them. The two listing pages opt in for the category cloud alone, with those switched off (§5).
+- **On every page, for link previews.** `_quarto.yml` lists the filter and sets `mathviz: {link-preview: true}`: hovering a link to another page of the site, anywhere outside the navigation, shows a card with that page's cover (its `image:`, through `open-graph`), title and opening text, read from the page on first hover. A grid listing's cards (Projects) get none. Class `vm-no-preview` on a link or an element around it leaves it out.
+  - Every page therefore loads `dist/mathviz.min.js` and mathviz's stylesheet (about 100 KB together), and same-page links scroll smoothly. Plotly and math.js load only on a page with OJS cells.
+  - A page that uses mathviz still names it (`filters: [mathviz]` in its frontmatter), so a post copied from another mathviz site works unchanged; Quarto runs the filter once. The two listing pages add the category cloud with `mathviz-page:` (§5).
 - **mathviz's theme is the site's palette** (§7), so a chart or panel matches the page with no bridging, and a post moved between mathviz sites looks the same on each.
 - **Writing a chart.** Follow Monte-Carlo-Methods' CLAUDE.md ("Figures"): a `vmTheme` / `chartColors` pair per page, a `VM.plotting.persistentPlot()` per chart made in a setup cell, trace colours from `chartColors.*` never literals, and `VM.plotting.plotWithLegend` for any chart with a legend.
 - **Writing an app** (a chart with controls, as `fractional-integrals.qmd`'s sliding beads). Follow Monte-Carlo-Methods' CLAUDE.md ("Writing an app"):
