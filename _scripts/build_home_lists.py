@@ -8,7 +8,9 @@ Emits two plain text lists for the home page, below the intro:
   2. "Writing" -- the RECENT newest posts in blog/*.qmd, by `date:`, each a
      title and a date. Drafts (blog/drafts/, or `draft: true`) are left out.
 
-No images, no cards, no JavaScript: the home page is meant to be quiet. Both
+No images, no cards, no JavaScript of the lists' own: the home page is meant
+to be quiet at rest. (Hovering an entry shows the site-wide link preview,
+CLAUDE.md §6.) Both
 lists are read straight off disk at render time, so they work offline and in
 `quarto preview`.
 

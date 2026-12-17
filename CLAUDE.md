@@ -211,7 +211,7 @@ The layout, in PDF and HTML alike: a narrow bold label column on the left, entri
 **Styles**
 
 - **HTML: `_theme/portfolio.css`**, attached by the filter to this page alone as an HTML dependency.
-  - **Every class the filter emits starts with `portfolio-`** (BEM-style parts, as in `portfolio-chart__tip`), so no Bootstrap, Quarto or mathviz (`vm-`, `ojs-`) rule can reach these elements, nor these rules theirs. Keep the prefix on any new class.
+  - **Every class the filter emits starts with `portfolio-`** (BEM-style parts, as in `portfolio-chart__tip`), so no Bootstrap, Quarto or mathviz (`vm-`, `ojs-`) rule can reach these elements, nor these rules theirs. Keep the prefix on any new class. The one exception is `vm-no-preview` on the project link card, which is mathviz's own switch: the card already shows what a hover preview (§6, "mathviz") would.
   - Course tables are wrapped in `div.portfolio-course__table` rather than given a class, because Quarto drops the classes of a table whose header holds a footnote; the wrapper also lets a table scroll sideways on a phone.
   - The `portfolio-inst-*` classes land on each course's `<section>` too (`section-divs`, as above), so they set only custom properties, never a visible style.
   - Under Courses it sizes the `h3`, `h4` and `h5` itself, because the theme's `h5` is larger than its `h4`.
@@ -299,7 +299,7 @@ Prose.
 
 ### 5.1 The home page's lists
 
-`_scripts/build_home_lists.py` writes `_includes/home-lists.html`, which `index.qmd` pulls in through `include-after-body`: two plain text lists under the intro, with no images, cards or JavaScript, because the home page is meant to be quiet.
+`_scripts/build_home_lists.py` writes `_includes/home-lists.html`, which `index.qmd` pulls in through `include-after-body`: two plain text lists under the intro, with no images, cards or JavaScript of their own, because the home page is meant to be quiet at rest. Hovering an entry shows its page's preview card, as any link to a page of the site does (§6, "mathviz").
 
 1. **Selected projects**: the slugs in `PINNED`, each with its title and `description:`. A slug that matches no file logs a warning and is skipped.
 2. **Writing**: the `RECENT` (4) newest posts in `blog/*.qmd` by `date:`, title and month. Drafts are never listed (`blog/drafts/` is not scanned, and `draft: true` is skipped).

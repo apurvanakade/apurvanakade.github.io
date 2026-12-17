@@ -237,7 +237,9 @@ local function project_card(course)
   if not p or not p.title then return nil end
   local img = p.image and ('<img src="' .. html_escape(p.image) .. '" alt="" loading="lazy">') or ""
   return pandoc.RawBlock("html",
-    '<a class="portfolio-project" href="projects/' .. slug .. '.html">' .. img ..
+    -- vm-no-preview: the card already shows the project's image, title and
+    -- description, which is all mathviz's hover preview would repeat.
+    '<a class="portfolio-project vm-no-preview" href="projects/' .. slug .. '.html">' .. img ..
     '<span class="portfolio-project__body">' ..
     '<span class="portfolio-project__eyebrow">Project page</span>' ..
     '<span class="portfolio-project__title">' .. html_escape(p.title) .. '</span>' ..
