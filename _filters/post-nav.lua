@@ -9,9 +9,10 @@
   the document would render above the footnotes and Quarto's appendix. Quarto
   has already resolved every include-after-body file into that list (its init
   filter runs before user filters), and on a website the list opens with
-  "</main>" and ends with the footer, so the nav goes right after "</main>":
-  below the post, above giscus, which is appended to #quarto-content.
-  (quarto.doc.include_text("after-body", ...) would land after the footer.)
+  "</main>", followed by the site's include-after-body files, so the nav goes
+  right after "</main>": below the post, above giscus, which is appended to
+  #quarto-content. (quarto.doc.include_text("after-body", ...) would land
+  outside the page's content grid, after the comments.)
 --]]
 
 local dir = PANDOC_SCRIPT_FILE:match("^(.*)[/\\][^/\\]*$") or "."

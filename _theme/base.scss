@@ -653,6 +653,16 @@ body.blog-post .callout:has(.quarto-layout-panel) {
   }
 }
 
+// The space under a page's last line. Quarto's content grid ends in an empty
+// 60px row, which with <main>'s own margin leaves about 4.5rem there. A block
+// placed after <main> (the home lists, a post's nav and comments, a project's
+// back link) fills that row instead, and the site has no page footer below
+// it, so such a page would end flush with the window's edge. The listing
+// page is left out: its back link is hidden (below), so its row is empty.
+body:not(:has(.quarto-listing)) #quarto-content:has(> :is(.home-list, .post-nav, .post-backlink)) {
+  padding-bottom: 4.5rem;
+}
+
 // giscus and the post nav (_filters/post-nav.lua) sit in #quarto-content,
 // outside <main>, so they would span the full 50rem body column; they are held
 // to the post's width.
