@@ -102,7 +102,8 @@ div.quarto-about-solana .about-entity .about-link:hover { color: var(--vm-accent
 div.quarto-about-solana .quarto-title .subtitle a { color: var(--vm-text-soft); text-decoration: none; }
 
 // Home lists (_includes/home-lists.html, from _scripts/build_home_lists.py):
-// plain rows of titles, no cards or images.
+// a quiet heading, rows in the blog index's style (.post-list, below), and a
+// link to the full listing.
 .home-list { margin: 2rem 0 0; max-width: 40rem; }
 .home-list + .home-list { margin-top: 3rem; }
 .home-list__title {
@@ -111,26 +112,8 @@ div.quarto-about-solana .quarto-title .subtitle a { color: var(--vm-text-soft); 
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--vm-text-soft);
-  margin: 0 0 1rem;
+  margin: 0 0 1.25rem;
 }
-.home-list__items { list-style: none; padding: 0; margin: 0 0 1rem; }
-.home-list__item {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.6rem;
-}
-.home-list__item > a { text-decoration: none; color: var(--vm-text); }
-.home-list__item > a:hover { color: var(--vm-accent); }
-.home-list__item--stacked { flex-direction: column; gap: 0.1rem; margin-bottom: 1rem; }
-.home-list__date {
-  flex: none;
-  font-size: 0.85rem;
-  color: var(--vm-text-soft);
-  font-variant-numeric: tabular-nums;
-}
-.home-list__desc { font-size: 0.92rem; color: var(--vm-text-soft); }
 .home-list__more { font-size: 0.88rem; color: var(--vm-text-soft); text-decoration: none; }
 .home-list__more:hover { color: var(--vm-accent); }
 
@@ -731,8 +714,20 @@ body:has(.quarto-listing) .post-backlink { display: none; }
   border-radius: 6px;
   background: var(--vm-surface);
 }
+// The home page's lists have no date column: a post's date sits above its
+// title and a project has none, so both lists' titles start at one edge.
+// `grid-row: span 2` keeps the thumbnail beside both lines; a row with no
+// date gets an empty second row, which adds no height.
+.post-list--compact .post-list__item { grid-template-columns: minmax(0, 1fr) 6.5rem; }
+.post-list--compact .post-list__date,
+.post-list--compact .post-list__body { grid-column: 1; }
+.post-list--compact .post-list__date { display: block; line-height: 1.5; margin-bottom: 0.1rem; }
+.post-list--compact .post-list__thumb { grid-column: 2; grid-row: 1 / span 2; }
+.post-list--compact:has(+ .home-list__more) { margin-bottom: 1.25rem; }
+.post-list--compact .post-list__item:last-child { margin-bottom: 0; }
 @media (max-width: 575px) {
-  .post-list__item { grid-template-columns: minmax(0, 1fr) 5rem; }
+  .post-list__item,
+  .post-list--compact .post-list__item { grid-template-columns: minmax(0, 1fr) 5rem; }
   .post-list__date, .post-list__body { grid-column: 1; }
   .post-list__thumb { grid-column: 2; grid-row: 1 / span 2; }
 }
