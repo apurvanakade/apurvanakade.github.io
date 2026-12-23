@@ -299,12 +299,15 @@ Prose.
 
 ### 5.1 The home page's lists
 
-`_scripts/build_home_lists.py` writes `_includes/home-lists.html`, which `index.qmd` pulls in through `include-after-body`: two plain text lists under the intro, with no images, cards or JavaScript of their own, because the home page is meant to be quiet at rest. Hovering an entry shows its page's preview card, as any link to a page of the site does (§6, "mathviz").
+`_scripts/build_home_lists.py` writes `_includes/home-lists.html`, which `index.qmd` pulls in through `include-after-body`: two lists under the intro, in the blog index's row style (§6) by Apurva's choice: a title with its `description:`, and the page's `image:` as a small 4:3 thumbnail on the right. No cards and no JavaScript of their own. Hovering a title shows its page's preview card, as any link to a page of the site does (§6, "mathviz").
 
-1. **Selected projects**: the slugs in `PINNED`, each with its title and `description:`. A slug that matches no file logs a warning and is skipped.
-2. **Writing**: the `RECENT` (4) newest posts in `blog/*.qmd` by `date:`, title and month. Drafts are never listed (`blog/drafts/` is not scanned, and `draft: true` is skipped).
+1. **Selected projects**: the slugs in `PINNED`, in that order. A slug that matches no file logs a warning and is skipped.
+2. **Writing**: the `RECENT` (4) newest posts in `blog/*.qmd` by `date:`, each with its date above the title. Drafts are never listed (`blog/drafts/` is not scanned, and `draft: true` is skipped).
 
-- Each list ends in an "All projects" / "All posts" link. Styles are `.home-list*` in `base.scss`.
+- **The rows are the blog index's markup** (`.post-list__item`, as `_includes/post-list.ejs` writes it), so one set of rules in `base.scss` styles both; a change to that template's row is made in the script's `row()` too.
+  - The list carries `post-list--compact`, which drops the index's left date column: a project has no date, so a post's date sits above its title and both lists' titles start at one edge.
+  - A page's `image:` is written relative to its own folder; the script rewrites it relative to the site root. A page with none leaves the thumbnail cell empty.
+- Each list sits in a `.home-list` section with a small grey heading, and ends in an "All projects" / "All posts" link.
 - **The script makes no network request**, so it works offline and under `quarto preview`; keep it that way.
 
 **The intro block** (photo, name, contact links, prose) is `index.qmd`'s `about:` (solana template), laid out again by `base.scss`:
