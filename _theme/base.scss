@@ -163,37 +163,15 @@ main.column-page:has(.quarto-listing-container-grid) {
   max-width: calc(3 * var(--vm-card-width) + 2 * 1.5em);
 }
 
-// The Projects category cloud, moved above the grid (inside
-// div.vm-category-cloud) by mathviz's category-cloud script, which also adds
-// the "All" entry (.category--all, .active while no category is picked).
-// Quarto sizes each word by its count (.category-cloud-1 to -10, up to
-// about 2.5em); that range is narrowed to 0.85-1.3em here, and every entry
-// gets the same line box, so a large word no longer makes its row taller
-// than the others. The words are grey; the hovered and the active one take
-// the accent.
-.quarto-listing-category.category-cloud {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 1.1rem;
-  margin: 0 0 2.5rem;
-}
-.quarto-listing-category.category-cloud .category {
-  cursor: pointer;
-  color: var(--vm-text-soft);
-  padding: 0;
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.6rem;
-}
-.quarto-listing-category.category-cloud .category > span { line-height: inherit; }
-@for $i from 1 through 10 {
-  .quarto-listing-category.category-cloud .category-cloud-#{$i} { font-size: #{0.85 + ($i - 1) * 0.05}em; }
-}
-.quarto-listing-category.category-cloud .category:hover { color: var(--vm-accent); }
-.quarto-listing-category.category-cloud .category.active { color: var(--vm-accent); font-weight: 500; background: none; }
+// The category cloud above the Projects grid and the blog index is mathviz's,
+// look included (chrome/category-cloud.css); these are this site's differences.
+// That stylesheet loads after this one, so a rule here needs a selector that
+// out-ranks mathviz's, not one that ties with it.
+.vm-category-cloud .quarto-listing-category.category-cloud { margin-bottom: 2.5rem; }
+// Drops Quarto's 5px of right padding, so the column gap alone spaces the words.
+.quarto-listing-category.category-cloud .category { padding: 0; }
 // mathviz writes "All"; lowercase matches the cloud's other words.
-.quarto-listing-category.category-cloud .category--all { font-size: 0.85em; text-transform: lowercase; }
+.vm-category-cloud .category--all { text-transform: lowercase; }
 
 .quarto-grid-item .listing-categories { margin-bottom: 0.35rem; }
 // Institution categories (JHU, Northwestern, UWO, Mathcamp) wear their university's
@@ -684,9 +662,10 @@ body:has(.quarto-listing) .post-backlink { display: none; }
 // date in a narrow left column, which stacks above the title on a phone, and
 // the post's image as a thumbnail on the right, kept beside the text there.
 .blog-index #title-block-header .description { color: var(--vm-text-soft); }
-// The category row above the list (the Projects cloud's rules, above, style
-// it): every word one size, since a count-sized "math" would only say the
-// blog has more maths posts, and a tighter gap before the first post.
+// The category row above the list (mathviz's cloud, with the site-wide
+// differences above): every word one size, since a count-sized "math" would
+// only say the blog has more maths posts, and a tighter gap before the first
+// post.
 .blog-index .quarto-listing-category.category-cloud { margin-bottom: 2rem; }
 .blog-index .quarto-listing-category.category-cloud .category { font-size: 0.9rem; }
 .blog-index .quarto-listing-category.category-cloud .quarto-category-count { font-size: inherit; }

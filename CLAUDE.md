@@ -288,7 +288,9 @@ Prose.
 - `projects/index.qmd` sets `categories: cloud` (which Quarto puts in the right margin), `filters: [mathviz]` and `mathviz-page: {category-cloud: true, plotly: false, mathjs: false, css: false}`.
 - Always `mathviz-page:`, never a page-level `mathviz:`, which would replace any project-level `mathviz:` map wholesale.
 - mathviz's `category-cloud` script moves the cloud above the grid inside `div.vm-category-cloud`, removes the empty margin, switches `<main>` from `column-page-left` to `column-page`, and adds an "All" entry (`.category--all`, `.active` while no category is picked).
-- It ships no stylesheet: the cloud's look is `base.scss`'s, which also holds that `<main>` to three cards' width so the title, prose, cloud and filter box line up with the grid's edges.
+- The option's stylesheet (`chrome/category-cloud.css`) sets the cloud's look: grey words sized 0.85 to 1.3em by count, the hovered and the active one in the accent. `base.scss` keeps only this site's differences: a lowercase "all", no right padding on the words, and a 2.5rem gap below.
+  - That stylesheet loads after the theme, so a cloud rule in `base.scss` needs a selector that out-ranks mathviz's; a tie loses.
+- `base.scss` also holds that `<main>` to three cards' width, so the title, prose, cloud and filter box line up with the grid's edges.
 - Plotly, math.js and mathviz's component CSS are off because the page draws no charts or panels; `dist/mathviz.min.js` (about 75 KB) still loads, since the filter always adds it.
 - The page has no `subtitle:`.
 
@@ -356,7 +358,7 @@ The blog ("Scribbles") lives under `blog/`. The navbar brand is "Apurva Nakade",
 - The template's output is read as Markdown, so its lines are not indented (an indented line becomes a code block).
 - The template must keep `metadataAttrs(item)` on each row: that is where Quarto's category filter reads the post's category.
 - **Hover card**: hovering a title shows the post's cover, title and opening paragraphs. It is mathviz's `link-preview`, on for the whole site (below, "mathviz"); the index has nothing of its own for it.
-- **Category row** above the list (`all · AI · life · math · teaching`): the same mathviz category cloud as on Projects (§5), with the same frontmatter in `blog/index.qmd`. Clicking a word filters the list in place (`#category=math`, shareable). `base.scss` gives every word one size (Quarto sizes them by post count). The cloud script places itself above a custom-template listing only when the page has no grid, default or table listing, which is true here.
+- **Category row** above the list (`all · AI · life · math · teaching`): the same mathviz category cloud as on Projects (§5), with the same frontmatter in `blog/index.qmd`. Clicking a word filters the list in place (`#category=math`, shareable). `base.scss` gives every word one size (mathviz sizes them by post count) and the row a 2rem gap below. The cloud script places itself above a custom-template listing only when the page has no grid, default or table listing, which is true here.
 
 ### Post frontmatter
 
@@ -460,7 +462,7 @@ _theme/portfolio.css  teaching portfolio only (§4); not part of the theme
   - the grid cards (below).
 - **There is no Bootswatch base**, so a Bootstrap component whose default fill is light in both schemes needs a `--vm-*` rule, which belongs in mathviz (as `.input-group-text`'s does). Bootstrap's `.card` is one: a card component needs an explicit `background: var(--vm-bg)` or it renders mid-grey in dark mode.
 - **mathviz sets some Bootstrap variables without `!default`**, so a `!default` in `base.scss` cannot change them: `$border-radius` (8px), `$code-color` (the muted text colour), `$font-size-root`, `$headings-font-weight`, `$h2-font-size`, `$h3-font-size`. The type ones derive from `$vm-font-size-root`, `$vm-font-weight-heading`, `$vm-h2-font-size` and `$vm-h3-font-size`, whose mathviz defaults are this site's; change the others upstream.
-- **What stays in `base.scss` is this site's own taste**: the column widths, the category cloud's look, the institution colours, the home and blog layouts, and the side-by-side callout in posts (one post's design so far, kept here until another mathviz site needs one).
+- **What stays in `base.scss` is this site's own taste**: the column widths, its few differences from mathviz's category cloud (§5), the institution colours, the home and blog layouts, and the side-by-side callout in posts (one post's design so far, kept here until another mathviz site needs one).
 
 ### The look
 
