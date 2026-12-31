@@ -4,6 +4,17 @@
 
 ### Instructor, JHU AMS
 
+#### Spring 2027
+
+- Discrete Math, Spring 2027
+- Graph Theory, Spring 2027
+- Monte Carlo Methods, Spring 2027
+
+#### Fall 2026
+
+- Discrete Math, Fall 2026
+- Intermediate Probability and Statistics, Fall 2026
+
 #### Summer 2026
 
 - Foundational Mathematics of Artificial Intelligence, Summer 2026

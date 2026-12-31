@@ -54,6 +54,8 @@ I teach in the Department of Applied Mathematics & Statistics at Johns Hopkins, 
 
 | Semester    | Student level | Students | TAs | Course rating[^ratings] | Instructor rating |
 |-------------|---------------|---------:|----:|-----------------------:|------------------:|
+| Spring 2027 | Undergraduate |          |     |               |                   |
+| Fall 2026   | Undergraduate |       44 |   6 |               |                   |
 | Spring 2026 | Undergraduate |       35 |   4 |      4.31 / 5 |          4.45 / 5 |
 | Fall 2025   | Undergraduate |       44 |   4 |      4.33 / 5 |          4.48 / 5 |
 | Spring 2025 | Undergraduate |       25 |   4 |      4.32 / 5 |          4.54 / 5 |
@@ -87,6 +89,7 @@ I teach in the Department of Applied Mathematics & Statistics at Johns Hopkins, 
 
 | Semester    | Student level              | Students | TAs | Course rating | Instructor rating |
 |-------------|----------------------------|---------:|----:|--------------:|------------------:|
+| Spring 2027 | Undergraduate and master's |          |     |               |                   |
 | Spring 2026 | Undergraduate and master's |       30 |   2 |      4.66 / 5 |          4.76 / 5 |
 | Fall 2025   | Undergraduate              |       15 |   2 |      4.53 / 5 |          4.67 / 5 |
 | Spring 2025 | Undergraduate and master's |       26 |   2 |      4.63 / 5 |          4.46 / 5 |
@@ -137,6 +140,7 @@ I teach in the Department of Applied Mathematics & Statistics at Johns Hopkins, 
 
 | Semester    | Student level | Students | TAs | Course rating | Instructor rating |
 |-------------|---------------|---------:|----:|--------------:|------------------:|
+| Fall 2026   | Undergraduate |       18 |     |               |                   |
 | Summer 2026 | Undergraduate |        2 |     |               |                   |
 | Summer 2025 | Undergraduate |       15 |   2 |      4.08 / 5 |          4.33 / 5 |
 | Spring 2025 | Undergraduate |       19 |   0 |      3.65 / 5 |          4.06 / 5 |
@@ -185,6 +189,7 @@ I teach in the Department of Applied Mathematics & Statistics at Johns Hopkins, 
 
 | Semester    | Student level              | Students | TAs | Course rating | Instructor rating |
 |-------------|----------------------------|---------:|----:|--------------:|------------------:|
+| Spring 2027 | Undergraduate and graduate |          |     |               |                   |
 | Spring 2024 | Undergraduate and graduate |       14 |   2 |      4.32 / 5 |          4.33 / 5 |
 
 ##### Sample materials
