@@ -119,6 +119,24 @@ I teach in the Department of Applied Mathematics & Statistics at Johns Hopkins, 
 - "I really liked how the course was structured: weekly quizzes, interactive Jupyter notebooks, and a variety of various topics. The instructor did a really great job designing the weekly homeworks and quizzes, and it was very enjoyable to do the final project." (Spring 2025)
 - "Fun topics, I liked that the course was centered more around learning rather than exams. I learnt a lot in a very unstressful environment." (Spring 2025)
 
+#### Graph Theory (JHU, EN.553.472/672)
+
+| Semester    | Student level              | Students | TAs | Course rating | Instructor rating |
+|-------------|----------------------------|---------:|----:|--------------:|------------------:|
+| Spring 2027 | Undergraduate and graduate |          |     |               |                   |
+| Spring 2024 | Undergraduate and graduate |       14 |   2 |      4.32 / 5 |          4.33 / 5 |
+
+##### Sample materials
+
+- [Course page, Spring 2024](https://apurvanakade.github.io/courses/graph-theory.html): weekly schedule with lecture notes and Jupyter notebooks
+- [Final projects](https://apurvanakade.github.io/courses/graph-theory.html#final-projects): guidelines, topic suggestions and the projects presented. Topics ranged from Wagner's theorem and perfect graphs to graph neural networks, phylogenetics and brain diffusion networks.
+
+##### Selected student comments
+
+- "The instructor explains all the topics perfectly, and his passion for the same is clearly evident. The structure of the course is in such a way that you feel like you are solving puzzles all the time." (Spring 2024)
+- "Instructor is enthusiastic and lectures are organized, material is explained very clearly. Nice breadth and depth of topics covered for a first course in graph theory. ... Final project in lieu of final exam was a great added learning experience." (Spring 2024)
+- "Despite being a proof-based math class, there is not much assumed background to take this class. So, if you enjoy discrete math and brain teasers this is a perfect matching (no pun intended.)" (Spring 2024)
+
 #### Introduction to Computational Mathematics (JHU, EN.553.385)
 
 | Semester    | Student level | Students | TAs | Course rating | Instructor rating |
@@ -184,24 +202,6 @@ I teach in the Department of Applied Mathematics & Statistics at Johns Hopkins, 
 | Spring 2025 | Undergraduate |        1 |   0 |               |                   |
 | Fall 2024   | Undergraduate |        2 |   0 |               |                   |
 | Spring 2024 | Undergraduate |        2 |   0 |               |                   |
-
-#### Graph Theory (JHU, EN.553.472/672)
-
-| Semester    | Student level              | Students | TAs | Course rating | Instructor rating |
-|-------------|----------------------------|---------:|----:|--------------:|------------------:|
-| Spring 2027 | Undergraduate and graduate |          |     |               |                   |
-| Spring 2024 | Undergraduate and graduate |       14 |   2 |      4.32 / 5 |          4.33 / 5 |
-
-##### Sample materials
-
-- [Course page, Spring 2024](https://apurvanakade.github.io/courses/graph-theory.html): weekly schedule with lecture notes and Jupyter notebooks
-- [Final projects](https://apurvanakade.github.io/courses/graph-theory.html#final-projects): guidelines, topic suggestions and the projects presented. Topics ranged from Wagner's theorem and perfect graphs to graph neural networks, phylogenetics and brain diffusion networks.
-
-##### Selected student comments
-
-- "The instructor explains all the topics perfectly, and his passion for the same is clearly evident. The structure of the course is in such a way that you feel like you are solving puzzles all the time." (Spring 2024)
-- "Instructor is enthusiastic and lectures are organized, material is explained very clearly. Nice breadth and depth of topics covered for a first course in graph theory. ... Final project in lieu of final exam was a great added learning experience." (Spring 2024)
-- "Despite being a proof-based math class, there is not much assumed background to take this class. So, if you enjoy discrete math and brain teasers this is a perfect matching (no pun intended.)" (Spring 2024)
 
 #### Linear Algebra and Differential Equations (JHU, EN.553.291)
 
