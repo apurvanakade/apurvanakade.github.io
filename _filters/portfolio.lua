@@ -314,11 +314,14 @@ local function quotes_block(list, inst_key)
   -- the columns end near the same height. (CSS multi-column fills in order
   -- and left the second column much longer than the first.) A card's height
   -- is estimated from its text: lines of about QUOTE_LINE characters, plus
-  -- its padding and term line, counted as QUOTE_EXTRA lines.
+  -- its padding and term line, counted as QUOTE_EXTRA lines. Each card
+  -- carries its place in the list as `order`, so on a phone, where the
+  -- columns dissolve into one stack, the quotes keep their written order.
   local QUOTE_LINE, QUOTE_EXTRA = 34, 3
   local cols = { pandoc.Blocks({}), pandoc.Blocks({}) }
   local height = { 0, 0 }
-  for _, item in ipairs(list.content) do
+  for i, item in ipairs(list.content) do
+    local attr = pandoc.Attr("", { "portfolio-quote" }, { style = "order: " .. i })
     local before, quoted, term = split_quote(item)
     local card
     if quoted then
@@ -327,9 +330,9 @@ local function quotes_block(list, inst_key)
       card = pandoc.Div({
         pandoc.Para(para),
         pandoc.Div(pandoc.Plain(pandoc.Str(term)), pandoc.Attr("", { "portfolio-quote__term" })),
-      }, pandoc.Attr("", { "portfolio-quote" }))
+      }, attr)
     else
-      card = pandoc.Div(item, pandoc.Attr("", { "portfolio-quote" }))
+      card = pandoc.Div(item, attr)
     end
     local k = height[2] < height[1] and 2 or 1
     cols[k]:insert(card)

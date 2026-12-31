@@ -3,7 +3,7 @@
    so none of these rules reach any other page. Colours come from mathviz's --vm-*
    tokens, plus the institution colours in _theme/base.scss.
 
-   The page is kept quiet, like the home page and the blog, with two
+   The page is kept quiet, like the home page and the blog, with three
    exceptions Apurva asked for: the summary band, the philosophy tiles and the
    student comments are boxed cards, so the page is not a wall of text. Nothing else has a
    box, border, pill or fill at rest. */
@@ -175,7 +175,9 @@ section#courses h3 { font-size: 1.15rem; margin: 2.25rem 0 0.6rem; }
 
 /* ----------------------------------------------------------- quote cards */
 /* Two columns the filter fills to near-equal heights; a lone quote spans
-   the row, and on a phone the columns stack. */
+   the row. On a phone the columns dissolve into one stack, ordered by each
+   card's inline `order` (its place in the list), so the quotes read in
+   their written order. */
 .portfolio-quotes {
   display: grid;
   grid-auto-flow: column;
@@ -185,7 +187,8 @@ section#courses h3 { font-size: 1.15rem; margin: 2.25rem 0 0.6rem; }
   margin: 0.4rem 0 1.5rem;
 }
 @media (max-width: 575px) {
-  .portfolio-quotes { grid-auto-flow: row; }
+  .portfolio-quotes { display: flex; flex-direction: column; }
+  .portfolio-quotes__col { display: contents; }
 }
 .portfolio-quote {
   position: relative;
