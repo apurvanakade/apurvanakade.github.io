@@ -122,6 +122,7 @@ courses/<course>-*.pdf          its syllabus and project slides, as-is
 - **Linked from the portfolio**: each course's "Sample materials" heading in `teaching-portfolio.qmd`, by absolute `https://apurvanakade.github.io/courses/...` URLs so the links also work in the PDF.
 - **One flat page per course**, no folder or subpages. What Canvas spread over several pages (exam information, the final project) is a `##` section linked by its anchor (`#final-project`), and headings stop at `###`. A course's PDFs sit beside it, prefixed with its slug (`monte-carlo-syllabus.pdf`).
 - **Every line of the Canvas copy is kept; readability comes from structure, not cuts.** At-a-glance sections come first (dates, schedule, outline); everything secondary (exam-by-exam topics, policies, rubrics, student projects by term) sits under a `###`, which becomes a closed toggle.
+- **As quiet as the home page and the blog**, by Apurva's choice (§7, "Minimal on purpose"): the 40rem column, and nothing the filter builds has a box, border, pill or fill at rest.
 - **Frontmatter**: `subtitle:` (the term; the card's term line), `date:` (the term's start, for the sort), `description:` (the card's whole text; it opens with the course code, "EN.553.171 at Johns Hopkins: ..."), `image: ../images/courses/<course>.svg` (the card cover and social card, a figure drawn by `_scripts/make_covers.py`'s `COURSE_FIGURES`, so a new course needs an entry there).
 - **`date:` is not a publication date**, so `courses/_metadata.yml` adds the body class `course-page` and `base.scss` hides the title block's "Published" line.
 - **`courses/index.qmd`** is Quarto's standard grid listing with `fields: [image, title, subtitle, description]`, styled like the Projects grid (§7). A custom template would only buy a separately styled term badge and course code, not worth its own CSS.
@@ -133,12 +134,12 @@ courses/<course>-*.pdf          its syllabus and project slides, as-is
 
 **`_filters/course-page.lua`** (applied by `courses/_metadata.yml`) turns these shapes into page furniture:
 
-- Each `###` and what follows it, up to the next `##` or `###`: a closed `<details class="course-fold">` keeping the heading's id. The toggles' headings are no longer headings, so `courses/_metadata.yml` sets `toc-depth: 2`.
-- The bullet list before the first `##`, and any later list whose items are each a single link: pill buttons, in a row when no item has a note, else one per line with the note beside it.
+- Each `###` and what follows it, up to the next `##` or `###`: a closed `<details class="course-fold">` keeping the heading's id, shown as one ruleless "+" row. The toggles' headings are no longer headings, so `courses/_metadata.yml` sets `toc-depth: 2`.
+- The bullet list before the first `##`, and any later list whose items are each a single link: plain arrowed links (`.course-link`), in a row when no item has a note, else one per line with the note beside it in grey.
 - A table whose first column is "Project", with a "Description" column: a stack of title, description and, for every other column, a muted line labelled with its header.
 - A bullet list or idea stack of more than 8 items outside a toggle: its first 6, the rest in a `<details class="course-more">` (styled with the CV's `.cv-more`).
-- A table whose first column is "Exam", with a "Date" column: date tiles ("Monday, October 5" is split into weekday, month and day).
-- A table whose first column is "Week": rows mentioning an exam are highlighted, rows with an empty week (a break) greyed. The rows are marked by an empty span in the first cell and styled with `tr:has(...)`, because Quarto rebuilds some tables after the filter runs (those with math and links in their cells) and drops classes on the `<tr>`.
+- A table whose first column is "Exam", with a "Date" column: one unboxed date per exam, in a row ("Monday, October 5" is split into weekday, month and day).
+- A table whose first column is "Week": rows mentioning an exam are set in the accent colour, rows with an empty week (a break) greyed, and a "Dates" column kept from wrapping (the column is 40rem). The rows are marked by an empty span in the first cell and styled with `tr:has(...)`, because Quarto rebuilds some tables after the filter runs (those with math and links in their cells) and drops classes on the `<tr>`.
 
 The Canvas API token lives in the gitignored file `canvas API token` at the repo root (host `jhu.instructure.com`; `canvas.jhu.edu` refuses API calls). Never commit it or copy it into another file.
 
@@ -200,21 +201,22 @@ The layout, in PDF and HTML alike: a narrow bold label column on the left, entri
 - HTML and LaTeX:
   - a summary band above the first `##` (courses, students, universities, first year, median JHU instructor rating since `CURRENT_ROLE_START`);
   - a dot chart at the top of `## Courses` of every semester's instructor rating as a percentage of its scale, each institution with its own marker shape and labelled band. Its HTML hover tooltip is a small inline script, because an SVG `<title>` shows only after a second's rest and never on touch;
-  - an institution badge and muted code in each course heading;
-  - quote cards from the comments list.
+  - quotes from the comments list.
 - HTML only:
+  - **each course is a closed toggle**: the `####` and everything under it become a `<details class="portfolio-course">` whose row shows the name, the muted code and the years taught (read from its table). With 26 courses open the page ran to some twenty screens; closed, `## Courses` is a list a reader scans, opening the course they want;
+  - a course's `#####` titles are small grey labels (`.portfolio-note`), not headings: a heading there would make Pandoc's `section-divs` open a `<section>` that runs past the `</details>`;
   - rating bars in the tables;
-  - pill links from `##### Sample materials`;
-  - a link card to the matching `projects/` page (`COURSE_PROJECTS`; title, image and description are read from that page's frontmatter);
-  - icon tiles from the first list in `## Teaching philosophy` whose items all open with a **bold label** (icons chosen by `TILE_ICONS`).
+  - a list of arrowed links, each with a grey note, from `##### Sample materials`, led by a "Project page" link to the matching `projects/` page (`COURSE_PROJECTS`; the note is that page's `description:`). A course with a project page and no materials list gets a list of that one link;
+  - a grid of label-and-note tiles from the first list in `## Teaching philosophy` whose items all open with a **bold label**.
+- LaTeX only: an institution badge and muted code in each course heading (in HTML the `###` above already names the institution).
 
 **Styles**
 
 - **HTML: `_theme/portfolio.css`**, attached by the filter to this page alone as an HTML dependency.
-  - **Every class the filter emits starts with `portfolio-`** (BEM-style parts, as in `portfolio-chart__tip`), so no Bootstrap, Quarto or mathviz (`vm-`, `ojs-`) rule can reach these elements, nor these rules theirs. Keep the prefix on any new class. The one exception is `vm-no-preview` on the project link card, which is mathviz's own switch: the card already shows what a hover preview (§6, "mathviz") would.
-  - Course tables are wrapped in `div.portfolio-course__table` rather than given a class, because Quarto drops the classes of a table whose header holds a footnote; the wrapper also lets a table scroll sideways on a phone.
-  - The `portfolio-inst-*` classes land on each course's `<section>` too (`section-divs`, as above), so they set only custom properties, never a visible style.
-  - Under Courses it sizes the `h3`, `h4` and `h5` itself, because the theme's `h5` is larger than its `h4`.
+  - **As quiet as the home page and the blog**, by Apurva's choice (§7, "Minimal on purpose"): the 40rem column, and no box, border, pill, fill or icon at rest. The summary band and the tiles are plain text, quotes are paragraphs with their term in grey beneath, and a course's row has no rule. The chart and the thin rating bars are the only graphics.
+  - **Every class the filter emits starts with `portfolio-`** (BEM-style parts, as in `portfolio-chart__tip`), so no Bootstrap, Quarto or mathviz (`vm-`, `ojs-`) rule can reach these elements, nor these rules theirs. Keep the prefix on any new class.
+  - Course tables are wrapped in `div.portfolio-course__table` rather than given a class, because Quarto drops the classes of a table whose header holds a footnote; the wrapper also lets a table scroll sideways on a phone. A table's first column (the term) never wraps.
+  - The `portfolio-inst-*` classes (on each course's `<details>` and on the chart's marks) set only custom properties, which the rating bars inherit.
 - **PDF: `_includes/portfolio-preamble.tex`**: the institution colours (repeating §7's tokens), `\instbadge`, the `portfolioquote` and `portfoliostats` boxes, and the layout:
   - `\needspace` before each heading, so a course title is never stranded above a page break;
   - `titlesec` sets the institution (`\subsubsection`) a size up, and turns `####` and `#####` (`\paragraph` and `\subparagraph`, run-in by default) into display headings so a table or list can start below them;
@@ -469,7 +471,7 @@ _theme/portfolio.css  teaching portfolio only (§4); not part of the theme
 - **One typeface: Inter** (variable, with its optical-size axis) for prose, headings, navbar and UI; **JetBrains Mono** for code. Both load from Google Fonts via `_includes/fonts.html`. With a single family, Bootstrap's `$font-family-base` covers every element; components need no `font-family`.
 - **The setting mirrors [visualmathlab.com](https://www.visualmathlab.com/)**, so the two sites feel like siblings: 17px body at line-height 1.65, page titles at weight 300 with −0.02em tracking, section headings at weight 600 (h2 1.6rem, h3 1.3rem) with no rule beneath, navbar brand at weight 400. No serif body text, bold tightly-tracked headings or tracked-out uppercase labels: they read as a corporate site.
 - **Minimal on purpose.** Do not add borders, shadows or boxes to content at rest.
-- **Column widths**: prose pages use a 40rem column. The CV, the teaching portfolio and course pages keep 50rem (matched with `:has(.cv-section)`, `:has(.portfolio-stats)` and `body.course-page`), because their label, year and table columns overflow at 40rem.
+- **Column widths**: every page uses a 40rem column except the CV, which keeps 50rem (matched with `:has(.cv-section)`) because its label, entry and year columns overflow at 40rem. The teaching portfolio and the course pages fit 40rem by keeping a term or a week's dates on one line and letting a wide table scroll.
 - **No page footer** (`_quarto.yml` sets no `page-footer`): a copyright line is not needed for copyright to hold and reads as boilerplate on a personal site, and the navbar already carries the name.
   - The space under a page's last line is then Quarto's own: its content grid ends in an empty 60px row.
   - A block placed after `<main>` (the home lists, a post's nav and comments, a project's back link) fills that row, so one `#quarto-content` rule in `base.scss` pads those pages to match. A new block added after `<main>` joins that rule's selector.

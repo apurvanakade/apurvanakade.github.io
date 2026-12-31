@@ -11,18 +11,19 @@
       closed <details> toggle whose summary is the heading (exam-by-exam
       topics, policies, project rubrics, student projects by term);
     * the bullet list before the first `##` (Syllabus, notes, exams...), and
-      any later list whose items are each a single link: pill buttons, in
-      one row when no item has a note, else one per line with the text after
-      the link as a muted note;
+      any later list whose items are each a single link: plain arrowed
+      links, in one row when no item has a note, else one per line with the
+      text after the link as a muted note;
     * a table whose first column is "Project" and which has a "Description"
       column (project ideas): a stack of title, description and course
       connection, which reads better than three cramped columns;
     * a bullet list or idea stack of more than FOLD_OVER items outside a
       `###` toggle: the first FOLD_KEEP are shown, the rest folded;
     * a table whose first column is "Exam" and which has a "Date" column:
-      one date tile per exam;
+      one unboxed date per exam, in a row;
     * a table whose first column is "Week": rows that mention an exam are
-      highlighted, and rows with no week number (a break) are greyed out.
+      set in the accent colour, and rows with no week number (a break) are
+      greyed out, and a "Dates" column is kept from wrapping.
 
   Anything that does not match is left as it is.
 --]]
@@ -60,7 +61,7 @@ local function link_rows(list)
     local row
     if inls[1] and inls[1].t == "Link" then
       local link = inls[1]
-      link.classes:insert("project-link")
+      link.classes:insert("course-link")
       local rest = {}
       for i = 2, #inls do rest[#rest + 1] = inls[i] end
       rest = trim_lead(rest)
@@ -178,12 +179,26 @@ end
 -- are copied out, changed and assigned back, because a change made through
 -- tbl.bodies[i].body[j] directly does not reach the table.
 local function mark_schedule(tbl)
-  if header_names(tbl)[1] ~= "Week" then return nil end
+  local names = header_names(tbl)
+  if names[1] ~= "Week" then return nil end
+  local dates_col
+  for i, n in ipairs(names) do if n == "Dates" then dates_col = i end end
   local bodies = tbl.bodies
   for b = 1, #bodies do
     local body = bodies[b]
     local rows = body.body
     for r = 1, #rows do
+      -- A week's dates ("Aug 31 to Sep 4") stay on one line.
+      if dates_col then
+        local cells = rows[r].cells
+        local cell = cells[dates_col]
+        cell.contents = cell.contents:walk({
+          Plain = function(el) return pandoc.Plain({ pandoc.Span(el.content, cls({ "course-dates" })) }) end,
+          Para = function(el) return pandoc.Plain({ pandoc.Span(el.content, cls({ "course-dates" })) }) end,
+        })
+        cells[dates_col] = cell
+        rows[r].cells = cells
+      end
       local c = row_class(rows[r])
       if c then
         local cells = rows[r].cells

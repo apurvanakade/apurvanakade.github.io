@@ -7,14 +7,20 @@
   - a summary band (courses, students, universities, teaching since, recent
     JHU rating) above the first `##`, computed from the course tables;
   - a chart of every semester's instructor rating at the top of `## Courses`;
-  - each course `####` "Name (Institution, code)" gets an institution badge
-    and a muted course code;
+  - each course `####` "Name (Institution, code)" and everything under it
+    becomes a closed toggle (HTML): its row shows the name, the muted course
+    code and the years taught; in LaTeX the heading gets an institution
+    badge and the code;
   - rating cells "4.37 / 5" get a thin bar (HTML);
-  - a course with a page under projects/ gets a link card (HTML);
-  - the list under `##### Sample materials` becomes pill links (HTML);
-  - the list under `##### Selected student comments` becomes quote cards;
+  - the list under `##### Sample materials` becomes a list of links, each
+    with a muted note, led by the course's page under projects/ when it has
+    one (HTML);
+  - the list under `##### Selected student comments` becomes quotes;
   - the first bullet list in `## Teaching philosophy` whose items all start
-    with **bold label** becomes a row of icon tiles (HTML).
+    with **bold label** becomes a row of label-and-note tiles (HTML).
+
+  The page is kept quiet: nothing the filter builds has a box, border or
+  icon at rest.
 
   HTML styles live in _theme/portfolio.css, attached to this page only;
   LaTeX environments and colours live in _includes/portfolio-preamble.tex.
@@ -53,15 +59,6 @@ local COURSE_PROJECTS = {
   ["honors single variable calculus"] = "honors-single-variable-calculus",
   ["symmetries and polynomials"] = "symmetries-and-polynomials",
   ["hitchhiker s guide to algebraic topology"] = "hitchhikers-guide-algebraic-topology",
-}
-
--- Bootstrap Icons for the philosophy tiles, chosen by a word in the label.
-local TILE_ICONS = {
-  { "resubmi", "bi-arrow-repeat" },
-  { "assess",  "bi-ui-checks" },
-  { "online",  "bi-code-slash" },
-  { "project", "bi-easel" },
-  { " ai ",    "bi-stars" },
 }
 
 -- Fraction of the calendar year at which each kind of term sits on the chart.
@@ -146,33 +143,48 @@ local function parse_course_heading(h)
   return { name = name, inst = INSTITUTIONS[inst_text] or OTHER, code = code }
 end
 
+-- LaTeX: the heading stays a heading, with an institution badge and the code.
 local function decorate_heading(h, c)
   local content = words(c.name)
   if c.inst.badge then
     content:insert(pandoc.Space())
-    if is_latex then
-      content:insert(pandoc.RawInline("latex", "\\texorpdfstring{\\instbadge{" ..
-        c.inst.key .. "}{" .. latex_escape(c.inst.badge) .. "}}{}"))
-    else
-      content:insert(pandoc.Span(pandoc.Str(c.inst.badge), pandoc.Attr("", { "portfolio-course__badge" })))
-    end
+    content:insert(pandoc.RawInline("latex", "\\texorpdfstring{\\instbadge{" ..
+      c.inst.key .. "}{" .. latex_escape(c.inst.badge) .. "}}{}"))
   end
   if c.code then
     content:insert(pandoc.Space())
-    if is_latex then
-      content:insert(pandoc.RawInline("latex", "\\texorpdfstring{\\coursecode{" ..
-        latex_escape(c.code) .. "}}{}"))
-    else
-      content:insert(pandoc.Span(words(c.code), pandoc.Attr("", { "portfolio-course__code" })))
-    end
+    content:insert(pandoc.RawInline("latex", "\\texorpdfstring{\\coursecode{" ..
+      latex_escape(c.code) .. "}}{}"))
   end
   h.content = content
-  -- Pandoc's section-divs copies these onto the wrapping <section>; the
-  -- portfolio-inst-* rules in portfolio.css set custom properties only, so that is safe
-  -- and lets the section's table and quotes inherit the institution colour.
-  h.classes:insert("portfolio-course")
-  h.classes:insert("portfolio-inst-" .. c.inst.key)
   return h
+end
+
+-- "2023–2027" from the course's table, or "" when no row names a year.
+local function course_years(c)
+  local lo, hi
+  for _, r in ipairs(c.rows) do
+    if r.year then
+      if not lo or r.year < lo then lo = r.year end
+      if not hi or r.year > hi then hi = r.year end
+    end
+  end
+  if not lo then return "" end
+  return lo == hi and tostring(lo) or (lo .. "\u{2013}" .. hi)
+end
+
+-- HTML: the course is a closed toggle, and its heading the toggle's row. The
+-- <details> carries the heading's id and the institution class, whose custom
+-- properties colour the rating bars and quotes inside.
+local function open_course(c)
+  local code = c.code and (' <span class="portfolio-course__code">' .. html_escape(c.code) .. '</span>') or ""
+  local years = course_years(c)
+  if years ~= "" then years = '<span class="portfolio-course__years">' .. years .. '</span>' end
+  local id = c.id ~= "" and (' id="' .. html_escape(c.id) .. '"') or ""
+  return pandoc.RawBlock("html",
+    '<details class="portfolio-course portfolio-inst-' .. c.inst.key .. '"' .. id .. '><summary>' ..
+    '<span class="portfolio-course__name">' .. html_escape(c.name) .. '</span>' .. code .. years ..
+    '</summary>')
 end
 
 ---------------------------------------------------------------- course tables
@@ -230,21 +242,25 @@ local function read_table(tbl, course)
   return tbl
 end
 
-local function project_card(course)
+-- The course's page under projects/, as a row of its sample materials.
+local function project_row(course)
   local slug = COURSE_PROJECTS[normalise(course.name)]
   if not slug then return nil end
   local p = read_project(slug)
   if not p or not p.title then return nil end
-  local img = p.image and ('<img src="' .. html_escape(p.image) .. '" alt="" loading="lazy">') or ""
-  return pandoc.RawBlock("html",
-    -- vm-no-preview: the card already shows the project's image, title and
-    -- description, which is all mathviz's hover preview would repeat.
-    '<a class="portfolio-project vm-no-preview" href="projects/' .. slug .. '.html">' .. img ..
-    '<span class="portfolio-project__body">' ..
-    '<span class="portfolio-project__eyebrow">Project page</span>' ..
-    '<span class="portfolio-project__title">' .. html_escape(p.title) .. '</span>' ..
-    (p.description and ('<span class="portfolio-project__desc">' .. html_escape(p.description) .. '</span>') or "") ..
-    '</span></a>')
+  local row = pandoc.Blocks({ pandoc.Plain({
+    pandoc.Link(pandoc.Str("Project page"), "projects/" .. slug .. ".html", "", pandoc.Attr("", { "portfolio-link" })),
+  }) })
+  if p.description then
+    row:insert(pandoc.Div(pandoc.Plain(pandoc.Str(p.description)), pandoc.Attr("", { "portfolio-material__desc" })))
+  end
+  return pandoc.Div(row, pandoc.Attr("", { "portfolio-material" }))
+end
+
+-- A course note's `#####` title in HTML: a small label, not a heading, so
+-- Pandoc's section-divs opens no <section> inside the course's <details>.
+local function note_title(inlines)
+  return pandoc.Div(pandoc.Plain(inlines), pandoc.Attr("", { "portfolio-note" }))
 end
 
 ----------------------------------------------------------------- list blocks
@@ -310,7 +326,7 @@ local function materials_block(list)
     local inl = first.content
     if inl[1].t ~= "Link" then return nil end
     local link = inl[1]
-    link.classes:insert("project-link")
+    link.classes:insert("portfolio-link")
     local desc = pandoc.Inlines({})
     for i = 2, #inl do desc:insert(inl[i]) end
     -- drop the ": " joining the link to its description
@@ -342,13 +358,7 @@ local function tiles_block(list)
       if desc[1].text == "" then desc:remove(1) end
     end
     while desc[1] and desc[1].t == "Space" do desc:remove(1) end
-    local icon = "bi-lightbulb"
-    local key = " " .. normalise(stringify(label)) .. " "
-    for _, pair in ipairs(TILE_ICONS) do
-      if key:find(pair[1], 1, true) then icon = pair[2]; break end
-    end
     tiles:insert(pandoc.Div({
-      pandoc.RawBlock("html", '<i class="bi ' .. icon .. '" aria-hidden="true"></i>'),
       pandoc.Div(pandoc.Plain(label.content), pandoc.Attr("", { "portfolio-tile__label" })),
       pandoc.Div(pandoc.Plain(desc), pandoc.Attr("", { "portfolio-tile__desc" })),
     }, pandoc.Attr("", { "portfolio-tile" })))
@@ -615,50 +625,79 @@ function Pandoc(doc)
   local first_h2_at, courses_at
   local tiles_done = false
 
+  -- HTML: a course's blocks collect in course.blocks and reach `out` as one
+  -- toggle when the course ends, because the toggle's row shows the years
+  -- read from the table inside it.
+  local function end_course()
+    if course and is_html then
+      if course.project then
+        -- no "Sample materials" list took the project page: it gets its own
+        local at = course.table_at or 0
+        course.blocks:insert(at + 1, note_title(words("Sample materials")))
+        course.blocks:insert(at + 2, pandoc.Div({ course.project }, pandoc.Attr("", { "portfolio-materials" })))
+      end
+      out:insert(open_course(course))
+      out:extend(course.blocks)
+      out:insert(pandoc.RawBlock("html", "</details>"))
+    end
+    course, pending = nil, nil
+  end
+  local function emit(blk)
+    if course and is_html then course.blocks:insert(blk) else out:insert(blk) end
+  end
+
   for _, blk in ipairs(doc.blocks) do
     if blk.t == "Header" and blk.level == 2 then
+      end_course()
       h2 = stringify(blk.content)
-      course, pending = nil, nil
       out:insert(blk)
       first_h2_at = first_h2_at or #out
       if h2 == "Courses" then courses_at = #out end
     elseif blk.t == "Header" and blk.level < COURSE_LEVEL then
       -- an institution heading: it ends the previous course
-      course, pending = nil, nil
+      end_course()
       out:insert(blk)
     elseif blk.t == "Header" and blk.level == COURSE_LEVEL and h2 == "Courses" then
+      end_course()
       course = parse_course_heading(blk)
       course.rows = {}
+      course.id = blk.identifier
+      course.blocks = pandoc.Blocks({})
       courses[#courses + 1] = course
-      pending = nil
-      out:insert(decorate_heading(blk, course))
+      if is_latex then out:insert(decorate_heading(blk, course)) end
     elseif blk.t == "Header" and blk.level == NOTE_LEVEL then
       local t = stringify(blk.content)
       if t == "Selected student comments" then pending = "quotes"
       elseif t == "Sample materials" then pending = "materials"
       else pending = nil end
-      out:insert(blk)
+      if course and is_html then emit(note_title(blk.content)) else out:insert(blk) end
     elseif blk.t == "Table" and course and not course.table_seen then
       course.table_seen = true
-      out:insert(read_table(blk, course))
+      emit(read_table(blk, course))
       if is_html then
-        local card = project_card(course)
-        if card then out:insert(card) end
+        course.table_at = #course.blocks
+        course.project = project_row(course)
       end
     elseif blk.t == "BulletList" and pending == "quotes" and course then
-      out:extend(quotes_block(blk, course.inst.key))
+      for _, b in ipairs(quotes_block(blk, course.inst.key)) do emit(b) end
       pending = nil
     elseif blk.t == "BulletList" and pending == "materials" and is_html then
-      out:insert(materials_block(blk) or blk)
+      local materials = materials_block(blk)
+      if materials and course and course.project then
+        materials.content:insert(1, course.project)
+        course.project = nil
+      end
+      emit(materials or blk)
       pending = nil
     elseif blk.t == "BulletList" and h2 == "Teaching philosophy" and not tiles_done and is_html then
       local tiles = tiles_block(blk)
       out:insert(tiles or blk)
       tiles_done = tiles ~= nil
     else
-      out:insert(blk)
+      emit(blk)
     end
   end
+  end_course()
 
   -- Insert the chart first: it sits after the summary band's position.
   if courses_at then
