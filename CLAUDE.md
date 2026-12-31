@@ -112,7 +112,7 @@ courses/<course>.qmd            one course, all on one page
 courses/<course>-*.pdf          its syllabus and project slides, as-is
 ```
 
-- **Navbar: Home · Projects · Blog · Teaching ▾ · CV.** `Teaching` is a dropdown: the teaching portfolio, the course pages, a direct link to the AMS course explorer app (which also has a project page, `projects/ams-courses.qmd`), and the recommendation-letter instructions.
+- **Navbar: Home · Projects · Blog · Teaching ▾ · CV.** `Teaching` is a dropdown: the teaching portfolio, the course pages (labelled "Sample course pages", as is the listing's title, because they are demos and not working course sites), a direct link to the AMS course explorer app (which also has a project page, `projects/ams-courses.qmd`), and the recommendation-letter instructions.
 - **No sidebar for the blog, deliberately.** The index lists every post and every post has previous / all posts / next links, so a sidebar would duplicate them, and a hand-kept list rots. If one is ever wanted: Quarto rejects `auto:` globs combined with a `href:` on the same section.
 
 ### Course pages

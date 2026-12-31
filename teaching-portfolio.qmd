@@ -487,7 +487,7 @@ I have completed a Faculty Forward Fellowship and a certification course at the 
 
 ## Syllabi and sample materials
 
-Public copies of my recent course sites are collected on the [course pages](https://apurvanakade.github.io/courses/). Each keeps the syllabus, schedule and notes as students saw them; homework, quizzes and exams are not posted publicly.
+Public copies of my recent course sites are collected on the [sample course pages](https://apurvanakade.github.io/courses/). Each keeps the syllabus, schedule and notes as students saw them; homework, quizzes and exams are not posted publicly.
 
 - **Discrete Mathematics** (Fall 2026): [course page](https://apurvanakade.github.io/courses/discrete-math.html), [syllabus](https://apurvanakade.github.io/courses/discrete-math-syllabus.pdf) (PDF), [exam guides](https://apurvanakade.github.io/courses/discrete-math.html#what-each-exam-covers) with topics, policies and grading criteria
 - **Monte Carlo Methods** (Spring 2026): [course page](https://apurvanakade.github.io/courses/monte-carlo.html), [syllabus](https://apurvanakade.github.io/courses/monte-carlo-syllabus.pdf) (PDF), [final project](https://apurvanakade.github.io/courses/monte-carlo.html#final-project) with [guidelines](https://apurvanakade.github.io/courses/monte-carlo-final-project-guidelines.pdf) and [deliverables and assessment](https://apurvanakade.github.io/courses/monte-carlo-final-project-deliverables.pdf) (PDF slides)

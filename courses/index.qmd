@@ -1,5 +1,5 @@
 ---
-title: "Course Pages"
+title: "Sample course pages"
 description: "Public copies of the course websites for courses I have taught at Johns Hopkins."
 toc: false
 listing:
