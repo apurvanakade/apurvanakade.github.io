@@ -310,21 +310,36 @@ local function quotes_block(list, inst_key)
     end
     return out
   end
-  local cards = pandoc.Blocks({})
+  -- Two columns of cards, each card going to the shorter column so far, so
+  -- the columns end near the same height. (CSS multi-column fills in order
+  -- and left the second column much longer than the first.) A card's height
+  -- is estimated from its text: lines of about QUOTE_LINE characters, plus
+  -- its padding and term line, counted as QUOTE_EXTRA lines.
+  local QUOTE_LINE, QUOTE_EXTRA = 34, 3
+  local cols = { pandoc.Blocks({}), pandoc.Blocks({}) }
+  local height = { 0, 0 }
   for _, item in ipairs(list.content) do
     local before, quoted, term = split_quote(item)
+    local card
     if quoted then
       local para = pandoc.Inlines(before)
       para:extend(quoted.content)
-      cards:insert(pandoc.Div({
+      card = pandoc.Div({
         pandoc.Para(para),
         pandoc.Div(pandoc.Plain(pandoc.Str(term)), pandoc.Attr("", { "portfolio-quote__term" })),
-      }, pandoc.Attr("", { "portfolio-quote" })))
+      }, pandoc.Attr("", { "portfolio-quote" }))
     else
-      cards:insert(pandoc.Div(item, pandoc.Attr("", { "portfolio-quote" })))
+      card = pandoc.Div(item, pandoc.Attr("", { "portfolio-quote" }))
     end
+    local k = height[2] < height[1] and 2 or 1
+    cols[k]:insert(card)
+    height[k] = height[k] + math.ceil(#stringify(item) / QUOTE_LINE) + QUOTE_EXTRA
   end
-  return pandoc.Blocks({ pandoc.Div(cards, pandoc.Attr("", { "portfolio-quotes" })) })
+  local out = pandoc.Blocks({})
+  for k = 1, 2 do
+    if #cols[k] > 0 then out:insert(pandoc.Div(cols[k], pandoc.Attr("", { "portfolio-quotes__col" }))) end
+  end
+  return pandoc.Blocks({ pandoc.Div(out, pandoc.Attr("", { "portfolio-quotes" })) })
 end
 
 local function materials_block(list)

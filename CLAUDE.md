@@ -201,7 +201,7 @@ The layout, in PDF and HTML alike: a narrow bold label column on the left, entri
 - HTML and LaTeX:
   - a summary band above the first `##` (courses, students, universities, first year, median JHU instructor rating since `CURRENT_ROLE_START`);
   - a dot chart at the top of `## Courses` of every semester's instructor rating as a percentage of its scale, each institution with its own marker shape and labelled band. Its HTML hover tooltip is a small inline script, because an SVG `<title>` shows only after a second's rest and never on touch;
-  - quote cards from the comments list.
+  - quote cards from the comments list. In HTML they sit in two columns, and the filter puts each card in the shorter column so far (estimated from its text length), because CSS multi-column fills in order and left one column much longer.
 - HTML only:
   - **each course is a closed toggle**: the `####` and everything under it become a `<details class="portfolio-course">` whose row shows the name, the muted code and the years taught (read from its table). With 26 courses open the page ran to some twenty screens; closed, `## Courses` is a list a reader scans, opening the course they want;
   - a course's `#####` titles are small grey labels (`.portfolio-note`), not headings: a heading there would make Pandoc's `section-divs` open a `<section>` that runs past the `</details>`;
