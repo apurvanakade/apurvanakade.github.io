@@ -152,15 +152,26 @@ section#courses h3 { font-size: 1.15rem; margin: 2.25rem 0 0.6rem; }
 }
 
 /* -------------------------------------------------------- sample materials */
-/* One line per link: the link, then a muted note. No pills. */
-.portfolio-materials { display: flex; flex-direction: column; gap: 0.35rem; margin: 0.4rem 0 1.25rem; }
-.portfolio-material { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.8rem; }
+/* Ordinary links in two aligned columns, as on a course page: the link, then
+   its note in grey, so a long note wraps under itself. No pills, no arrows. */
+.portfolio-materials {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.4rem 1.25rem;
+  margin: 0.4rem 0 1.25rem;
+  font-size: 0.95rem;
+}
+.portfolio-material { display: contents; }
 .portfolio-material p { margin: 0; }
-.portfolio-link { font-size: 0.95rem; text-decoration: none; color: var(--vm-text); }
-.portfolio-link::after { content: " \2192"; color: var(--vm-text-soft); }
-.portfolio-link:hover,
-.portfolio-link:hover::after { color: var(--vm-accent); }
-.portfolio-material__desc { flex: 1 1 16rem; font-size: 0.88rem; color: var(--vm-text-soft); }
+.portfolio-material__desc { color: var(--vm-text-soft); }
+/* A link with no note takes the whole row. */
+.portfolio-material > :only-child { grid-column: 1 / -1; }
+@media (max-width: 575px) {
+  /* No room for two columns: the note sits under its link. */
+  .portfolio-materials { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .portfolio-material__desc { margin-bottom: 0.5rem; font-size: 0.88rem; }
+  .portfolio-material > p:only-child { margin-bottom: 0.5rem; }
+}
 
 /* ----------------------------------------------------------- quote cards */
 .portfolio-quotes { columns: 2 18rem; column-gap: 0.9rem; margin: 0.4rem 0 1.5rem; }

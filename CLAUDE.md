@@ -206,14 +206,14 @@ The layout, in PDF and HTML alike: a narrow bold label column on the left, entri
   - **each course is a closed toggle**: the `####` and everything under it become a `<details class="portfolio-course">` whose row shows the name, the muted code and the years taught (read from its table). With 26 courses open the page ran to some twenty screens; closed, `## Courses` is a list a reader scans, opening the course they want;
   - a course's `#####` titles are small grey labels (`.portfolio-note`), not headings: a heading there would make Pandoc's `section-divs` open a `<section>` that runs past the `</details>`;
   - rating bars in the tables;
-  - a list of arrowed links, each with a grey note, from `##### Sample materials`, led by a "Project page" link to the matching `projects/` page (`COURSE_PROJECTS`; the note is that page's `description:`). A course with a project page and no materials list gets a list of that one link;
+  - ordinary links in two aligned columns (link, then its grey note), as on a course page, from `##### Sample materials`, led by a "Project page" link to the matching `projects/` page (`COURSE_PROJECTS`; the note is that page's `description:`). A course with a project page and no materials list gets a list of that one link;
   - icon tiles from the first list in `## Teaching philosophy` whose items all open with a **bold label** (icons chosen by `TILE_ICONS`). The list has four items, by Apurva's choice: four tiles sit in one row of the 40rem column with a short note each ("instead of a few high-stakes exams"); a fifth item, or a much longer note, breaks the row or makes the tiles tall and narrow.
 - LaTeX only: an institution badge and muted code in each course heading (in HTML the `###` above already names the institution).
 
 **Styles**
 
 - **HTML: `_theme/portfolio.css`**, attached by the filter to this page alone as an HTML dependency.
-  - **As quiet as the home page and the blog**, by Apurva's choice (§7, "Minimal on purpose"): the 40rem column, arrowed links in place of pills, and ruleless course rows. **Three things stay boxed, also by Apurva's choice: the summary band, the philosophy tiles and the student-comment cards.** Without them the page read as a wall of text; do not unbox them, and do not box anything else.
+  - **As quiet as the home page and the blog**, by Apurva's choice (§7, "Minimal on purpose"): the 40rem column, ordinary links in place of pills, and ruleless course rows. **Three things stay boxed, also by Apurva's choice: the summary band, the philosophy tiles and the student-comment cards.** Without them the page read as a wall of text; do not unbox them, and do not box anything else.
   - **Every class the filter emits starts with `portfolio-`** (BEM-style parts, as in `portfolio-chart__tip`), so no Bootstrap, Quarto or mathviz (`vm-`, `ojs-`) rule can reach these elements, nor these rules theirs. Keep the prefix on any new class.
   - Course tables are wrapped in `div.portfolio-course__table` rather than given a class, because Quarto drops the classes of a table whose header holds a footnote; the wrapper also lets a table scroll sideways on a phone. A table's first column (the term) never wraps.
   - The `portfolio-inst-*` classes (on each course's `<details>` and on the chart's marks) set only custom properties, which the rating bars inherit.
