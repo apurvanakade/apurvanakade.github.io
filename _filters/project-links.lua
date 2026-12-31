@@ -4,7 +4,7 @@
   Builds a project page's chrome from its frontmatter, so the .qmd stays
   frontmatter + prose:
 
-      links:                      -> a row of pill buttons above the prose
+      links:                      -> a row of ordinary links above the prose
         - text: "Course notes"
           href: "https://..."
       embeds:                     -> live apps, each in an <iframe>

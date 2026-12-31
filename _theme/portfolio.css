@@ -1,11 +1,15 @@
 /* AI-owned: styles for teaching-portfolio.html only. See CLAUDE.md §4.
    Attached to that one page by _filters/portfolio.lua (an HTML dependency),
    so none of these rules reach any other page. Colours come from mathviz's --vm-*
-   tokens, plus the institution colours in _theme/base.scss. */
+   tokens, plus the institution colours in _theme/base.scss.
 
-/* These classes sit on course headings, and Pandoc's section-divs copies
-   them onto the wrapping <section>. They therefore set custom properties
-   only, never a visible style, so the whole course section inherits them. */
+   The page is kept quiet, like the home page and the blog, with three
+   exceptions Apurva asked for: the summary band, the philosophy tiles and the
+   student comments are boxed cards, so the page is not a wall of text. Nothing else has a
+   box, border, pill or fill at rest. */
+
+/* These classes sit on each course's <details> and on the chart's marks.
+   They set custom properties only, which the rating bars inside inherit. */
 .portfolio-inst-jhu   { --inst: var(--inst-jhu);   --chip-bg: var(--chip-jhu-bg); --chip-fg: var(--chip-jhu-fg); }
 .portfolio-inst-nw    { --inst: var(--inst-nw);    --chip-bg: var(--chip-nw-bg);  --chip-fg: var(--chip-nw-fg); }
 .portfolio-inst-uwo   { --inst: var(--inst-uwo);   --chip-bg: var(--chip-uwo-bg); --chip-fg: var(--chip-uwo-fg); }
@@ -15,7 +19,7 @@
 /* ------------------------------------------------------------ summary band */
 .portfolio-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
   gap: 0.75rem;
   margin: 0.5rem 0 2.5rem;
 }
@@ -24,13 +28,13 @@
   border: 1px solid var(--vm-border);
   border-top: 3px solid var(--vm-accent);
   border-radius: 8px;
-  padding: 0.8rem 0.9rem 0.75rem;
+  padding: 0.8rem 0.75rem 0.75rem;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
 }
 .portfolio-stat__value {
-  font-size: 1.7rem;
+  font-size: 1.5rem;
   font-weight: 300;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -42,7 +46,7 @@
 /* ----------------------------------------------------- philosophy tiles */
 .portfolio-tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
   gap: 0.75rem;
   margin: 1.25rem 0 1.5rem;
 }
@@ -50,7 +54,7 @@
   background: var(--vm-bg);
   border: 1px solid var(--vm-border);
   border-radius: 8px;
-  padding: 0.85rem 0.9rem;
+  padding: 0.85rem 0.8rem;
 }
 .portfolio-tile .bi {
   display: inline-grid;
@@ -62,8 +66,10 @@
   background: color-mix(in srgb, var(--vm-accent) 12%, transparent);
   margin-bottom: 0.55rem;
 }
-.portfolio-tile__label { font-weight: 600; font-size: 0.92rem; line-height: 1.3; margin-bottom: 0.25rem; }
-.portfolio-tile__desc { font-size: 0.84rem; line-height: 1.45; color: var(--vm-text-soft); }
+/* Four tiles fit one row of the 40rem column with a line of note each; a
+   fifth would not, at a readable size. */
+.portfolio-tile__label { font-weight: 600; font-size: 0.88rem; line-height: 1.3; margin-bottom: 0.25rem; }
+.portfolio-tile__desc { font-size: 0.82rem; line-height: 1.45; color: var(--vm-text-soft); text-wrap: balance; }
 .portfolio-tile p { margin: 0; }
 
 /* ----------------------------------------------------------- rating chart */
@@ -86,41 +92,55 @@
 .portfolio-chart__plot .portfolio-chart__point { cursor: default; }
 .portfolio-chart__plot .portfolio-chart__point:hover .portfolio-chart__mark { transform: scale(1.5); }
 
-/* ------------------------------------------------------- course headings */
-/* Under Courses: h3 an institution, h4 a course, h5 a course's notes. The
-   theme sets h5 above h4, so the three are sized here to keep that order. */
-section#courses h3 { font-size: 1.35rem; }
-h4.portfolio-course { font-size: 1.2rem; }
-section.portfolio-course h5 { font-size: 1.05rem; }
-h4.portfolio-course { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.55rem; }
-h4.portfolio-course .portfolio-course__badge {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1;
-  padding: 0.3em 0.6em;
-  border-radius: 999px;
-  background: var(--chip-bg);
-  color: var(--chip-fg);
-  position: relative;
-  top: -0.12em;
+/* ---------------------------------------------------------------- courses */
+/* Under Courses each h3 is an institution, and each course a closed toggle:
+   one ruleless row (name, code, years) until a reader opens it. */
+section#courses h3 { font-size: 1.15rem; margin: 2.25rem 0 0.6rem; }
+.portfolio-course { margin: 0; }
+.portfolio-course > summary {
+  color: var(--vm-text);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+  padding: 0.3rem 0;
+  cursor: pointer;
+  list-style: none;
 }
-h4.portfolio-course .portfolio-course__code {
-  font-size: 0.8rem;
-  font-weight: 400;
+.portfolio-course > summary::-webkit-details-marker { display: none; }
+.portfolio-course > summary::before {
+  content: "+";
+  flex: none;
+  width: 1ch;
+  color: var(--vm-text-soft);
+}
+.portfolio-course[open] > summary::before { content: "\2212"; }
+.portfolio-course > summary:hover .portfolio-course__name,
+.portfolio-course > summary:hover::before { color: var(--vm-accent); }
+.portfolio-course__code,
+.portfolio-course__years {
+  font-size: 0.82rem;
   color: var(--vm-text-soft);
   font-variant-numeric: tabular-nums;
 }
-/* The table of contents shows course names only. Pandoc copies a heading's
-   inlines into the TOC, so the badge and code are hidden there. */
-#TOC .portfolio-course__badge,
-#TOC .portfolio-course__code { display: none; }
+.portfolio-course__years { margin-left: auto; }
+/* Contents line up with the row's text, past the +/− marker. */
+.portfolio-course > :not(summary) { margin-left: calc(1ch + 0.6rem); }
+.portfolio-course[open] { padding-bottom: 1.5rem; }
+.portfolio-course[open] > summary { margin-bottom: 0.5rem; }
+.portfolio-course[open] > summary .portfolio-course__name { font-weight: 500; }
+.portfolio-course > :last-child { margin-bottom: 0; }
+/* A note's title ("Sample materials", "2025", "Selected student comments"). */
+.portfolio-note { font-size: 0.88rem; font-weight: 500; color: var(--vm-text-soft); margin: 1.25rem 0 0.4rem; }
+.portfolio-course ul { font-size: 0.95rem; }
 
 /* ---------------------------------------------------------- course tables */
 .portfolio-course__table { overflow-x: auto; margin-bottom: 1rem; }
 /* The tinted header row is the site-wide table style in _theme/base.scss. */
 .portfolio-course__table table { font-size: 0.9rem; margin-bottom: 0; }
 .portfolio-course__table thead th { font-size: 0.8rem; }
+/* A term ("Spring 2027") stays on one line in the 40rem column. */
+.portfolio-course__table td:first-child { white-space: nowrap; }
 /* A thin bar under each rating, filled to the rating's share of its scale. */
 .portfolio-course__table .portfolio-course__rating {
   display: inline-block;
@@ -131,46 +151,46 @@ h4.portfolio-course .portfolio-course__code {
     linear-gradient(var(--vm-border), var(--vm-border)) left bottom / 100% 3px no-repeat;
 }
 
-/* ---------------------------------------------------- project link cards */
-.portfolio-project {
-  display: flex;
-  gap: 0.9rem;
-  align-items: center;
-  margin: 0.25rem 0 1.25rem;
-  padding: 0.55rem;
-  max-width: 32rem;
-  background: var(--vm-bg);
-  border: 1px solid var(--vm-border);
-  border-radius: 8px;
-  color: inherit;
-  text-decoration: none;
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
-}
-.portfolio-project:hover { transform: translateY(-2px); box-shadow: 0 6px 18px var(--vm-shadow-color); }
-.portfolio-project img {
-  flex: 0 0 6.5rem;
-  width: 6.5rem; height: 4.3rem;
-  object-fit: cover;
-  border-radius: 5px;
-  background: var(--vm-surface);
-}
-.portfolio-project__body { display: flex; flex-direction: column; min-width: 0; }
-.portfolio-project__eyebrow { font-size: 0.72rem; color: var(--vm-text-soft); }
-.portfolio-project__title { font-weight: 600; font-size: 0.95rem; line-height: 1.3; }
-.portfolio-project:hover .portfolio-project__title { color: var(--vm-accent); }
-.portfolio-project__desc { font-size: 0.82rem; line-height: 1.4; color: var(--vm-text-soft); }
-
 /* -------------------------------------------------------- sample materials */
-.portfolio-materials { display: flex; flex-direction: column; gap: 0.7rem; margin: 0.4rem 0 1.25rem; }
-.portfolio-material { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; }
+/* Ordinary links in two aligned columns, as on a course page: the link, then
+   its note in grey, so a long note wraps under itself. No pills, no arrows. */
+.portfolio-materials {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.4rem 1.25rem;
+  margin: 0.4rem 0 1.25rem;
+  font-size: 0.95rem;
+}
+.portfolio-material { display: contents; }
 .portfolio-material p { margin: 0; }
-.portfolio-material .project-link { display: inline-block; white-space: nowrap; }
-.portfolio-material__desc { flex: 1 1 16rem; font-size: 0.88rem; color: var(--vm-text-soft); }
+.portfolio-material__desc { color: var(--vm-text-soft); }
+/* A link with no note takes the whole row. */
+.portfolio-material > :only-child { grid-column: 1 / -1; }
+@media (max-width: 575px) {
+  /* No room for two columns: the note sits under its link. */
+  .portfolio-materials { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .portfolio-material__desc { margin-bottom: 0.5rem; font-size: 0.88rem; }
+  .portfolio-material > p:only-child { margin-bottom: 0.5rem; }
+}
 
 /* ----------------------------------------------------------- quote cards */
-.portfolio-quotes { columns: 2 18rem; column-gap: 0.9rem; margin: 0.4rem 0 1.5rem; }
+/* Two columns the filter fills to near-equal heights; a lone quote spans
+   the row. On a phone the columns dissolve into one stack, ordered by each
+   card's inline `order` (its place in the list), so the quotes read in
+   their written order. */
+.portfolio-quotes {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0 0.9rem;
+  align-items: start;
+  margin: 0.4rem 0 1.5rem;
+}
+@media (max-width: 575px) {
+  .portfolio-quotes { display: flex; flex-direction: column; }
+  .portfolio-quotes__col { display: contents; }
+}
 .portfolio-quote {
-  break-inside: avoid;
   position: relative;
   margin: 0 0 0.9rem;
   padding: 0.85rem 1rem 0.75rem 2.4rem;

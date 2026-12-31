@@ -28,7 +28,7 @@ website:
         menu:
           - text: Teaching portfolio
             href: teaching-portfolio.qmd
-          - text: Course pages
+          - text: Sample course pages
             href: courses/index.qmd
           - text: AMS course explorer
             href: https://apurvanakade.github.io/AMS-courses/
