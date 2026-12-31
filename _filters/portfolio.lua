@@ -17,7 +17,8 @@
     one (HTML);
   - the list under `##### Selected student comments` becomes quote cards;
   - the first bullet list in `## Teaching philosophy` whose items all start
-    with **bold label** becomes a row of icon tiles (HTML).
+    with **bold label** becomes a row of icon tiles, each showing the label
+    alone with the rest of the item as its tooltip (HTML).
 
   The page is kept quiet: only the summary band, the tiles and the quote
   cards are boxed.
@@ -375,8 +376,8 @@ local function tiles_block(list)
     tiles:insert(pandoc.Div({
       pandoc.RawBlock("html", '<i class="bi ' .. icon .. '" aria-hidden="true"></i>'),
       pandoc.Div(pandoc.Plain(label.content), pandoc.Attr("", { "portfolio-tile__label" })),
-      pandoc.Div(pandoc.Plain(desc), pandoc.Attr("", { "portfolio-tile__desc" })),
-    }, pandoc.Attr("", { "portfolio-tile" })))
+      -- The tile shows the label alone; the rest of the item is its tooltip.
+    }, pandoc.Attr("", { "portfolio-tile" }, { title = stringify(desc) })))
   end
   return pandoc.Div(tiles, pandoc.Attr("", { "portfolio-tiles" }))
 end
@@ -421,7 +422,8 @@ local function summarise(courses)
       or (values[n / 2] + values[n / 2 + 1]) / 2
     stats[#stats + 1] = {
       value = fmt(median) .. " / " .. recent[1].scale,
-      label = "median JHU instructor rating, " .. CURRENT_ROLE_START .. "-" .. tostring(last):sub(3),
+      -- HTML: a non-breaking hyphen, so the narrow box never ends a line on "2023-".
+      label = "median JHU instructor rating, " .. CURRENT_ROLE_START .. (is_html and "\u{2011}" or "-") .. tostring(last):sub(3),
     }
   end
   return stats
