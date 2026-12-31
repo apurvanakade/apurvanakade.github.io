@@ -15,12 +15,12 @@
   - the list under `##### Sample materials` becomes a list of links, each
     with a muted note, led by the course's page under projects/ when it has
     one (HTML);
-  - the list under `##### Selected student comments` becomes quotes;
+  - the list under `##### Selected student comments` becomes quote cards;
   - the first bullet list in `## Teaching philosophy` whose items all start
-    with **bold label** becomes a row of label-and-note tiles (HTML).
+    with **bold label** becomes a row of icon tiles (HTML).
 
-  The page is kept quiet: nothing the filter builds has a box, border or
-  icon at rest.
+  The page is kept quiet: only the summary band, the tiles and the quote
+  cards are boxed.
 
   HTML styles live in _theme/portfolio.css, attached to this page only;
   LaTeX environments and colours live in _includes/portfolio-preamble.tex.
@@ -59,6 +59,15 @@ local COURSE_PROJECTS = {
   ["honors single variable calculus"] = "honors-single-variable-calculus",
   ["symmetries and polynomials"] = "symmetries-and-polynomials",
   ["hitchhiker s guide to algebraic topology"] = "hitchhikers-guide-algebraic-topology",
+}
+
+-- Bootstrap Icons for the philosophy tiles, chosen by a word in the label.
+local TILE_ICONS = {
+  { "resubmi", "bi-arrow-repeat" },
+  { "assess",  "bi-ui-checks" },
+  { "online",  "bi-code-slash" },
+  { "project", "bi-easel" },
+  { " ai ",    "bi-stars" },
 }
 
 -- Fraction of the calendar year at which each kind of term sits on the chart.
@@ -358,7 +367,13 @@ local function tiles_block(list)
       if desc[1].text == "" then desc:remove(1) end
     end
     while desc[1] and desc[1].t == "Space" do desc:remove(1) end
+    local icon = "bi-lightbulb"
+    local key = " " .. normalise(stringify(label)) .. " "
+    for _, pair in ipairs(TILE_ICONS) do
+      if key:find(pair[1], 1, true) then icon = pair[2]; break end
+    end
     tiles:insert(pandoc.Div({
+      pandoc.RawBlock("html", '<i class="bi ' .. icon .. '" aria-hidden="true"></i>'),
       pandoc.Div(pandoc.Plain(label.content), pandoc.Attr("", { "portfolio-tile__label" })),
       pandoc.Div(pandoc.Plain(desc), pandoc.Attr("", { "portfolio-tile__desc" })),
     }, pandoc.Attr("", { "portfolio-tile" })))

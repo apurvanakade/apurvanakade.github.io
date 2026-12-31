@@ -3,8 +3,10 @@
    so none of these rules reach any other page. Colours come from mathviz's --vm-*
    tokens, plus the institution colours in _theme/base.scss.
 
-   The page is as quiet as the home page and the blog: nothing here has a
-   box, border, fill or icon at rest. Numbers and labels are set as text. */
+   The page is kept quiet, like the home page and the blog, with two
+   exceptions Apurva asked for: the summary band, the philosophy tiles and the
+   student comments are boxed cards, so the page is not a wall of text. Nothing else has a
+   box, border, pill or fill at rest. */
 
 /* These classes sit on each course's <details> and on the chart's marks.
    They set custom properties only, which the rating bars inside inherit. */
@@ -16,17 +18,26 @@
 
 /* ------------------------------------------------------------ summary band */
 .portfolio-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 2.25rem;
-  margin: 0.25rem 0 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.75rem;
+  margin: 0.5rem 0 2.5rem;
 }
-.portfolio-stat { display: flex; flex-direction: column; gap: 0.1rem; max-width: 9rem; }
+.portfolio-stat {
+  background: var(--vm-bg);
+  border: 1px solid var(--vm-border);
+  border-top: 3px solid var(--vm-accent);
+  border-radius: 8px;
+  padding: 0.8rem 0.9rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
 .portfolio-stat__value {
-  font-size: 1.5rem;
+  font-size: 1.7rem;
   font-weight: 300;
   letter-spacing: -0.02em;
-  line-height: 1.15;
+  line-height: 1.1;
   color: var(--vm-text);
   font-variant-numeric: tabular-nums;
 }
@@ -35,12 +46,28 @@
 /* ----------------------------------------------------- philosophy tiles */
 .portfolio-tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: 1rem 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.75rem;
   margin: 1.25rem 0 1.5rem;
 }
-.portfolio-tile__label { font-weight: 500; font-size: 0.95rem; line-height: 1.35; }
-.portfolio-tile__desc { font-size: 0.88rem; line-height: 1.45; color: var(--vm-text-soft); }
+.portfolio-tile {
+  background: var(--vm-bg);
+  border: 1px solid var(--vm-border);
+  border-radius: 8px;
+  padding: 0.85rem 0.9rem;
+}
+.portfolio-tile .bi {
+  display: inline-grid;
+  place-items: center;
+  width: 2.1rem; height: 2.1rem;
+  border-radius: 50%;
+  font-size: 1.05rem;
+  color: var(--vm-accent);
+  background: color-mix(in srgb, var(--vm-accent) 12%, transparent);
+  margin-bottom: 0.55rem;
+}
+.portfolio-tile__label { font-weight: 600; font-size: 0.92rem; line-height: 1.3; margin-bottom: 0.25rem; }
+.portfolio-tile__desc { font-size: 0.84rem; line-height: 1.45; color: var(--vm-text-soft); }
 .portfolio-tile p { margin: 0; }
 
 /* ----------------------------------------------------------- rating chart */
@@ -110,7 +137,7 @@ section#courses h3 { font-size: 1.15rem; margin: 2.25rem 0 0.6rem; }
 /* The tinted header row is the site-wide table style in _theme/base.scss. */
 .portfolio-course__table table { font-size: 0.9rem; margin-bottom: 0; }
 .portfolio-course__table thead th { font-size: 0.8rem; }
-/* A term ("Spring 2027") stays on one line in the 40rem column. */
+/* A term ("Spring 2027") stays on one line. */
 .portfolio-course__table td:first-child { white-space: nowrap; }
 /* A thin bar under each rating, filled to the rating's share of its scale. */
 .portfolio-course__table .portfolio-course__rating {
@@ -133,13 +160,37 @@ section#courses h3 { font-size: 1.15rem; margin: 2.25rem 0 0.6rem; }
 .portfolio-link:hover::after { color: var(--vm-accent); }
 .portfolio-material__desc { flex: 1 1 16rem; font-size: 0.88rem; color: var(--vm-text-soft); }
 
-/* ----------------------------------------------------------------- quotes */
-.portfolio-quotes { margin: 0.4rem 0 1.5rem; }
-.portfolio-quote { margin: 0 0 0.9rem; font-size: 0.95rem; line-height: 1.55; }
+/* ----------------------------------------------------------- quote cards */
+.portfolio-quotes { columns: 2 18rem; column-gap: 0.9rem; margin: 0.4rem 0 1.5rem; }
+.portfolio-quote {
+  break-inside: avoid;
+  position: relative;
+  margin: 0 0 0.9rem;
+  padding: 0.85rem 1rem 0.75rem 2.4rem;
+  background: var(--vm-bg);
+  border: 1px solid var(--vm-border);
+  border-left: 3px solid var(--inst, var(--vm-accent));
+  border-radius: 6px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.portfolio-quote::before {
+  content: "\201C";
+  position: absolute;
+  left: 0.6rem; top: 0.2rem;
+  font-size: 2.4rem;
+  line-height: 1;
+  font-weight: 600;
+  color: var(--inst, var(--vm-accent));
+  opacity: 0.55;
+}
 .portfolio-quote p { margin: 0; }
-.portfolio-quote > p::before { content: "\201C"; }
-.portfolio-quote > p::after { content: "\201D"; }
-.portfolio-quote__term { font-size: 0.8rem; color: var(--vm-text-soft); }
+.portfolio-quote__term { margin-top: 0.4rem; font-size: 0.76rem; color: var(--vm-text-soft); }
+
+@media (max-width: 575px) {
+  .portfolio-stats { grid-template-columns: 1fr 1fr; }
+  .portfolio-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 
 /* Chart tooltip, positioned by the script the filter emits with the chart. */
 .portfolio-chart { position: relative; }

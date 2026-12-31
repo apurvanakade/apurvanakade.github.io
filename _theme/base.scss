@@ -27,8 +27,11 @@ $headings-font-family:   $font-family-sans-serif !default;
 
 // A narrow reading column (about 70 characters).
 main.content { max-width: 40rem; }
-// The CV keeps the old 50rem: its label, entry and year columns need it.
-main.content:has(.cv-section) { max-width: 50rem; }
+// Two pages built from wide parts keep 50rem: the CV's label, entry and year
+// columns, and the portfolio's five-across summary band and tiles, its
+// two-column quote cards and its six-column tables.
+main.content:has(.cv-section),
+main.content:has(.portfolio-stats) { max-width: 50rem; }
 .page-layout-full main.content, main.content.page-columns { max-width: none; }
 
 // --------------------------------------------------------------- home page
