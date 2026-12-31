@@ -54,7 +54,7 @@
   background: var(--vm-bg);
   border: 1px solid var(--vm-border);
   border-radius: 8px;
-  padding: 0.8rem 0.6rem;
+  padding: 0.85rem 0.8rem;
 }
 .portfolio-tile .bi {
   display: inline-grid;
@@ -66,9 +66,10 @@
   background: color-mix(in srgb, var(--vm-accent) 12%, transparent);
   margin-bottom: 0.55rem;
 }
-/* A tile is its icon and label; the item's note is the tile's tooltip. Five
-   fit one row of the 40rem column. */
-.portfolio-tile__label { font-weight: 600; font-size: 0.82rem; line-height: 1.3; }
+/* Four tiles fit one row of the 40rem column with a line of note each; a
+   fifth would not, at a readable size. */
+.portfolio-tile__label { font-weight: 600; font-size: 0.88rem; line-height: 1.3; margin-bottom: 0.25rem; }
+.portfolio-tile__desc { font-size: 0.82rem; line-height: 1.45; color: var(--vm-text-soft); text-wrap: balance; }
 .portfolio-tile p { margin: 0; }
 
 /* ----------------------------------------------------------- rating chart */

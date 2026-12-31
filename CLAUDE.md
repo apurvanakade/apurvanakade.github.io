@@ -207,7 +207,7 @@ The layout, in PDF and HTML alike: a narrow bold label column on the left, entri
   - a course's `#####` titles are small grey labels (`.portfolio-note`), not headings: a heading there would make Pandoc's `section-divs` open a `<section>` that runs past the `</details>`;
   - rating bars in the tables;
   - a list of arrowed links, each with a grey note, from `##### Sample materials`, led by a "Project page" link to the matching `projects/` page (`COURSE_PROJECTS`; the note is that page's `description:`). A course with a project page and no materials list gets a list of that one link;
-  - icon tiles from the first list in `## Teaching philosophy` whose items all open with a **bold label** (icons chosen by `TILE_ICONS`). A tile shows the icon and label only, by Apurva's choice, so five fit one row of the 40rem column; the rest of the item is the tile's tooltip, and the PDF keeps the list whole.
+  - icon tiles from the first list in `## Teaching philosophy` whose items all open with a **bold label** (icons chosen by `TILE_ICONS`). The list has four items, by Apurva's choice: four tiles sit in one row of the 40rem column with a short note each ("instead of a few high-stakes exams"); a fifth item, or a much longer note, breaks the row or makes the tiles tall and narrow.
 - LaTeX only: an institution badge and muted code in each course heading (in HTML the `###` above already names the institution).
 
 **Styles**

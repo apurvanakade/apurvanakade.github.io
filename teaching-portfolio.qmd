@@ -41,8 +41,7 @@ Here is everything that keeps showing up in my courses; the course-by-course det
 - **Resubmissions**: revise your work and earn back lost points
 - **Frequent, small assessments** instead of a few high-stakes exams
 - **Online-first materials** with code built right in
-- **Final projects** in upper-level courses, where you choose what to explore and get to show off what you can do
-- **AI-aware design**: less time on what AI already does well, and more on using AI to help you learn
+- **Final projects** in upper-level courses, where you choose what to explore
 
 ## Courses
 
