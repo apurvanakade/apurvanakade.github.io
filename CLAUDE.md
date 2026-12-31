@@ -260,7 +260,7 @@ Prose.
 
 **The page** is built by `_filters/project-links.lua`; project files carry no markup.
 
-- `links:` becomes a row of pill buttons.
+- `links:` becomes a wrapping row of ordinary links (no pills or arrows, as on the course pages).
 - **The lead**, under the buttons, is the first embed, or else the first screenshot. Everything else follows the prose: embeds one per row, then screenshots in a two-column grid (one alone spans the column).
 - A page with neither uses its cover as the lead when the cover is a PNG (a screenshot or figure from the project itself). An SVG cover is card art for the listing and would only repeat the title, so those pages show no image.
 - `projects/_metadata.yml` applies the filter and shared settings to the directory, and adds:

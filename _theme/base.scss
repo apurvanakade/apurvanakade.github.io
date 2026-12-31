@@ -285,7 +285,7 @@ body.quarto-dark .quarto-grid-item:hover .listing-categories .listing-category.i
 
 // Teaching: one row per term, a chip per course (compact_teaching in cv.lua).
 .cv-portfolio-link { margin: 0 0 1rem; }
-.cv-portfolio-link .project-link { display: inline-block; font-size: 0.85rem; }
+.cv-portfolio-link .project-link { font-size: 0.85rem; }
 .cv-term {
   display: grid;
   grid-template-columns: 7.5rem minmax(0, 1fr);
@@ -348,24 +348,15 @@ h2.cv-anchor {
 }
 
 // ------------------------------------------------------------ project pages
+// `links:` as ordinary links in one wrapping row, like a course page's top
+// links: no pills, no arrows. The CV's link to the teaching portfolio carries
+// the same class.
 .project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.35rem 1.5rem;
   margin: 0 0 2rem;
 }
-.project-link {
-  font-size: 0.9rem;
-  font-weight: 400;
-  text-decoration: none;
-  padding: 0.35rem 0.85rem;
-  border: 1px solid var(--vm-border);
-  border-radius: 999px;
-  color: var(--vm-text);
-  transition: border-color 0.15s ease, color 0.15s ease;
-}
-.project-link:hover { border-color: var(--vm-accent); color: var(--vm-accent); }
-.project-link::after { content: " \2192"; }
 
 // Screenshots (from `screenshots:` or a PNG cover, by project-links.lua): the
 // lead one under the link buttons, the rest in a grid after the prose. A thin
