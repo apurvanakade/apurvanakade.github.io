@@ -135,7 +135,7 @@ courses/<course>-*.pdf          its syllabus and project slides, as-is
 **`_filters/course-page.lua`** (applied by `courses/_metadata.yml`) turns these shapes into page furniture:
 
 - Each `###` and what follows it, up to the next `##` or `###`: a closed `<details class="course-fold">` keeping the heading's id, shown as one ruleless "+" row. The toggles' headings are no longer headings, so `courses/_metadata.yml` sets `toc-depth: 2`.
-- The bullet list before the first `##`, and any later list whose items are each a single link: plain arrowed links (`.course-link`), in a row when no item has a note, else one per line with the note beside it in grey.
+- The bullet list before the first `##`, and any later list whose items are each a single link: ordinary links, in a row when no item has a note, else two aligned columns (link, then its note in grey), so a long note wraps under itself; on a phone the note sits under its link.
 - A table whose first column is "Project", with a "Description" column: a stack of title, description and, for every other column, a muted line labelled with its header.
 - A bullet list or idea stack of more than 8 items outside a toggle: its first 6, the rest in a `<details class="course-more">` (styled with the CV's `.cv-more`).
 - A table whose first column is "Exam", with a "Date" column: one unboxed date per exam, in a row ("Monday, October 5" is split into weekday, month and day).

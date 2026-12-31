@@ -11,9 +11,9 @@
       closed <details> toggle whose summary is the heading (exam-by-exam
       topics, policies, project rubrics, student projects by term);
     * the bullet list before the first `##` (Syllabus, notes, exams...), and
-      any later list whose items are each a single link: plain arrowed
-      links, in one row when no item has a note, else one per line with the
-      text after the link as a muted note;
+      any later list whose items are each a single link: ordinary links, in
+      one row when no item has a note, else two aligned columns, each link
+      with the text after it as a muted note;
     * a table whose first column is "Project" and which has a "Description"
       column (project ideas): a stack of title, description and course
       connection, which reads better than three cramped columns;

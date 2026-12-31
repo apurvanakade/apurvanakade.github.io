@@ -451,20 +451,29 @@ body.course-page #title-block-header.quarto-title-block .quarto-title-meta { dis
 // Course pages are as quiet as the home page and the blog: nothing the filter
 // (_filters/course-page.lua) builds has a box, border or fill at rest.
 
-// The links under a course's title (and any all-links list): plain arrowed
-// links, in one wrapping row when no item has a note, else one per line with
-// the note beside it.
-.course-links { display: flex; gap: 0.35rem 1.5rem; margin: 0.25rem 0 1.75rem; }
-.course-links--row { flex-wrap: wrap; }
-.course-links--noted { flex-direction: column; }
-.course-links__item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.8rem; }
-.course-links__item > p { margin: 0; }
-.course-link { text-decoration: none; color: var(--vm-text); }
-.course-link::after { content: " \2192"; color: var(--vm-text-soft); }
-.course-link:hover,
-.course-link:hover::after { color: var(--vm-accent); }
-.course-links__desc { flex: 1 1 16rem; font-size: 0.9rem; color: var(--vm-text-soft); }
+// The links under a course's title (and any all-links list), as ordinary
+// links. With notes: two aligned columns, the link and then its note in grey
+// at the body size, so a long note wraps under itself and not under the link.
+// Without: one wrapping row.
+.course-links { margin: 0.25rem 0 1.75rem; }
+.course-links--row { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; }
+.course-links--noted {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.4rem 1.25rem;
+}
+.course-links--noted > .course-links__item { display: contents; }
+.course-links__item > p,
 .course-links__desc p { margin: 0; }
+.course-links__desc { color: var(--vm-text-soft); }
+// An item with no note, or no link, takes the whole row.
+.course-links--noted > .course-links__item > :only-child { grid-column: 1 / -1; }
+@media (max-width: 575.98px) {
+  // No room for two columns: the note sits under its link.
+  .course-links--noted { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .course-links--noted .course-links__desc { margin-bottom: 0.5rem; font-size: 0.9rem; }
+  .course-links--noted > .course-links__item > p:only-child { margin-bottom: 0.5rem; }
+}
 
 // Each `###` is a closed toggle with the heading as its summary, so a long
 // page reads as its `##` outline until a reader opens what they want: one
