@@ -1,0 +1,9 @@
+---
+title: "Tehanu"
+description: ""
+date: 2027-01-01
+author: Apurva Nakade
+categories: [life]   # exactly one of: math, teaching, AI, life
+---
+
+Now that it's the end of the year, I was looking at the books I have in my physical and digital (goodreads)[goodreads.com/apurva_n] shelf. I rad a lot of sci-fi and some fantasy books. My most read authors are Isaac Asimov, Neil Gaiman, and to my pleasant surprise, Ursula Le Guin.
