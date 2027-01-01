@@ -1,23 +1,30 @@
 ---
 title: "Tehanu"
-description: ""
+description: "What the fourth Earthsea book finally showed me about Ursula Le Guin."
 date: 2027-01-01
 author: Apurva Nakade
 categories: [life]   # exactly one of: math, teaching, AI, life
+image: "images/tehanu-cover.webp"
 ---
 
-Now that it's the end of the year, I was looking at the books I read in my physical and digital (goodreads)[goodreads.com/apurva_n] shelf this year. I rad a lot of sci-fi and some fantasy books. My most read authors are Isaac Asimov, Neil Gaiman, and to my pleasant surprise, Ursula Le Guin. 
+I don't really like Ursula Le Guin's books. Or at least I thought so - because when I looked back over my physical and digital ([Goodreads](https://www.goodreads.com/apurva_n)) shelves at the end of the year, there she was among my three most read authors, next to Isaac Asimov and Neil Gaiman.
 
-I don't really like her books that much, nowhere close to the other two. I don't feel elated or excited as I read them and they are anything but page turners (with the exception of the EarthSea Chronicles perhaps) and yet I keep coming back to her books. 
+I don't enjoy her nearly as much as the other two. I don't feel elated or excited as I read her, and most of her books are anything but page turners. Still, I keep coming back.
 
-I read Left Hand of Darkness a while back and didn't quite get it then. Even now I'm not sure what the big fuss was about. The Dispossessed I found intriguing, though not fun to read. It was an easier read with a clearer world and an easier to understand world but I still did not understand what the fuss was about.
+I read *The Left Hand of Darkness* a while back and didn't quite get it. Even now I'm not sure what the big fuss is about. *The Dispossessed* was an easier read, with a clearer world, and I found it intriguing, though not fun. I still couldn't see what made it a classic.
 
-And then I read (heard?) The Ones Who Walk Away from Omelas. This story finally got to me. The raw, unadulterated suffering and pain in this book is jarring - not for the weak hearted (Cormac McCarthy would be proud). If you think you have a firm understanding of your own moral standing read this book. It will leave you unsettled, if not demoralized.
+And then I read (heard?) "The Ones Who Walk Away from Omelas". This one got to me. It is only a few pages long and almost gentle in the telling: a happy city, and one child whose misery pays for it. If you think you have a firm understanding of your own moral standing, read this story. It will leave you unsettled, if not demoralized. After Omelas, I got curious about Le Guin. It felt like she had something important to say in her books that I couldn't get.
 
-This year I read the five books in the Earthsea "Trilogy". Now these books are page turners. You can see the clear precursors to Harry Potter. It made me feel like a child again - yes, I read Harry Potter books as they were coming out (I'm a lucky bastard). By the third book I was deeply in love with the world of Earthsea and Ged's journey through his life and the land of death. The third book is so beautifully written that it felt like a crime to have written more books in the world after that. 
+This year I read the five books of the Earthsea "Trilogy", which began as three books and kept growing. Now these books are page turners. You can see the clear precursors to Harry Potter. They made me feel like a child again. Yes, I read the Harry Potter books as they were coming out (I'm a lucky bastard). By the third book I was deeply in love with the world of Earthsea and with Ged's journey through his life and the land of death. It is so beautifully written that it felt like a crime to have written anything more in that world.
 
-And yet, against my own advice, I read the fourth book - and am I glad I did. In sharp contrast to the first three books, the third books is written from the point of view of not Ged but the namesake Tehanu. And from Tehanu's perspective, this world of wizards and power and money is just child's play, a distraction that men need to fill in the void in their empty lives. She choses a life of peace and cares about nothing more than the everyday pleasures and her scorched child.
+And yet, against my own advice, I read the fourth book -- and am I glad I did. Unlike the first and third books, it is written from the point of view of not Ged but Tenar, whom we met as a girl in the second. She has chosen a life of peace, and cares about nothing more than the everyday pleasures and her burned child, the namesake Tehanu.
 
-I think I finally get what Le Guin has been trying to say in her books. She is trying to show me a world through her eyes. A perspective of a woman in Tehanu, of a genderless people in Left Hand of Darkness, and how it is impossible for me to ever understand these. I am not meant to understand these novels at all but to just understand that there are things I can never understand. To know that the world does not appear to others the way it does to me. 
+![The first edition cover of *Tehanu* (1990).](images/tehanu-cover.webp){width="35%" fig-align="center"}
 
-Fortuitously, just yesterday I found Left Hand of Darkness in a free library. This is a sign (I believe in letting life show me the way - for another time) that I'm ready to read it again and see what Le Guin has to show me, this time with wiser eyes.
+*Tehanu* has no quests. The entire story takes place on a single island, where Tenar takes care of Tehanu and tries to keep her safe from harm. Ged is depressed and powerless, and for most of it there is no magic, even though we are in Earthsea. This is because Tenar has no use for the wizards' kind of power. Once a high priestess of the Nameless Ones, she has seen power up close and doesn't see the point of it. From her perspective, the world of wizards is just child's play, a distraction that men need to fill the void in their lives. Hers is a world of care and nurture.
+
+But for the dragons and the occasional wizard, this book could have been set in our own world. And in fact, that is the point. The first three books leave us fully engrossed in the magic of Earthsea. The fourth shows us that the magic was only ever one way of seeing that world.
+
+I think I finally get what Le Guin has been doing in her books. She is showing me the world through someone else's eyes: a woman's in *Tehanu*, an anarchist's in *The Dispossessed*, people with no fixed gender in *The Left Hand of Darkness*. I kept waiting to understand these novels. What they were telling me is that there are things I can never fully see from the inside. Maybe that is why I keep coming back: to be reminded that the world does not appear to others the way it does to me.
+
+Fortuitously, just yesterday I found *The Left Hand of Darkness* in a free library. I'm taking it as a sign that I'm ready to read it again and see what Le Guin has to show me, this time with wiser eyes.
