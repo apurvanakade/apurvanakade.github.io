@@ -3,11 +3,11 @@ title: "Tehanu"
 description: "What the fourth Earthsea book finally showed me about Ursula Le Guin."
 date: 2027-01-01
 author: Apurva Nakade
-categories: [life]   # exactly one of: math, teaching, AI, life
+categories: [life]
 image: "images/tehanu-cover.webp"
 ---
 
-I don't really like Ursula Le Guin's books. Or at least I thought so - because when I looked back over my physical and digital ([Goodreads](https://www.goodreads.com/apurva_n)) shelves at the end of the year, there she was among my three most read authors, next to Isaac Asimov and Neil Gaiman.
+I don't really like Ursula Le Guin's books. Or at least I thought so: when I looked back over my physical and digital ([Goodreads](https://www.goodreads.com/apurva_n)) shelves at the end of the year, there she was among my three most read authors, next to Isaac Asimov and Neil Gaiman.
 
 I don't enjoy her nearly as much as the other two. I don't feel elated or excited as I read her, and most of her books are anything but page turners. Still, I keep coming back.
 
@@ -17,7 +17,7 @@ And then I read (heard?) "The Ones Who Walk Away from Omelas". This one got to m
 
 This year I read the five books of the Earthsea "Trilogy", which began as three books and kept growing. Now these books are page turners. You can see the clear precursors to Harry Potter. They made me feel like a child again. Yes, I read the Harry Potter books as they were coming out (I'm a lucky bastard). By the third book I was deeply in love with the world of Earthsea and with Ged's journey through his life and the land of death. It is so beautifully written that it felt like a crime to have written anything more in that world.
 
-And yet, against my own advice, I read the fourth book -- and am I glad I did. Unlike the first and third books, it is written from the point of view of not Ged but Tenar, whom we met as a girl in the second. She has chosen a life of peace, and cares about nothing more than the everyday pleasures and her burned child, the namesake Tehanu.
+And yet, against my own advice, I read the fourth book, and am I glad I did. Unlike the first and third books, it is written from the point of view of not Ged but Tenar, whom we met as a girl in the second. She has chosen a life of peace, and cares about nothing more than the everyday pleasures and her burned child, the namesake Tehanu.
 
 ![The first edition cover of *Tehanu* (1990).](images/tehanu-cover.webp){width="35%" fig-align="center"}
 
